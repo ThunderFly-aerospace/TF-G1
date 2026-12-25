@@ -1,3 +1,5 @@
+//@set_views(top, front, right)
+
 include <../lib/assembly.scad>
 
 

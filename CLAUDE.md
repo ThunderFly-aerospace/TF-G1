@@ -20,7 +20,7 @@ make plates PRINTER=mini                      # 3MF and gcode of print plates in
 make -C src/milling dxf                       # outlines for milling
 ```
 
-Everything is rendered by `processor3D`, a private ThunderFly tool installed from its `master` branch. `utils/Makefile` runs it on every `.scad` of one directory; the directory's Makefile only sets output folders, options and `SKIP`. A failed part fails `make`; use `make -k -j4` to build the rest. Unchanged parts are skipped by the dependency files in `dep/`.
+Everything is rendered by `processor3D`, a private ThunderFly tool installed from its `master` branch. `utils/Makefile` runs it on every `.scad` of one directory; the directory's Makefile only sets output folders, options and `SKIP`. A failed part fails `make`; use `make -k -j4` to build the rest. Unchanged parts are skipped by the dependency files in `dep/`; drawings have none, so they are always rendered.
 
 `OPENSCAD_BIN` and `SLIC3R_BIN` select OpenSCAD and PrusaSlicer. OpenSCAD should be the ThunderFly fork (`ThunderFly-aerospace/openscad`), whose `scripts/openscad-headless.sh` works without a desktop. Do not judge results by the distribution's 2021.01 version.
 
@@ -40,6 +40,7 @@ To look at a model from several angles, render all images in one run, so that th
 For close-ups put `camera()` markers into a temporary file that includes the model, see "Many images from one evaluation" in the fork's README. The aircraft's nose points to -X, so `front` shows its side and `right` its tail.
 
 - `//@` comments in `src/4printing/` are processor3D directives (slicing profile and parameters), not ordinary comments. They keep the perimeters, infill and solid layers of the original Slic3r profiles; the rest comes from the printer's `default.ini`.
+- `//@set_views(top, front, right)` in a `.scad` saves more images from one rendering, e.g. `images/drawings/assembly_all_front.png`.
 - `slicing/*.ini` are links created by `make plates`. Edit profiles in the submodule.
 - The printed blades (`src/blades/`) have no profile for PrusaSlicer yet, so `make` creates only STL and PNG. Their tuned Slic3r profiles are in `slicing/blades/`.
 - `gcode/` and `AMF/` are outputs of the previous pipeline and nothing writes there any more. The project distributes its own gcode for flight safety, so do not present newly sliced files as ready for flight.
