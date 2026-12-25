@@ -394,7 +394,7 @@ tail_servo_rudder_arm_depth = 12.95;                // hloubka ramena pro uchyce
 tail_servo_rudder_arm_y_offset = - tail_servo_rudder_arm_depth + tail_servo_arm_depth + tail_servo_wing_depth / 2 - tail_servo_wall_y_offset;
 
 tail_tube_mount_length = 40;                        // delka upevneni na trubku
-tail_pipe_front_position = beam_patern*2 - 10;      // FIXME: predni konec tyci, odhad podle fotky (konci u predniho drzaku baterii), zmerit
+tail_pipe_front_position = beam_patern*2 - 10;      // predni konec tyci, konci v drzaku akumulatoru
 tail_pipe_length = tail_y_pos + tail_tube_mount_length - tail_pipe_front_position;
 tail_tube_mount_height = 32;                        // vyska upevneni na trubku
 tail_tube_mount_wings_thickness = 5;                // tloustka kridilek pro uchyceni
