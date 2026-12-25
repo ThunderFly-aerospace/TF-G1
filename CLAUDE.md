@@ -30,6 +30,15 @@ Everything is rendered by `processor3D`, a private ThunderFly tool installed fro
 $OPENSCAD_BIN -o /tmp/check.stl src/888_1020.scad 2>&1 | grep -E 'WARN|ERROR'
 ```
 
+To look at a model from several angles, render all images in one run, so that the geometry is computed only once. Do not repeat `-o x.png --camera ...`. Needs the fork from 2026-12-25 or newer:
+
+```sh
+# writes /tmp/view_top.png, _front, _right and _iso; -o and --camera have no effect here, set variables with -D
+<fork>/scripts/openscad-headless.sh src/drawings/assembly_all.scad --export-cameras /tmp/view --standard-views --imgsize 1000,800
+```
+
+For close-ups put `camera()` markers into a temporary file that includes the model, see "Many images from one evaluation" in the fork's README. The aircraft's nose points to -X, so `front` shows its side and `right` its tail.
+
 - `//@` comments in `src/4printing/` are processor3D directives (slicing profile and parameters), not ordinary comments. They keep the perimeters, infill and solid layers of the original Slic3r profiles; the rest comes from the printer's `default.ini`.
 - `slicing/*.ini` are links created by `make plates`. Edit profiles in the submodule.
 - The printed blades (`src/blades/`) have no profile for PrusaSlicer yet, so `make` creates only STL and PNG. Their tuned Slic3r profiles are in `slicing/blades/`.
