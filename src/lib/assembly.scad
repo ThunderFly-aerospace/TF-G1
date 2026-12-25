@@ -635,14 +635,13 @@ if(mechova_kolecka && other)
 if(tail)
     translate([0, 0, -beam_vertical_space_between_pipes*2-beam_main_pipe_thickness*2]){
 
+    // ocasni plochy, smerovka nahore je spolecna pro obe
     if(print)
-    for(i=[0, 1])
-        mirror([0, i, 0])
-        translate([tail_y_pos, -tail_pipe_distance/2, 0])
-            rotate([-tail_airfoils_angle/2, 0, 0])
+    for(side=[1, -1])
+        translate([tail_y_pos, -side*tail_pipe_distance/2, 0])
+            rotate([-side*tail_airfoils_angle/2, 0, 0])
                 translate([0, 0, -tail_height/2])
-                if(false){import("../../STL/666_1028.stl");}
-                else{part_666_1028(pipe = false);}
+                    part_666_1028(side_choose = side, pipe = false, passive_rudder = side == 1);
 
 
     /* if(print)

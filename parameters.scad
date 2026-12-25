@@ -352,28 +352,29 @@ Rudder_shaft_diameter = 2.3;                        // otočné uchycení směro
 Rudder_arm_x_offset = 5.5;                          // odsazeni paky servo od osy smerovky
 
 tail_depth = 50;                                    // hloubka pro vnitrni casti smerovky
-tail_airfoils_angle = 90;
+tail_airfoils_angle = 90;                           // uhel sevreny ocasnimi plochami, musi odpovidat zkoseni hornich dilu 666_1028
 tail_length = sqrt(pow(maximum_printable_size, 2) + pow(maximum_printable_size, 2)) - 10; // delka smerovky (ne delka plochy kridla)
 tail_height = 210;                                  // vyska smerovky (ne vyska plochy kridla)
 tail_bottom_height = 10;                            // vyska spodniho dilu smerovky (ne vyska plchoy kridla)
 tail_top_height = tail_height - tail_bottom_height - Rudder_height;
 						    // vyska horniho dilu smerovky (ne vyska plchoy kridla)
 tail_pipe_z_position = tail_height/2;               // od spodniho okraje smerovky
-tail_pipe_distance = sin(tail_airfoils_angle/2)*(tail_height - tail_pipe_z_position)*2-12.5;
 tail_front_mount_edge_cut_x_position = 5;           // pozice seriznuti predni hrany (osa X)
 tail_y_pos = 850-100;                                   // jak je smerovka daleko od prvni prince trubky
 
 Rudder_shaft_x_position = tail_length - Rudder_length + Rudder_gap_width; // pozice ochyceni smerovky
 
-tail_shape_A_cutter_y_offset = 10.4;                 // vyoseni rezace tvaru A (osa Y)
-tail_shape_A_cutter_z_offset = - 9;                   // vyoseni rezace tvaru A (osa Z)
-tail_angle = 60;                                    // tvar A vzájemný náklon
+tail_angle = tail_airfoils_angle;                                    // tvar A vzájemný náklon
+// spoj ocasnich ploch a pasivni smerovky, y od roviny soumernosti otocene plochy, z nad jeji spodni hranou
+tail_top_half_width = 0.05*tail_length/2/cos(tail_angle/2);                    // vodorovna polovicni tloustka plochy nahore
+tail_seam_offset = tail_height*sin(tail_angle/2) - 6.25;                       // svisla dosedaci plocha mezi ocasnimi plochami
+tail_pipe_distance = 2*(tail_seam_offset - tail_pipe_z_position*sin(tail_angle/2));
+tail_top_passive_rudder_seat = (tail_seam_offset + tail_top_half_width - 4)/tan(tail_angle/2);  // vodorovna plocha pod smerovkou
+tail_seam_bottom = (tail_seam_offset - tail_top_half_width)/tan(tail_angle/2);
 
-tail_A_shape_screw_y_pisition = tail_height - tail_bottom_height - Rudder_height - 20; // pozice der na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_x_position_1 = 35;               // pozice prvni diry na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_x_position_2 = 95;               // pozice druhe diry na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_depth = Rudder_depth + 2;	    // hloubka zapusteni sroubu
-tail_top_passive_rudder_screw_y_pisition = tail_height - tail_bottom_height - Rudder_height - 15.8; // pozice der na sroub (uchyceni vrtchni pasivni smerovky)
 tail_top_passive_rudder_screw_x_position_1 = 45;    // pozice prvni diry na sroub (uchyceni vrtchni pasivni smerovky)
 tail_top_passive_rudder_screw_x_position_2 = 105;   // pozice druhe diry na sroub (uchyceni vrtchni pasivni smerovky)
 

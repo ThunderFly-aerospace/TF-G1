@@ -300,60 +300,34 @@ module part_666_1028_body_top(side_choose = 1, draft = true) {
         translate([Rudder_shaft_x_position, 0, - 1])
             cylinder(d = Rudder_shaft_diameter, h = tail_height - tail_bottom_height - Rudder_height + 2, $fn = draft ? 10 : 50);
 
-        //Cut to make shape A angle---------------------------------
-        translate([tail_length / 2, side_choose * (sqrt(pow(tail_depth, 2) * 2) / 2 - tail_shape_A_cutter_y_offset), tail_height - tail_bottom_height - Rudder_height + tail_shape_A_cutter_z_offset])
-            rotate([-side_choose * (90 - tail_angle / 2), 0, 0])
-                union() {
-                    cube([tail_length * 2, tail_depth, tail_depth], center = true);
-                    translate([0, - side_choose * (tail_depth - 15), - tail_depth / 2])
-                        cube([tail_length * 2, tail_depth, tail_depth], center = true);
-                }
+        // spoj s druhou plochou a s pasivni smerovkou, v souradnicich otocenych jako v sestave
+        translate([0, 0, - tail_bottom_height - Rudder_height])
+            rotate([side_choose * tail_angle / 2, 0, 0]){
+                // svisla dosedaci plocha
+                translate([-1, side_choose > 0 ? tail_seam_offset : - tail_seam_offset - tail_depth, 0])
+                    cube([tail_length * 2, tail_depth, tail_height * 2]);
 
-        //Holes for shape A holding screws--------------------------
-        //TODO: check if they are dynamic
+                // plocha pod pasivni smerovkou
+                translate([-1, - tail_height * 2, tail_top_passive_rudder_seat])
+                    cube([tail_length * 2, tail_height * 4, tail_height]);
 
-        translate([tail_A_shape_screw_x_position_1, 0, tail_A_shape_screw_y_pisition])
-            rotate([- side_choose * (90 - tail_angle / 2), 0, 0])
-                union(){
-                    cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
-		    translate([0, 0, - tail_A_shape_screw_depth])
-                        if(side_choose == 1) {
-                            cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = 6, center = true);
-                        } else {
-                            cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = 50, center = true);
+                //Holes for shape A holding screws--------------------------
+                for (x = [tail_A_shape_screw_x_position_1, tail_A_shape_screw_x_position_2])
+                    translate([x, side_choose * (tail_seam_offset - 2), (tail_seam_bottom + tail_top_passive_rudder_seat) / 2])
+                        rotate([- side_choose * 90, 0, 0]) {
+                            cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
+                            translate([0, 0, - tail_A_shape_screw_depth])
+                                cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = side_choose == 1 ? 6 : 50, center = true);
                         }
-                }
 
-        translate([tail_A_shape_screw_x_position_2, 0, tail_A_shape_screw_y_pisition])
-            rotate([- side_choose * (90 - tail_angle / 2), 0, 0])
-                union(){
-                    cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
-		    translate([0, 0, - tail_A_shape_screw_depth])
-                        if(side_choose == 1) {
-                            cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = 6, center = true);
-                        } else {
+                //Holes for top passive rudder holding screws--------------------------
+                for (x = [tail_top_passive_rudder_screw_x_position_1, tail_top_passive_rudder_screw_x_position_2])
+                    translate([x, side_choose * tail_seam_offset, tail_top_passive_rudder_seat - 3.4]) {
+                        cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
+                        translate([0, 0, - Rudder_depth])
                             cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = 50, center = true);
-                        }
-                }
-                
-        //Holes for top passive rudder holding screws--------------------------
-        //TODO: check if they are dynamic
-
-        translate([tail_top_passive_rudder_screw_x_position_1, 0, tail_top_passive_rudder_screw_y_pisition])
-            rotate([- side_choose * (- tail_angle / 2), 0, 0])
-                union(){
-                    cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
-                    translate([0, 0, - Rudder_depth])
-                        cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = 50, center = true);
-                }
-
-        translate([tail_top_passive_rudder_screw_x_position_2, 0, tail_top_passive_rudder_screw_y_pisition])
-            rotate([- side_choose * (- tail_angle / 2), 0, 0])
-                union(){
-                    cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
-                    translate([0, 0, - Rudder_depth])
-                        cylinder(d = M3_nut_diameter, h = Rudder_depth * 2, $fn = 50, center = true);
-                }
+                    }
+            }
          //----------------------------------------------------------
     }
 }
@@ -647,8 +621,8 @@ module part_666_1028_modifiers(side_choose = 1) {
 
 
 	//Passive rudder modifiers--------------------------
-	translate([0, side_choose * (- 1.6), tail_height - 13])
-	rotate([- side_choose * (- tail_angle / 2), 0, 0])
+	rotate([side_choose * tail_angle / 2, 0, 0])
+	translate([0, side_choose * tail_seam_offset, tail_top_passive_rudder_seat])
 	part_666_1028_modifiers_passive_rudder();
 	
 	
@@ -767,7 +741,7 @@ module part_666_1028_modifiers_tube_mount() {
 
 
 
-module part_666_1028(side_choose = 1, rudder = true, rudder_angle = 15, pipe = false, draft = true, modifiers = false){
+module part_666_1028(side_choose = 1, rudder = true, rudder_angle = 15, pipe = false, draft = true, modifiers = false, passive_rudder = true){
     part_666_1028_body_bottom(side_choose);
 
 	translate([0, 0, tail_bottom_height])
@@ -785,8 +759,10 @@ module part_666_1028(side_choose = 1, rudder = true, rudder_angle = 15, pipe = f
 	translate([0, 0, tail_bottom_height + Rudder_height])
 	part_666_1028_body_top(side_choose);
     
-	translate([0, side_choose * (- 1.6), tail_height - 13])
-	rotate([- side_choose * (- tail_angle / 2), 0, 0])
+    // pasivni smerovka stoji na hornich dilech obou ploch, v sestave je proto jen jednou
+    if(passive_rudder)
+	rotate([side_choose * tail_angle / 2, 0, 0])
+	translate([0, side_choose * tail_seam_offset, tail_top_passive_rudder_seat])
 	part_666_1028_top_passive_rudder(side_choose);
 
 	if(pipe)
