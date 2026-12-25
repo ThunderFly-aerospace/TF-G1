@@ -494,7 +494,8 @@ rotor_to_tail_end = [tail_y_pos + passive_rudder_length - main_pilon_position - 
                      height_of_vertical_tube + rotor_head_height + 2*(beam_vertical_space_between_pipes + beam_main_pipe_thickness)
                      - tail_top_passive_rudder_seat + tail_pipe_z_position*cos(tail_angle/2)];
 rotor_limit_angle = atan(rotor_to_tail_end[1]/rotor_to_tail_end[0]) + asin(rotor_envelope_offset/norm(rotor_to_tail_end));
-echo("Zaklon hlavy, pri kterem se rotor s mavanim dotkne ocasu:", rotor_limit_angle - rotor_flapping_angle);
+rotor_contact_tilt = rotor_limit_angle - rotor_flapping_angle;   // zaklon hlavy, pri kterem se rotor s mavanim dotkne ocasu
+assert(rotor_contact_tilt > rotor_head_max_tilt, str("Rotor se dotkne ocasu uz pri zaklonu ", rotor_contact_tilt));
 
 passive_rudder_slope = tan(rotor_limit_angle - tail_top_passive_rudder_rotor_margin);
 

@@ -407,6 +407,7 @@ tail_tube_mount_screws_z_position = 12;             // pozice sroubu od stredu t
 tail_tube_mount_screws_x_position = 10;             // pozice sroubu od stredu uchyceni trubky
 tail_tube_mount_screws_wall_thickness = 2;          // tloustka steny mezi sroubem a uchycenim
 
+rotor_head_max_tilt = 25;                           // nejvetsi predpokladany zaklon rotorove hlavy od vodorovne roviny [stupne]
 tail_top_passive_rudder_tip_length = 30;            // nejmensi delka profilu na vrcholu pasivni smerovky
 tail_top_passive_rudder_tip_radius = 30;            // zaobleni nabezne hrany u vrcholu
 tail_top_passive_rudder_rotor_margin = 1.5;         // o kolik stupnu je horni hrana plossi nez obalka rotoru
