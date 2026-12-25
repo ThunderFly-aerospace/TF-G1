@@ -313,7 +313,7 @@ module part_666_1028_body_top(side_choose = 1, draft = true) {
 
                 //Holes for shape A holding screws--------------------------
                 for (x = [tail_A_shape_screw_x_position_1, tail_A_shape_screw_x_position_2])
-                    translate([x, side_choose * (tail_seam_offset - 2), (tail_seam_bottom + tail_top_passive_rudder_seat) / 2])
+                    translate([x, side_choose * (tail_seam_offset - 2), tail_seam_bottom + 2.6])
                         rotate([- side_choose * 90, 0, 0]) {
                             cylinder(d = M3_screw_diameter, h = Rudder_depth * 4, $fn = draft ? 10 : 50, center = true);
                             translate([0, 0, - tail_A_shape_screw_depth])
@@ -482,37 +482,45 @@ module part_666_1028_rudder(side_choose = 1, draft = true) {
 
 //Shape for top passive rudder------------------------------
 
-module part_666_1028_passive_rudder_shape(draft = true){
-  N = 40;
-  sweep(gen_dat(M=tail_top_passive_rudder_height / 2, dz=1,N=N), showslices = false);
+// Pasivni smerovka navazuje na nabeznou i odtokovou hranu ocasnich ploch. Horni hrana sleduje spodni
+// obalku rotoru (vcetne mavani) pri zaklonu, pri kterem by se rotor dotkl konce ocasnich ploch.
+// Smerovka tak ma co nejvetsi plochu a neomezuje rozsah zaklonu rotoru.
+passive_rudder_length = tail_length + 50*exp(-pow(tail_seam_offset/sin(tail_angle/2)/2 - (tail_bottom_height + Rudder_height/2)/2, 2)/(2*23*23));
 
-  // specific generator function
-  function gen_dat(M=10,dz=0.1,N=10) = [for (i=[0:dz:M])
-    let( L = extra_length(i))
-    let( af = vec3D(
-        airfoil_data([0,0,0.05+thickness(i)], L=tail_length-extra_length(i)-25, N = N)))
-    T_(0, 0, (i)*2, af)];  // translate airfoil
+rotor_flapping_envelope = 50;       // mavani konce listu dolu, viz rotor_springing v lib/assembly.scad
+rotor_flapping_angle = atan((rotor_flapping_envelope - 5)/rotor_blade_length);
+rotor_envelope_offset = 41;         // vzdalenost obalky od stredu naklapeni hlavy
+rotor_to_tail_end = [tail_y_pos + passive_rudder_length - main_pilon_position - rotor_head_bearing_x_shift,
+                     height_of_vertical_tube + rotor_head_height + 2*(beam_vertical_space_between_pipes + beam_main_pipe_thickness)
+                     - tail_top_passive_rudder_seat + tail_pipe_z_position*cos(tail_angle/2)];
+rotor_limit_angle = atan(rotor_to_tail_end[1]/rotor_to_tail_end[0]) + asin(rotor_envelope_offset/norm(rotor_to_tail_end));
+echo("Zaklon hlavy, pri kterem se rotor s mavanim dotkne ocasu:", rotor_limit_angle - rotor_flapping_angle);
 
-  function thickness(i) = gauss(i,0.00, 0, 15);
-  function extra_length(i) = gauss(i,300,tail_top_passive_rudder_height / 2 + 20,15);
+passive_rudder_slope = tan(rotor_limit_angle - tail_top_passive_rudder_rotor_margin);
+
+// nabezna hrana je svisla a u vrcholu zaoblena
+passive_rudder_tip_z = (passive_rudder_length - tail_top_passive_rudder_tip_length - tail_top_passive_rudder_tip_radius)*passive_rudder_slope;
+function passive_rudder_front(z) =
+    let(r = tail_top_passive_rudder_tip_radius, h = max(0, z - passive_rudder_tip_z + r))
+    r - sqrt(max(0, r*r - h*h));
+function passive_rudder_back(z) = passive_rudder_length - z/passive_rudder_slope;
+
+// u paty je profil stejne siroky jako vodorovny rez ocasnimi plochami, vyse prechazi na 5 %
+function passive_rudder_thickness(z) =
+    let(t = min(1, z/30)) 0.05*(1 + (1/cos(tail_angle/2) - 1)*(1 - t*t*(3 - 2*t)));
+
+module part_666_1028_passive_rudder_shape(wall = 0){
+    N = 40;
+    steps = 60;
+    top = passive_rudder_tip_z - wall;
+    sweep([for (i = [0:steps])
+        let(z = wall + (top - wall)*i/steps)
+        let(front = passive_rudder_front(z) + wall, back = passive_rudder_back(z) - wall)
+        T_(front, 0, z, vec3D(airfoil_data([0, 0, passive_rudder_thickness(z)], L = back - front, N = N)))],
+        showslices = false);
 }
 
-module part_666_1028_passive_rudder_shape_inside(){
-	//TODO: wall thickness repair
-	N = 40;
-	sweep(gen_dat(M=tail_top_passive_rudder_height / 2 - Rudder_wall_thickness / 2, dz=1,N=N), showslices = false);
-
-	// specific generator function
-	function gen_dat(M=10,dz=0.1,N=10) = [for (i=[0:dz:M])
-	let( L = extra_length(i))
-	let( af = vec3D(
-		airfoil_data([0,0,0.05+thickness(i)], L=tail_length-extra_length(i)-25-Rudder_wall_thickness*2, N = N)))
-	T_(Rudder_wall_thickness, 0, (i)*2 + Rudder_wall_thickness, af)];  // translate airfoil
-
-	function thickness(i) = gauss(i,0.00, 0, 15);
-	function extra_length(i) = gauss(i,300,tail_top_passive_rudder_height / 2 + 20 - Rudder_wall_thickness,15);
-}
-
+module part_666_1028_passive_rudder_shape_inside() part_666_1028_passive_rudder_shape(wall = Rudder_wall_thickness);
 
 
 //Top passive rudder----------------------------------------
@@ -520,12 +528,10 @@ module part_666_1028_passive_rudder_shape_inside(){
 module part_666_1028_top_passive_rudder(side_choose = 1, draft = true) {
     difference() {
 	    //Main Wall-------------------------------------------------
-		translate([3, 0, 0])
 		part_666_1028_passive_rudder_shape();    
 
 
 	    intersection() {
-		translate([3, 0, 0])
 		part_666_1028_passive_rudder_shape_inside();
 
 		difference(){

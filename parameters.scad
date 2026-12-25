@@ -369,14 +369,14 @@ tail_angle = tail_airfoils_angle;                                    // tvar A v
 tail_top_half_width = 0.05*tail_length/2/cos(tail_angle/2);                    // vodorovna polovicni tloustka plochy nahore
 tail_seam_offset = tail_height*sin(tail_angle/2) - 6.25;                       // svisla dosedaci plocha mezi ocasnimi plochami
 tail_pipe_distance = 2*(tail_seam_offset - tail_pipe_z_position*sin(tail_angle/2));
-tail_top_passive_rudder_seat = (tail_seam_offset + tail_top_half_width - 4)/tan(tail_angle/2);  // vodorovna plocha pod smerovkou
+tail_top_passive_rudder_seat = tail_seam_offset/tan(tail_angle/2);             // vodorovna plocha pod smerovkou, az k odtokove hrane bez mezery
 tail_seam_bottom = (tail_seam_offset - tail_top_half_width)/tan(tail_angle/2);
 
 tail_A_shape_screw_x_position_1 = 35;               // pozice prvni diry na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_x_position_2 = 95;               // pozice druhe diry na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_depth = Rudder_depth + 2;	    // hloubka zapusteni sroubu
 tail_top_passive_rudder_screw_x_position_1 = 45;    // pozice prvni diry na sroub (uchyceni vrtchni pasivni smerovky)
-tail_top_passive_rudder_screw_x_position_2 = 105;   // pozice druhe diry na sroub (uchyceni vrtchni pasivni smerovky)
+tail_top_passive_rudder_screw_x_position_2 = 108;   // pozice druhe diry na sroub (uchyceni vrtchni pasivni smerovky)
 
 tail_servo_z_offset = - 5;                          // posunuti serva vuci uchyceni na trubku (osa Z);
 tail_servo_length = 36;                             // velikost otvoru pro servo (delka)
@@ -407,7 +407,9 @@ tail_tube_mount_screws_z_position = 12;             // pozice sroubu od stredu t
 tail_tube_mount_screws_x_position = 10;             // pozice sroubu od stredu uchyceni trubky
 tail_tube_mount_screws_wall_thickness = 2;          // tloustka steny mezi sroubem a uchycenim
 
-tail_top_passive_rudder_height = 50;                // vyska pasivni vrchniho dilu smerovky
+tail_top_passive_rudder_tip_length = 30;            // nejmensi delka profilu na vrcholu pasivni smerovky
+tail_top_passive_rudder_tip_radius = 30;            // zaobleni nabezne hrany u vrcholu
+tail_top_passive_rudder_rotor_margin = 1.5;         // o kolik stupnu je horni hrana plossi nez obalka rotoru
 
 
 ////spojka 666_1014
