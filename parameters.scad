@@ -227,7 +227,6 @@ pilon_pipe_head_front_y = 20;
 pilon_pipe_head_rear_x = 30;
 
 cover_pilon_position = main_pilon_position - 42;
-cover_pilon_naca = 0060;
 height_of_vertical_tube = 350; //278mm je změřená délka trubky.
 
 
@@ -260,13 +259,13 @@ rotor_height = height_of_vertical_tube + main_tube_outer_diameter/2 + 2*global_c
 center_of_gravity_position = [main_pilon_position - tan(gliding_aggle)*rotor_height, 0, 0];
 
 
-// Kryt pylonu 888_1024. Dole obepina limec horniho krytu (profil cover_pilon_naca), nad nim se zuzuje podle trubek.
-cover_pilon_length = 170;           // delka profilu u limce
-cover_pilon_collar_z = 150;         // horni hrana limce, od ni nahoru se kryt zuzuje
-cover_pilon_top_z = 275;            // horni hrana krytu, tesne pod drzakem serv rotorove hlavy
-cover_pilon_top_x = 19;             // o kolik je nahore nabezna hrana vic vzadu, odtokova hrana je temer svisla
-cover_pilon_top_length = 150;
-cover_pilon_top_naca = 0050;
+// Kryt pylonu 888_1024 a lem horniho krytu 888_1025 maji spolecny tvar, ktery se zuzuje soubezne s trubkami pylonu.
+// Vysky se meri od osy trupu, sirka profilu vychazi z polohy prednich trubek.
+cover_pilon_z = [80, 275];          // dolni (uvnitr trupu) a horni konec tvaru, nahore je drzak serv rotorove hlavy
+cover_pilon_length = [200, 170];    // delka profilu dole a nahore
+cover_pilon_pipe_clearance = 1;     // vule mezi trubkou a stenou
+cover_pilon_joint_z = 138;          // delici rovina mezi lemem a krytem pylonu
+cover_pilon_joint_overlap = 10;     // vyska osazeni lemu, na ktere se kryt pylonu nasadi
 cover_pilon_clamp_z = [185, 243];   // vysky objimek na prednich trubkach
 
 //pozice šroubů

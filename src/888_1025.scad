@@ -149,11 +149,9 @@ module part_888_1025(draft = true, top = true){
                         intersection(){
                             union(){
                                 drop(draft);
-                                translate([cover_pilon_position,0,0])
-                                    rotate ([-90,0,0])
-                                        translate ([hull_wall_thickness,0,0])
-                                            resize([170 - hull_wall_thickness - trailing_wall*hull_wall_thickness - trailing_wall*global_clearance - global_clearance ,(170*cover_pilon_naca/100) - 2*hull_wall_thickness - 2*global_clearance ,200], auto=true)
-                                                airfoil(naca = cover_pilon_naca, L = 170, N = draft ? 30 : 100, h = draft ? 30 : 100, open = false);
+                                translate([cover_pilon_position, 0, 0])
+                                    rotate([-90, 0, 0])
+                                        pylon_collar(draft);
                             }
 
                             if (top == true){
@@ -256,10 +254,9 @@ module part_888_1025(draft = true, top = true){
                                         cube([top_cover_division[1], hull_wall_thickness, hull_z_size]);
                             }
                             //pro lepení - odstranění kusu lemů  z díry pro horní otvor
-                            translate ([cover_pilon_position + 2*hull_wall_thickness,-10,0])
-                                rotate ([-90,0,0])
-                                    resize([170 - 2*hull_wall_thickness - trailing_wall*hull_wall_thickness - trailing_wall*global_clearance  - global_clearance - trailing_wall*hull_wall_thickness ,(170*cover_pilon_naca/100) - 2*hull_wall_thickness - 2*hull_wall_thickness - 2*global_clearance ,200], auto=true)
-                                       airfoil(naca = cover_pilon_naca, L = 170, N = draft ? 50 : 100, h = 200, open = false);
+                            translate([cover_pilon_position, 0, 0])
+                                rotate([-90, 0, 0])
+                                    pylon_collar_cavity(draft);
 
                            // odstranění výztuhy v místě držáku předního motoru
                            translate ([-global_clearance,-hull_y_size , - width_of_engine_holder/2])
@@ -301,10 +298,9 @@ module part_888_1025(draft = true, top = true){
                    cylinder(d = width_of_engine_holder, h = width_of_engine_holder);
 
             //for rotor pilon
-            translate ([cover_pilon_position+2*hull_wall_thickness,-10,0])
-                rotate ([-90,0,0])
-                    resize([170 - 2*hull_wall_thickness  - trailing_wall*hull_wall_thickness - trailing_wall*global_clearance  - global_clearance - trailing_wall*hull_wall_thickness ,(170*cover_pilon_naca/100) - 2*hull_wall_thickness - 2*hull_wall_thickness - 2*global_clearance ,200], auto=true)
-                        airfoil(naca = cover_pilon_naca, L = 170, N = draft ? 30 : 100, h = 200, open = false);
+            translate([cover_pilon_position, 0, 0])
+                rotate([-90, 0, 0])
+                    pylon_collar_cavity(draft);
 
             // díry pro šrouby ke spojení krytu
             rotate([45,0,0])
@@ -860,6 +856,7 @@ position_888_1025()
 }
 
 use <888_1000.scad>
+use <888_1024.scad>
 use <lib/vector.scad>
 
 use <./lib/stdlib/naca4.scad>
