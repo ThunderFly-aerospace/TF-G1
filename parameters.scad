@@ -306,7 +306,7 @@ sink_of_accumulator = 5; //main_tube_outer_diameter/5 - M3_nut_height*1.5;
 accumulator_holder_width = 40;
 
 //posunutí akumálátoru na podložce
-move_of_accumulator = 75;   // pozice akumulátoru (ovlivňuje těžiště)
+move_of_accumulator = beam_patern*3.5;   // stred akumulátoru, uprostred mezi drzaky (ovlivňuje těžiště)
 
 
 ////////////////
@@ -414,6 +414,8 @@ tail_servo_rudder_arm_depth = 12.95;                // hloubka ramena pro uchyce
 tail_servo_rudder_arm_y_offset = - tail_servo_rudder_arm_depth + tail_servo_arm_depth + tail_servo_wing_depth / 2 - tail_servo_wall_y_offset;
 
 tail_tube_mount_length = 40;                        // delka upevneni na trubku
+tail_pipe_front_position = beam_patern*2 - 10;      // FIXME: predni konec tyci, odhad podle fotky (konci u predniho drzaku baterii), zmerit
+tail_pipe_length = tail_y_pos + tail_tube_mount_length - tail_pipe_front_position;
 tail_tube_mount_height = 32;                        // vyska upevneni na trubku
 tail_tube_mount_wings_thickness = 5;                // tloustka kridilek pro uchyceni
 tail_tube_mount_screws_z_position = 12;             // pozice sroubu od stredu trubky
@@ -730,9 +732,9 @@ RT57208M25_CD = 3;
 RT57208M25_D  = 12;
 RT57208M25_MR = 4;
 RT57208M25_LB = 4.5;
-RT57208M25_XC = 48;
-RT57208M25_WF = 8.5;
 RT57208M25_stroke = 25;
+RT57208M25_XC = 48 + RT57208M25_stroke; // katalogový rozměr je bez zdvihu, ověřeno na skutečném kusu #269
+RT57208M25_WF = 8.5;
 
 //KBRM-03
 //https://www.igus.cz/product/160

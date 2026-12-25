@@ -34,7 +34,7 @@ $OPENSCAD_BIN -o /tmp/check.stl src/888_1020.scad 2>&1 | grep -E 'WARN|ERROR'
 - `slicing/*.ini` are links created by `make plates`. Edit profiles in the submodule.
 - The printed blades (`src/blades/`) have no profile for PrusaSlicer yet, so `make` creates only STL and PNG. Their tuned Slic3r profiles are in `slicing/blades/`.
 - `gcode/` and `AMF/` are outputs of the previous pipeline and nothing writes there any more. The project distributes its own gcode for flight safety, so do not present newly sliced files as ready for flight.
-- `STL/` and `images/` are committed. Assemblies import `STL/`, so re-render a part before checking it in an assembly.
+- `STL/` and `images/` are committed. Assemblies import `STL/`, so re-render a part before checking it in an assembly. `make drawings` creates only images; the files in `STL/drawings/` are from 2019.
 - There is no test suite; `src/testing/` holds physical test pieces.
 
 ## Architecture

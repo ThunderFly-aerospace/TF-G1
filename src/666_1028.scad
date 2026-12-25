@@ -622,8 +622,8 @@ module 666_1028_pipe(){
         rotate([0, -90, 0])
             translate([0, 0, -tail_tube_mount_length])
                 difference(){
-                    cylinder(d = tube_for_undercarriage_outer_diameter, h = 1000, $fn = 40);
-                    cylinder(d = tube_for_undercarriage_outer_diameter-3, h = 1000, $fn = 40);
+                    cylinder(d = tube_for_undercarriage_outer_diameter, h = tail_pipe_length, $fn = 40);
+                    cylinder(d = tube_for_undercarriage_outer_diameter-3, h = tail_pipe_length, $fn = 40);
                 }
 
 }
