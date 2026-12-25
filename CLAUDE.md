@@ -64,4 +64,6 @@ For close-ups put `camera()` markers into a temporary file that includes the mod
 - **`src/blades/`** has the printed rotor blade, built on `src/lib/blade.scad`.
 - **`src/lib/stdlib`** is the `Openscad_stdlib` submodule, shared with other ThunderFly projects. `naca4.scad` lives there (`lib/stdlib/naca4.scad`), not in `src/lib/`. After updating the submodule compare the geometry of the parts that use it.
 
+The model on the company web shows the design of 2019 on purpose. It is generated from `STL/visual_models/TF-G1.blend`, see `src/drawings/visual_model/README.md`; do not commit the generated files.
+
 Obsolete files that use removed parts are kept but left out of the build by `SKIP` in the Makefiles. `src/drawings/flightgear/` and `visual_model/` are partly affected too.
