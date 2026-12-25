@@ -4,19 +4,19 @@
 include <../parameters.scad>
 draft = $preview;
 
-module 888_2017(left = 0, draft = true, print_orientation = 0){
+module part_888_2017(left = 0, draft = true, print_orientation = 0){
 
     suspension_bolt_length = 20+1;
     suspension_pipe_screw_length = 20 - M3_nut_height*2;                        // delka sroubu skrz tenkou trubu
     suspension_wall_thickness = 4;                                              // tloustka materialu okolo trubky ramena podvozku
     suspension_bolt_diameter = M4_screw_diameter;                               // prumer licovaneho sroubu
-    suspension_mount_offset = [2017_bearing_mount_offset[2], 2017_bearing_mount_offset[0], 2017_bearing_mount_offset[1]];                                       // Umisteni osy kuloveho loziska v souradnicovem syst. dilu
-    pipe_mount_offset = [2017_pipe_mount_offset[2], 2017_pipe_mount_offset[0], 2017_pipe_mount_offset[1]];                                        // Umisteni tyce podvozku loziska v souradnicovem syst. dilu
-    suspension_mount_pipe_end = 2017_pipe_bottom;                                              // Jak daleko nad zemi konci tyc
+    suspension_mount_offset = [part_888_2017_bearing_mount_offset[2], part_888_2017_bearing_mount_offset[0], part_888_2017_bearing_mount_offset[1]];                                       // Umisteni osy kuloveho loziska v souradnicovem syst. dilu
+    pipe_mount_offset = [part_888_2017_pipe_mount_offset[2], part_888_2017_pipe_mount_offset[0], part_888_2017_pipe_mount_offset[1]];                                        // Umisteni tyce podvozku loziska v souradnicovem syst. dilu
+    suspension_mount_pipe_end = part_888_2017_pipe_bottom;                                              // Jak daleko nad zemi konci tyc
     fork_cutout_width = 20+1;
 
-    vec_r = [chassis_height+2, chassis_pipe_baselength_r + beam_patern/2 - 2017_pipe_mount_offset[0]/2 - global_clearance, chassis_pipe_wheelbase - chassis_top_bearing_position_y/2];
-    vec_f = [chassis_height+2, -chassis_pipe_baselength_f + beam_patern/2 + 2017_pipe_mount_offset[0]/2 + global_clearance, chassis_pipe_wheelbase - chassis_top_bearing_position_y/2];
+    vec_r = [chassis_height+2, chassis_pipe_baselength_r + beam_patern/2 - part_888_2017_pipe_mount_offset[0]/2 - global_clearance, chassis_pipe_wheelbase - chassis_top_bearing_position_y/2];
+    vec_f = [chassis_height+2, -chassis_pipe_baselength_f + beam_patern/2 + part_888_2017_pipe_mount_offset[0]/2 + global_clearance, chassis_pipe_wheelbase - chassis_top_bearing_position_y/2];
 
     rotate([180, 0, 0] * print_orientation)
     orientate([chassis_height+2, 0, chassis_pipe_wheelbase/2+ chassis_top_bearing_position_y/2+1] * print_orientation)
@@ -185,14 +185,14 @@ module 888_2017(left = 0, draft = true, print_orientation = 0){
     }
 }
 
-module 888_2017_pipe_front(draft = draft){
-    pipe_mount_offset = [2017_pipe_mount_offset[2], 2017_pipe_mount_offset[0], 2017_pipe_mount_offset[1]];
-    vec_f = [chassis_height+2, chassis_pipe_baselength_f - beam_patern/2 - 2017_pipe_mount_offset[0]/2 + global_clearance, chassis_pipe_wheelbase - chassis_top_bearing_position_y/2];
+module part_888_2017_pipe_front(draft = draft){
+    pipe_mount_offset = [part_888_2017_pipe_mount_offset[2], part_888_2017_pipe_mount_offset[0], part_888_2017_pipe_mount_offset[1]];
+    vec_f = [chassis_height+2, chassis_pipe_baselength_f - beam_patern/2 - part_888_2017_pipe_mount_offset[0]/2 + global_clearance, chassis_pipe_wheelbase - chassis_top_bearing_position_y/2];
     length = mod(vec_f) - 20;
 
             translate([pipe_mount_offset[0], pipe_mount_offset[1], 0])
                 orientate(vec_f)
-                    translate([0, 0, 2017_pipe_bottom+global_clearance/2])
+                    translate([0, 0, part_888_2017_pipe_bottom+global_clearance/2])
                         difference(){
                             cylinder(d = tube_for_undercarriage_outer_diameter, h = length, $fn = draft? 15 : 100);
                             cylinder(d = tube_for_undercarriage_outer_diameter-3, h = length+1, $fn = draft? 15 : 100);
@@ -217,14 +217,14 @@ module 888_2017_pipe_front(draft = draft){
 }
 
 
-module 888_2017_pipe_rear(draft = draft){
-    pipe_mount_offset = [2017_pipe_mount_offset[2], 2017_pipe_mount_offset[0], 2017_pipe_mount_offset[1]];    
-    vec_r = [chassis_height+2, -chassis_pipe_baselength_r-beam_patern/2+2017_pipe_mount_offset[0]/2 - global_clearance, chassis_pipe_wheelbase-chassis_top_bearing_position_y/2];
+module part_888_2017_pipe_rear(draft = draft){
+    pipe_mount_offset = [part_888_2017_pipe_mount_offset[2], part_888_2017_pipe_mount_offset[0], part_888_2017_pipe_mount_offset[1]];    
+    vec_r = [chassis_height+2, -chassis_pipe_baselength_r-beam_patern/2+part_888_2017_pipe_mount_offset[0]/2 - global_clearance, chassis_pipe_wheelbase-chassis_top_bearing_position_y/2];
     length = mod(vec_r) - 20;
 
             translate([pipe_mount_offset[0], -pipe_mount_offset[1], 0])
                 orientate(vec_r)
-                    translate([0, 0, 2017_pipe_bottom+global_clearance/2])
+                    translate([0, 0, part_888_2017_pipe_bottom+global_clearance/2])
                         difference(){
                             cylinder(d = tube_for_undercarriage_outer_diameter, h = length, $fn = draft? 15 : 100);
                             cylinder(d = tube_for_undercarriage_outer_diameter-3, h = length+1, $fn = draft? 15 : 100);
@@ -250,10 +250,10 @@ module 888_2017_pipe_rear(draft = draft){
 
 
 color("blue")
-    888_2017_pipe_rear();
+    part_888_2017_pipe_rear();
 
 color("blue")
-    888_2017_pipe_front();
+    part_888_2017_pipe_front();
 
 
-888_2017(left = 1, draft = draft, print_orientation = 0);
+part_888_2017(left = 1, draft = draft, print_orientation = 0);

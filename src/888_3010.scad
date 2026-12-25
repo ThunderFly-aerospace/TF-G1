@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-module 888_2007(draft = true){
+module part_888_2007(draft = true){
 
     screw_length = 30;
 
@@ -37,4 +37,4 @@ module 888_2007(draft = true){
     }
 }
 
-888_2007();
+part_888_2007();

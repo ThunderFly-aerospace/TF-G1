@@ -20,13 +20,13 @@ module wheel_tiere(){
 
 wheel_tiere();
 //rotate([90, 0, 0]) cylinder(h = 20, d = 110);
-translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) 888_2011(true);
-translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) 888_2011(false);
-translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) 888_2012();
-translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) 888_2012();
+translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) part_888_2011(true);
+translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) part_888_2011(false);
+translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) part_888_2012();
+translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) part_888_2012();
 
 //vidlice
 translate ([0, 0, 0])
-    888_2021() ;
+    part_888_2021() ;
 
 translate([0, 38, 70]) rotate([90, 22, 0]) motor_holder();

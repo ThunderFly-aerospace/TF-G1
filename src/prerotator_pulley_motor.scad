@@ -61,7 +61,7 @@ m3_nut_points = 2*((m3_nut_flats/2)/cos(30)); // This is needed for the nut trap
 // The following set the pulley diameter for a given number of teeth
 
 MXL_pulley_dia = tooth_spacing (2.032,0.254);
-40DP_pulley_dia = tooth_spacing (2.07264,0.1778);
+pulley_40DP_dia = tooth_spacing (2.07264,0.1778);
 XL_pulley_dia = tooth_spacing (5.08,0.254);
 H_pulley_dia = tooth_spacing (9.525,0.381);
 T2_5_pulley_dia = tooth_spaceing_curvefit (0.7467,0.796,1.026);
@@ -78,7 +78,7 @@ GT2_5mm_pulley_dia = tooth_spacing (5,0.5715);
 // The following calls the pulley creation part, and passes the pulley diameter and tooth width to that module
 
 if ( profile == 1 ) { pulley ( "MXL" , MXL_pulley_dia , 0.508 , 1.321 ); }
-if ( profile == 2 ) { pulley ( "40 D.P." , 40DP_pulley_dia , 0.457 , 1.226 ); }
+if ( profile == 2 ) { pulley ( "40 D.P." , pulley_40DP_dia , 0.457 , 1.226 ); }
 if ( profile == 3 ) { pulley ( "XL" , XL_pulley_dia , 1.27, 3.051 ); }
 if ( profile == 4 ) { pulley ( "H" , H_pulley_dia ,1.905 , 5.359 ); }
 if ( profile == 5 ) { pulley ( "T2.5" , T2_5_pulley_dia , 0.7 , 1.678 ); }
@@ -147,7 +147,7 @@ module pulley( belt_type , pulley_OD , tooth_depth , tooth_width )
 			scale ([ tooth_width_scale , tooth_depth_scale , 1 ]) 
 			{
 			if ( profile == 1 ) { MXL();}
-			if ( profile == 2 ) { 40DP();}
+			if ( profile == 2 ) { pulley_40DP();}
 			if ( profile == 3 ) { XL();}
 			if ( profile == 4 ) { H();}
 			if ( profile == 5 ) { T2_5();}
@@ -217,7 +217,7 @@ module MXL()
 	linear_extrude(height=pulley_t_ht+2) polygon([[-0.660421,-0.5],[-0.660421,0],[-0.621898,0.006033],[-0.587714,0.023037],[-0.560056,0.049424],[-0.541182,0.083609],[-0.417357,0.424392],[-0.398413,0.458752],[-0.370649,0.48514],[-0.336324,0.502074],[-0.297744,0.508035],[0.297744,0.508035],[0.336268,0.502074],[0.370452,0.48514],[0.39811,0.458752],[0.416983,0.424392],[0.540808,0.083609],[0.559752,0.049424],[0.587516,0.023037],[0.621841,0.006033],[0.660421,0],[0.660421,-0.5]]);
 	}
 
-module 40DP()
+module pulley_40DP()
 	{
 	linear_extrude(height=pulley_t_ht+2) polygon([[-0.612775,-0.5],[-0.612775,0],[-0.574719,0.010187],[-0.546453,0.0381],[-0.355953,0.3683],[-0.327604,0.405408],[-0.291086,0.433388],[-0.248548,0.451049],[-0.202142,0.4572],[0.202494,0.4572],[0.248653,0.451049],[0.291042,0.433388],[0.327609,0.405408],[0.356306,0.3683],[0.546806,0.0381],[0.574499,0.010187],[0.612775,0],[0.612775,-0.5]]);
 	}

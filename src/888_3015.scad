@@ -1,4 +1,4 @@
-module 888_3015_A (draft = true){
+module part_888_3015_A (draft = true){
 
 
 
@@ -46,7 +46,7 @@ height_cylinder = 35;
 }
 
 
-module 888_3015_B(draft = true) {
+module part_888_3015_B(draft = true) {
 
 width = 90;
 depth = main_tube_outer_diameter - 4;
@@ -82,9 +82,9 @@ height_cylinder = 35;
 	}
 }
 
-888_3015_A();
+part_888_3015_A();
 
-888_3015_B();
+part_888_3015_B();
 
 
  include <../parameters.scad>

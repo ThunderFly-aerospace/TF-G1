@@ -24,7 +24,7 @@ reinforcement_vertical_hole_count = 10;
 reinforcement_horizontal_hole_count = 30;
 
 shoulder_screw_length = 70 - 2*7 - front_undercarriage_bearing_distance + 3; // jak hluboko je licovani v tomto dile
-module 888_2009(){
+module part_888_2009(){
     difference(){
 
         //sloupek
@@ -290,4 +290,4 @@ module 888_2009(){
     }
 }
 
-888_2009();
+part_888_2009();

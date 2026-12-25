@@ -45,10 +45,10 @@ module holes(){
 //    orientate([chassis_pipe_baselength_r, -chassis_pipe_wheelbase, chassis_height])
 
 
-module 888_2027(front = true) {
+module part_888_2027(front = true) {
 
     tran_f = [0, chassis_top_bearing_position_y, -chassis_top_bearing_position_z];
-    vec_f = [front? chassis_baselength_f-2017_pipe_mount_offset[0]:chassis_baselength_r-2017_pipe_mount_offset[0], -chassis_pipe_wheelbase+chassis_top_bearing_position_z/2, chassis_height];
+    vec_f = [front? chassis_baselength_f-part_888_2017_pipe_mount_offset[0]:chassis_baselength_r-part_888_2017_pipe_mount_offset[0], -chassis_pipe_wheelbase+chassis_top_bearing_position_z/2, chassis_height];
 
     /*translate([0, chassis_top_bearing_position_y, -chassis_top_bearing_position_z])
         orientate(vec_f){
@@ -125,4 +125,4 @@ module 888_2027(front = true) {
     }
 }
 
-888_2027(front = true);
+part_888_2027(front = true);

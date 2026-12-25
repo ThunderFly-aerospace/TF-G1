@@ -23,10 +23,10 @@ difference()
         rotate([0,180,0])
         {
             translate([- material_width/2 - side_margin/2, 0, 0])
-                666_1201(holes = false, draft = draft);
+                part_666_1201(holes = false, draft = draft);
 
             translate([material_width/2 + side_margin/2, 0, 0])
-                666_1201(holes = false, draft = draft);
+                part_666_1201(holes = false, draft = draft);
         }
 
         translate([- material_width/2 - side_margin/2, -length/2 + 60, 0])

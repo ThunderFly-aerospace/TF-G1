@@ -4,7 +4,7 @@ use <./lib/curvedPipe.scad>
 draft = $preview;
 $fs =  draft ? 50 :100;
 
-module 888_3006(draft){
+module part_888_3006(draft){
 
     height = 50;
     magnet_d = 80;
@@ -44,4 +44,4 @@ module 888_3006(draft){
     }
 }
 
-888_3006(draft);
+part_888_3006(draft);

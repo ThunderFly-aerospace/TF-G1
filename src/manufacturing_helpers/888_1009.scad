@@ -3,7 +3,7 @@
 
 wall_thickness=10; 
 
-module 888_1009_base_half(x_size = 215, y_size = 100, z_size = 20, thickness = 10){     //základna
+module part_888_1009_base_half(x_size = 215, y_size = 100, z_size = 20, thickness = 10){     //základna
 
 render()
     difference(){
@@ -62,17 +62,17 @@ render()
 
 
 
-module 888_1009_base(){		//základna
+module part_888_1009_base(){		//základna
 
-    888_1009_base_half();
+    part_888_1009_base_half();
     mirror([1,0,0])
-        888_1009_base_half();
+        part_888_1009_base_half();
 
 
 }
 
 
-module 888_1009_shape_A(x_size = 130, y_size = 60, z_size = 8){
+module part_888_1009_shape_A(x_size = 130, y_size = 60, z_size = 8){
 
     airfoil_NACA = 0016;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -109,7 +109,7 @@ module 888_1009_shape_A(x_size = 130, y_size = 60, z_size = 8){
     }
 }
 
-module 888_1009_shape_B(x_size = 130, y_size = 60, z_size = 8){
+module part_888_1009_shape_B(x_size = 130, y_size = 60, z_size = 8){
 
     airfoil_NACA = 0016;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -148,7 +148,7 @@ module 888_1009_shape_B(x_size = 130, y_size = 60, z_size = 8){
 
 
 
-module 888_1009_scale(){
+module part_888_1009_scale(){
 
     difference(){
 
@@ -182,7 +182,7 @@ module 888_1009_scale(){
 
 
 
-module 888_1009_cradle_half(x_size = 210, y_size = 100, z_size = 20, thickness = 10){		//kolébka
+module part_888_1009_cradle_half(x_size = 210, y_size = 100, z_size = 20, thickness = 10){		//kolébka
 
 render()
     difference(){
@@ -268,12 +268,12 @@ render()
 }
 
 
-module 888_1009_cradle(x_size = 180, y_size = 80, z_size = 20, thickness = 10){		//kolébka
+module part_888_1009_cradle(x_size = 180, y_size = 80, z_size = 20, thickness = 10){		//kolébka
 
-	888_1009_cradle_half();
+	part_888_1009_cradle_half();
 
     mirror([1,0,0])
-        888_1009_cradle_half();
+        part_888_1009_cradle_half();
 
 
     /*translate([0,0,thickness+4])
@@ -287,18 +287,18 @@ module 888_1009_cradle(x_size = 180, y_size = 80, z_size = 20, thickness = 10){	
 
 
 translate([0,0,30])
-		888_1009_cradle();
+		part_888_1009_cradle();
 
 translate([0,0,44.5])
 {
-    888_1009_shape_A();
-    888_1009_shape_B();
+    part_888_1009_shape_A();
+    part_888_1009_shape_B();
 
     translate([0,0,5])
-        888_1009_scale();
+        part_888_1009_scale();
 }
 
-888_1009_base();
+part_888_1009_base();
 
 
 

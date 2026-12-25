@@ -205,7 +205,7 @@ module beam_holes_patern(n = 1, draft){
 
 }
 
-module 888_1004(draft = true){
+module part_888_1004(draft = true){
     difference(){
         beam_profile(beam_length + engine_holder_beam_depth, draft);
         beam_holes_patern((beam_length+engine_holder_beam_depth)/30, draft);
@@ -213,7 +213,7 @@ module 888_1004(draft = true){
 }
 
 
-module 888_1004_pipe(draft = true){
+module part_888_1004_pipe(draft = true){
     leng = beam_patern*(2 + 13);
 
     rotate([0, 90, 0])
@@ -257,4 +257,4 @@ module position_888_1004_pipe_traverse(i = 0){
 }
 
 position_888_1004()
-    888_1004(draft);
+    part_888_1004(draft);

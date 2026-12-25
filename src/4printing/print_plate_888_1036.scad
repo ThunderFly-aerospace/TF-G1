@@ -9,4 +9,4 @@ draft = $preview;
 $fn = 30;
 use<../888_1036.scad>
 
-rotate([0, -90, 0]) 888_1036();
+rotate([0, -90, 0]) part_888_1036();

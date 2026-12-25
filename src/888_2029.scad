@@ -2,7 +2,7 @@
 // Starsi verze rizeni, nahrazena pakou primo na 888_2024 a luzkem serva v 888_2009
 include <../parameters.scad>
 
-module 888_2029() {
+module part_888_2029() {
 
 screw_distance = 10;
 wall = 4;
@@ -57,4 +57,4 @@ difference(){
 }
 
 mirror([0,1,0])
-    888_2029();
+    part_888_2029();

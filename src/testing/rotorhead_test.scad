@@ -57,7 +57,7 @@ difference()
                         import("../STL/888_1029.stl", convexity=3);
                         //888_1022();
                     }else{
-                        888_1029();
+                        part_888_1029();
                     }
             translate([-1,0,rotor_head_height-rotor_head_bearing_a_center_of_rotation])
                 rotate([0,rotor_head_rank_angle,0])
@@ -80,7 +80,7 @@ difference()
                         import("../STL/888_1022.stl", convexity=3);
                         //888_1022();
                     }else{
-                        888_1022();
+                        part_888_1022();
                     }
     }
     translate([0,0,rotor_head_height])
@@ -109,7 +109,7 @@ difference()
                     else{
                         {
                             %rotate([180,0,0])
-                                888_1020();
+                                part_888_1020();
                             #translate([0,0,-(neck_height+desk_thickness)])
                                 #neck_model();
                         }

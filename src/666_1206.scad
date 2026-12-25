@@ -2,7 +2,7 @@ use <lib/stdlib/naca4.scad>
 include <../parameters.scad>
 
 
-module 666_1206(draft = true){
+module part_666_1206(draft = true){
 
     bevel_angle = atan((23-7)/(103-83));
     echo("bevel angle", bevel_angle);
@@ -50,4 +50,4 @@ module 666_1206(draft = true){
 		}
 	}
 }
-666_1206();
+part_666_1206();

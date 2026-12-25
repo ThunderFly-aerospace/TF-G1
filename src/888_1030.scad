@@ -3,7 +3,7 @@ include <../parameters.scad>
 use <lib/stdlib/drill.scad>
 draft = $preview;
 
-module 888_1030(){
+module part_888_1030(){
 
     offset = 0;
     thickness = 11;
@@ -59,9 +59,9 @@ module 888_1030(){
     }
 }
 
-module 888_1030_drill(){
+module part_888_1030_drill(){
     pipe_drill(pipe_diameter = 10, drill_diameter = 3.2, end = true, cube_side = 30, height = 35, clamp_length = 10, clamp_thickness = 1, holes = [5, 15], text_a = "drill 888_1030  ", text_b = "zadni drz pylonu  ");
 }
 
-888_1030();
-//translate([0, 0, 5]) 888_1030_drill();
+part_888_1030();
+//translate([0, 0, 5]) part_888_1030_drill();

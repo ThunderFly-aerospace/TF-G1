@@ -91,29 +91,29 @@ module assembly(){
 
 // Top cover
         if(stl){rotate([180, 0, 0]) %import("../../STL/888_1025.stl", convexity=4);}
-         else{rotate([180, 0, 0]) position_888_1025(){888_1025(top = false); 888_1025(top = true);}}
+         else{rotate([180, 0, 0]) position_888_1025(){part_888_1025(top = false); part_888_1025(top = true);}}
       }
 
 // Nosnik
     if(nosnik && print)
             if(stl){import("../../STL/888_1004.stl", convexity=3);}
-            else{position_888_1004() 888_1004();}
+            else{position_888_1004() part_888_1004();}
 
 // podelne tyce nosniku
     if(carbon && nosnik)
         for(i=[0, 1])
             mirror([0, i, 0])
                 if(stl){import("../../STL/888_1004_pipe_a.stl");}
-                else{position_888_1004_pipe(i) 888_1004_pipe();}
+                else{position_888_1004_pipe(i) part_888_1004_pipe();}
 
 // Limce
         if(limec && print){
             if(false){import("../../STL/888_1005.stl", convexity=4);}
             else{
-                888_1005();
-                888_1005_rear();
+                part_888_1005();
+                part_888_1005_rear();
                 mirror([0, 1, 0])
-                   888_1005();
+                   part_888_1005();
             }
         }
 
@@ -123,7 +123,7 @@ module assembly(){
                 position_888_1004_pipe_traverse(i){
                     if(stl){import("../../STL/888_1005_pipe.stl", convexity=4);}
                     else{
-                        888_1005_pipe();
+                        part_888_1005_pipe();
                     }
                 }
 
@@ -133,7 +133,7 @@ module assembly(){
                 position_888_1031_pipe_tranverse(i){
                     if(stl){import("../../STL/888_1031_pipe.stl", convexity=4);}
                     else{
-                        888_1031_pipe();
+                        part_888_1031_pipe();
                     }
                 }
 
@@ -188,7 +188,7 @@ module assembly(){
             translate([main_pilon_position, 0, height_of_vertical_tube])
                 rotate(180)
                         if(stl){import("../../STL/888_1029.stl");}
-                        else{888_1029();888_1029_servoholder();}
+                        else{part_888_1029();part_888_1029_servoholder();}
 
 // stredni dil kardanu (Ramecek)
 if(rotor_head && print)
@@ -199,7 +199,7 @@ if(rotor_head && print)
                     if(stl){
                         import("../../STL/888_1022.stl", convexity=3);
                     }else{
-                        888_1022();
+                        part_888_1022();
                     }
 
 // Remenice prerotatoru
@@ -230,7 +230,7 @@ if(rotor_head_plate && print)
             if(stl){
                 import("../../STL/888_1020.stl", convexity=3);
             }else{
-                888_1020();
+                part_888_1020();
             }
 
 // Rotorove listy
@@ -250,10 +250,10 @@ translate([0, 0, 45]){
   // rotorove listy
     if(other)
       position_666_1201(flapping = rotor_flapping, rotate = rotor_orientation)
-        666_1201(draft = draft, holes = true);
+        part_666_1201(draft = draft, holes = true);
     if(other)
       rotate(180) position_666_1201(flapping = rotor_flapping, rotate = rotor_orientation)
-        666_1201(draft = draft, holes = true);
+        part_666_1201(draft = draft, holes = true);
 
     if(alu)
     for(i = [0, 180]) rotate(i)
@@ -306,19 +306,19 @@ if(rotor && collisions){
         if(pilon_mount && print)
             translate([-engine_holder_beam_depth+beam_patern*10.25, 0, beam_thickness_above])
                 rotate(180)
-                    888_1030();
+                    part_888_1030();
 
 // bocni patky pro pripevneni pylonu
         if(pilon_mount && print)
             translate([-engine_holder_beam_depth+beam_patern*6.5, 0, 0])
                 rotate(180)
-                    888_1031();
+                    part_888_1031();
 
         if(pilon_mount && print)
             translate([-engine_holder_beam_depth+beam_patern*6.5, 0, 0])
                 mirror([0, 1, 0])
                     rotate(180)
-                        888_1031();
+                        part_888_1031();
 
         if(pilon_mount && carbon)
         translate([-engine_holder_beam_depth+beam_patern*8.2, 0, height_of_vertical_tube])
@@ -342,7 +342,7 @@ if(rotor && collisions){
             translate([0, 0, 0])
                 rotate([0,-90,0])
                     if(stl){import("../../STL/888_1026.stl", convexity=4);}
-                    else{888_1026();}
+                    else{part_888_1026();}
 
     if(motor && other){
         position_main_motor()
@@ -366,7 +366,7 @@ if(predni_podvozek && print)
     translate([0, 0, -beam_thickness_below])
         rotate([0, 0,0])
             if(stl){import("../../STL/888_2009.stl", convexity=4);}
-            else{888_2009();}
+            else{part_888_2009();}
 
 
 column_height = 65;
@@ -376,7 +376,7 @@ column_offset = 50;
 if(predni_podvozek && print)
   translate([-column_offset, 0, -beam_thickness_below - column_height])
       rotate([0, 0, -90])
-          888_2105();
+          part_888_2105();
 
 // Rizeni predniho kola: servo LW-20MG v luzku 888_2009, paka 25 mm (#262) a tahlo k pace na 888_2024
 steering_servo_distance = 50;     // osa serva od osy zataceni, viz 888_2009
@@ -401,11 +401,11 @@ if(predni_podvozek && other)
       color("Silver")
           hull(){
               translate([steering_servo_distance, -steering_servo_horn, servo_z + 9]) sphere(d = 3, $fn = 20);
-              translate([0, -steering_lever, -888_2024_joint_height + 3]) sphere(d = 3, $fn = 20);
+              translate([0, -steering_lever, -part_888_2024_joint_height + 3]) sphere(d = 3, $fn = 20);
           }
       color("Silver"){
           translate([steering_servo_distance, -steering_servo_horn, servo_z + 1.5]) cylinder(d = 3, h = 9, $fn = 20);
-          translate([0, -steering_lever, -888_2024_joint_height - 10]) cylinder(d = 3, h = 15, $fn = 20);
+          translate([0, -steering_lever, -part_888_2024_joint_height - 10]) cylinder(d = 3, h = 15, $fn = 20);
       }
   }
 
@@ -418,28 +418,28 @@ if(zadni_podvozek)
             orientate([-chassis_pipe_baselength_f, -chassis_pipe_wheelbase, chassis_height])
                 rotate([0, 90, 90])
                     if(stl){import("../../STL/888_2013.stl");}
-                    else{888_2013();}
+                    else{part_888_2013();}
 
     if(print)
         translate([-chassis_baselength_f, -chassis_top_bearing_position_y, -chassis_top_bearing_position_z])
             orientate([-chassis_pipe_baselength_f, chassis_pipe_wheelbase, chassis_height])
                 rotate([0, 90, 90])
                     if(stl){import("../../STL/888_2013.stl");}
-                    else{888_2013();}
+                    else{part_888_2013();}
 
     if(print)
         translate([chassis_baselength_r, chassis_top_bearing_position_y, -chassis_top_bearing_position_z])
             orientate([chassis_pipe_baselength_r, -chassis_pipe_wheelbase, chassis_height])
                 rotate([0, 90, 90])
                     if(stl){import("../../STL/888_2013.stl");}
-                    else{888_2013();}
+                    else{part_888_2013();}
 
     if(print)
         translate([chassis_baselength_r, -chassis_top_bearing_position_y, -chassis_top_bearing_position_z])
              orientate([chassis_pipe_baselength_r, chassis_pipe_wheelbase, chassis_height])
                  rotate([0, 90, 90])
                     if(stl){import("../../STL/888_2013.stl");}
-                     else{888_2013();}
+                     else{part_888_2013();}
 
 
     // KSTM kulova loziska pod nosnikem virniku
@@ -460,9 +460,9 @@ if(zadni_podvozek)
     color([0.2, 0.2, 0.6, 0.7]){
         translate([-chassis_baselength_f, 0, 0])
             rotate([0, 0, 180])
-                888_2027(front = true);
+                part_888_2027(front = true);
         translate([chassis_baselength_r, 0, 0])
-                888_2027(front = false);
+                part_888_2027(front = false);
     }
 
 
@@ -471,27 +471,27 @@ if(zadni_podvozek)
         translate([0, chassis_wheelbase/2, -chassis_height])
             rotate([90, -90, 0])
                 if(stl){import("../../STL/888_2017_right.stl", convexity=4);}
-                else{888_2017(left = 0);}
+                else{part_888_2017(left = 0);}
 
     if(print)
         translate([0, -chassis_wheelbase/2, -chassis_height])
             rotate([-90, -90, 0])
                 if(stl){import("../../STL/888_2017_left.stl", convexity=4);}
-                else{888_2017(left = 1);}
+                else{part_888_2017(left = 1);}
 
 // Ramena zadniho podvozku
     if(carbon)color("Teal")
         translate([0, -chassis_wheelbase/2, -chassis_height])
             rotate([-90, -90, 0])
                 if(stl){import("../../STL/888_2017_pipes.stl", convexity=4);}
-                else{888_2017_pipe_front(); 888_2017_pipe_rear();}
+                else{part_888_2017_pipe_front(); part_888_2017_pipe_rear();}
 
     if(carbon)color("Teal")
         mirror([0, 1, 0])
             translate([0, -chassis_wheelbase/2, -chassis_height])
                 rotate([-90, -90, 0])
                     if(stl){import("../../STL/888_2017_pipes.stl", convexity=4);}
-                    else{888_2017_pipe_front(); 888_2017_pipe_rear();}
+                    else{part_888_2017_pipe_front(); part_888_2017_pipe_rear();}
 
 
 // vidlice zadniho kolecka
@@ -501,7 +501,7 @@ if(zadni_podvozek)
                 translate([0, -chassis_fork_width-fork_wheel_width/2, 0])
                     translate([0, 0, -25])
                         if(stl){import("../../STL/888_2021.stl");}
-                        else{888_2021();}
+                        else{part_888_2021();}
 
     if(print)
         mirror([0, 1, 0])
@@ -510,17 +510,17 @@ if(zadni_podvozek)
                 translate([0, -chassis_fork_width-fork_wheel_width/2, 0])
                     translate([0, 0, -25])
                         if(stl){import("../../STL/888_2021.stl");}
-                        else{888_2021();}
+                        else{part_888_2021();}
 
 if(print){
     translate ([0, -chassis_wheelbase/2 , -chassis_height])
         rotate([-3, 0, 0])
             translate([0, -chassis_fork_width-fork_wheel_width/2, 0])
                 translate([0, 0, -25]){
-                    translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) 888_2011(true);
-                    translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) 888_2011(false);
-                    translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) 888_2012();
-                    translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) 888_2012();
+                    translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) part_888_2011(true);
+                    translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) part_888_2011(false);
+                    translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) part_888_2012();
+                    translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) part_888_2012();
                 }
 
     mirror([0, 1, 0])
@@ -528,10 +528,10 @@ if(print){
             rotate([-3, 0, 0])
                 translate([0, -chassis_fork_width-fork_wheel_width/2, 0])
                     translate([0, 0, -25]){
-                        translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) 888_2011(true);
-                        translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) 888_2011(false);
-                        translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) 888_2012();
-                        translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) 888_2012();
+                        translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) part_888_2011(true);
+                        translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) part_888_2011(false);
+                        translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) part_888_2012();
+                        translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) part_888_2012();
                     }
     }
 
@@ -549,13 +549,13 @@ if(print){
             translate([0, chassis_suspension_basewidth/2, beam_main_pipe_thickness/2 + beam_min_wall])
                 rotate([-90, 180, 0])
                     if(stl){import("../../STL/888_2016.stl");}
-                    else{888_2016();}
+                    else{part_888_2016();}
 
             if(print)
             translate([0, -chassis_suspension_basewidth/2, beam_main_pipe_thickness/2 + beam_min_wall])
                 rotate([90, 0, 0])
                     if(stl){import("../../STL/888_2016.stl");}
-                    else{888_2016();}
+                    else{part_888_2016();}
 
             if(other)
             translate([0, -chassis_suspension_basewidth/2 - 5, beam_min_wall + beam_main_pipe_thickness/2 + 9])
@@ -577,13 +577,13 @@ if(print){
             if(carbon)
             translate([beam_patern/2,0, beam_main_pipe_thickness/2 + beam_min_wall])
                 if(stl){import("../../STL/888_2016_pipe.stl");}
-                else{888_2016_pipe();}
+                else{part_888_2016_pipe();}
 
 
             if(carbon)
             translate([-beam_patern/2,0, beam_main_pipe_thickness/2 + beam_min_wall])
                 if(stl){import("../../STL/888_2016_pipe.stl");}
-                else{888_2016_pipe();}
+                else{part_888_2016_pipe();}
 
 
 
@@ -638,7 +638,7 @@ if(tail)
             rotate([-tail_airfoils_angle/2, 0, 0])
                 translate([0, 0, -tail_height/2])
                 if(false){import("../../STL/666_1028.stl");}
-                else{666_1028(pipe = false);}
+                else{part_666_1028(pipe = false);}
 
 
     /* if(print)
@@ -647,21 +647,21 @@ if(tail)
             rotate([tail_airfoils_angle/2, 0, 0])
                 translate([0, 0, -tail_height/2])
                 if(stl){import("../../STL/666_1028.stl", convexity=4);}
-                else{666_1028(pipe = false);} */
+                else{part_666_1028(pipe = false);} */
 
     if(carbon)
         translate([tail_y_pos, -tail_pipe_distance/2, 0])
             rotate([-tail_airfoils_angle/2, 0, 0])
                 translate([0, 0, -tail_height/2])
                     if(stl){import("../../STL/666_1028_pipes.stl", convexity=4);}
-                    else{666_1028_pipe();}
+                    else{part_666_1028_pipe();}
 
     if(carbon)
         translate([tail_y_pos, tail_pipe_distance/2, 0])
             rotate([-tail_airfoils_angle/2, 0, 0])
                 translate([0, 0, -tail_height/2])
                     if(stl){import("../../STL/666_1028_pipes.stl", convexity=4);}
-                    else{666_1028_pipe();}
+                    else{part_666_1028_pipe();}
 } // end of tail
 
 } // end of module assembly

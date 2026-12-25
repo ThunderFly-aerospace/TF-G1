@@ -20,10 +20,10 @@ module wheel_tiere(){
 module wheel() {
     wheel_tiere();
     //rotate([90, 0, 0]) cylinder(h = 20, d = 110);
-    translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) 888_2011(true);
-    translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) 888_2011(false);
-    translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) 888_2012();
-    translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) 888_2012();
+    translate([0, wheel_inner_thickness/2+4.6, 0]) rotate([90, 0, 0]) part_888_2011(true);
+    translate([0, -wheel_inner_thickness/2-4.6, 0]) rotate([-90, 0, 0]) part_888_2011(false);
+    translate([0, wheel_inner_thickness/2+6.8, 0]) rotate([90, 0, 0]) part_888_2012();
+    translate([0, -wheel_inner_thickness/2-6.8, 0]) rotate([-90, 0, 0]) part_888_2012();
 }
 
 wheel_screw_diameter = M4_screw_diameter;
@@ -33,17 +33,17 @@ wheel_screw_head_height = M4_nut_height;
 wheel_screw_head_diameter = M4_nut_diameter;
 
 wheel_tolerance = -5;
-888_2022_wheel_diameter = wheel_diameter+wheel_tolerance;
+part_888_2022_wheel_diameter = wheel_diameter+wheel_tolerance;
 lifting_size = 10;
 
-height = 888_2022_height;
+height = part_888_2022_height;
 connector_width = 15;
 wheel_screw_overhang = 8;
 
-front_fork_length = 888_2022_front_fork_length;
-piston_mount_offset = 888_2022_piston_mount_offset;
+front_fork_length = part_888_2022_front_fork_length;
+piston_mount_offset = part_888_2022_piston_mount_offset;
 
-module 888_2022(set_wheel=false) {
+module part_888_2022(set_wheel=false) {
     translate([0, 0, 0]) {
     if(set_wheel) {
         translate([0, -front_fork_length, 0])
@@ -86,10 +86,10 @@ module 888_2022(set_wheel=false) {
                     cylinder(d = 2, h = 30, center = true, $fn = 20);
         //kolo
         translate([0, -front_fork_length, 0])
-            cube([fork_wheel_width, 888_2022_wheel_diameter, 888_2022_wheel_diameter], center=true);
+            cube([fork_wheel_width, part_888_2022_wheel_diameter, part_888_2022_wheel_diameter], center=true);
 
         //kolo
-        translate([0, -front_fork_length + 888_2022_wheel_diameter/2, 0])
+        translate([0, -front_fork_length + part_888_2022_wheel_diameter/2, 0])
             scale([1,1/2, 1])
                 cylinder(d=fork_wheel_width, h=height*2, $fn=50, center=true);
 
@@ -146,4 +146,4 @@ module 888_2022(set_wheel=false) {
     }
 }
 
-888_2022();
+part_888_2022();

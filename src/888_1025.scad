@@ -66,10 +66,10 @@ module cover_chassis_openings(expand = 0){
             joint = [front? -chassis_baselength_f: chassis_baselength_r, side*chassis_top_bearing_position_y, -chassis_top_bearing_position_z];
             holder_direction = [front? -chassis_pipe_baselength_f: chassis_pipe_baselength_r, -side*chassis_pipe_wheelbase, chassis_height];
 
-            // osa trubky, viz 888_2017_pipe_front a 888_2017_pipe_rear
-            pipe_x = front? -chassis_pipe_baselength_r - beam_patern/2 + 2017_pipe_mount_offset[0]/2 - global_clearance
-                          :  chassis_pipe_baselength_f - beam_patern/2 - 2017_pipe_mount_offset[0]/2 + global_clearance;
-            pipe_start = [(front? -1: 1)*2017_pipe_mount_offset[0], side*chassis_wheelbase/2, -chassis_height + 2017_pipe_mount_offset[2]];
+            // osa trubky, viz part_888_2017_pipe_front a part_888_2017_pipe_rear
+            pipe_x = front? -chassis_pipe_baselength_r - beam_patern/2 + part_888_2017_pipe_mount_offset[0]/2 - global_clearance
+                          :  chassis_pipe_baselength_f - beam_patern/2 - part_888_2017_pipe_mount_offset[0]/2 + global_clearance;
+            pipe_start = [(front? -1: 1)*part_888_2017_pipe_mount_offset[0], side*chassis_wheelbase/2, -chassis_height + part_888_2017_pipe_mount_offset[2]];
             pipe_vector = [pipe_x, -side*(chassis_pipe_wheelbase - chassis_top_bearing_position_y/2), chassis_height + 2];
 
             // trubka ramene
@@ -90,7 +90,7 @@ module cover_chassis_openings(expand = 0){
                         }
         }
 
-    // pricne trubky tlumicu 888_2016_pipe
+    // pricne trubky tlumicu part_888_2016_pipe
     translate(chassis_position + [0, 0, beam_main_pipe_thickness/2 + beam_min_wall])
         for(x = [-beam_patern/2, beam_patern/2])
             swept_up()
@@ -118,7 +118,7 @@ module cover_chassis_openings(expand = 0){
             cube([20 + moving, 28 + moving, 10]);
 }
 
-// prostor limcu 888_1005 a 888_1005_rear, lemy dolniho krytu do nej nesmi zasahovat
+// prostor limcu 888_1005 a part_888_1005_rear, lemy dolniho krytu do nej nesmi zasahovat
 module cover_collar_space()
     for(x = [[25, beam_patern*8.75], [beam_length - 10, beam_length + 50]])     // pred zadnim limcem by zbyly jen odstepky lemu
         translate([x[0] - 1, -hull_z_size/2, -beam_thickness_below - 1])
@@ -132,7 +132,7 @@ module from_assembly_position()
                 children();
 
 /////////////////////////////////////
-module 888_1025(draft = true, top = true){
+module part_888_1025(draft = true, top = true){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
@@ -323,7 +323,7 @@ module 888_1025(draft = true, top = true){
 
             //šrouby lemu
             if (top == true){
-                for (position_number = [1:6])   // 6 je zadni limec 888_1005_rear
+                for (position_number = [1:6])   // 6 je zadni limec part_888_1005_rear
                 {
                     cover_screw(position_number, top = true, draft = draft);
                     mirror([0,0,1])
@@ -331,7 +331,7 @@ module 888_1025(draft = true, top = true){
                 }
             }
             else{
-                for (position_number = [1:6])   // 6 je zadni limec 888_1005_rear
+                for (position_number = [1:6])   // 6 je zadni limec part_888_1005_rear
                 {
                     cover_screw(position_number, top = false, draft = draft);
                     mirror([0,0,1])
@@ -349,7 +349,7 @@ module 888_1025(draft = true, top = true){
 
 
 
-module 888_1025_part_A(part_number, draft){
+module part_888_1025_part_A(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
@@ -367,7 +367,7 @@ module 888_1025_part_A(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft);
+                    part_888_1025(draft);
                     translate([previous_division + global_clearance/100,-20,0])
                         cube([part_lenght - global_clearance/100, 150*2, 150]);
                 }
@@ -422,7 +422,7 @@ module 888_1025_part_A(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft);
+                    part_888_1025(draft);
                     translate([previous_division - global_clearance/100, -20,0])
                         cube([part_lenght - global_clearance/100, 150*2, 150]);
                 }
@@ -474,7 +474,7 @@ module 888_1025_part_A(part_number, draft){
 }
 
 
-module 888_1025_part_B(part_number, draft){
+module part_888_1025_part_B(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -491,7 +491,7 @@ module 888_1025_part_B(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft);
+                    part_888_1025(draft);
                     translate([previous_division + global_clearance/100,-20,-150])
                         cube([part_lenght - global_clearance/100, 150*2, 150]);
                 }
@@ -546,7 +546,7 @@ module 888_1025_part_B(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft);
+                    part_888_1025(draft);
                     translate([previous_division - global_clearance/100, -20,-150])
                         cube([part_lenght - global_clearance/100, 150*2, 150]);
                 }
@@ -613,7 +613,7 @@ module bottom_cover_locks(x, side, length, width, draft)
         }
     }
 
-module 888_1025_part_C(part_number, draft){
+module part_888_1025_part_C(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -630,7 +630,7 @@ module 888_1025_part_C(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft, top = false);
+                    part_888_1025(draft, top = false);
                     translate([previous_division + global_clearance/100,-150,-150])
                         cube([part_lenght - global_clearance/100, 150*2, 150]);
                 }
@@ -705,7 +705,7 @@ module 888_1025_part_C(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft, top = false);
+                    part_888_1025(draft, top = false);
                     translate([previous_division - global_clearance/100, -150, -150])
                         cube([part_lenght - global_clearance/100, 150, 150]);
                 }
@@ -722,7 +722,7 @@ module 888_1025_part_C(part_number, draft){
 //final module
 }
 
-module 888_1025_part_D(part_number, draft){
+module part_888_1025_part_D(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -739,7 +739,7 @@ module 888_1025_part_D(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft, top = false);
+                    part_888_1025(draft, top = false);
                     translate([previous_division + global_clearance/100,-150,0])
                         cube([part_lenght - global_clearance/100, 150*2, 150]);
                 }
@@ -814,7 +814,7 @@ module 888_1025_part_D(part_number, draft){
             union(){
                 //základní dělení pro tisk
                 intersection(){
-                    888_1025(draft, top = false);
+                    part_888_1025(draft, top = false);
                     translate([previous_division - global_clearance/100, -150, 0])
                         cube([part_lenght - global_clearance/100, 150, 150]);
                 }
@@ -845,18 +845,18 @@ module position_888_1025(){
 
 
 
-/*888_1025_part_D(1, draft);
-/*888_1025_part_D(2, draft);
+/*part_888_1025_part_D(1, draft);
+/*part_888_1025_part_D(2, draft);
 
 //translate([0,0,-10])
-888_1025_part_B(1, draft);
+part_888_1025_part_B(1, draft);
 */
 
 
 position_888_1025()
 {
-    888_1025(draft, top = false);
-    888_1025(draft, top = true);
+    part_888_1025(draft, top = false);
+    part_888_1025(draft, top = true);
 }
 
 use <888_1000.scad>

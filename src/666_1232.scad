@@ -1,4 +1,4 @@
-module 666_1232(){
+module part_666_1232(){
 
 thickness = 12; 
 	difference(){
@@ -31,7 +31,7 @@ thickness = 12;
 
 	}
 }
-666_1232();
+part_666_1232();
 
 use <lib/stdlib/naca4.scad>
 include <../parameters.scad>

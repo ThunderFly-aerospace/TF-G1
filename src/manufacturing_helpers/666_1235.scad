@@ -16,7 +16,7 @@ $vpd = 1960;
 */
 
 
-module 333_1035_shape(twosided = true, draft = false){
+module part_333_1035_shape(twosided = true, draft = false){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
@@ -83,7 +83,7 @@ module 333_1035_shape(twosided = true, draft = false){
 }
 
 
-module 333_1035_A(twosided = true, draft = false){
+module part_333_1035_A(twosided = true, draft = false){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
@@ -136,7 +136,7 @@ module 333_1035_A(twosided = true, draft = false){
 }
 
 
-module 333_1035_B(twosided = true, draft = false){
+module part_333_1035_B(twosided = true, draft = false){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0014;    // typ použitého profilu
@@ -182,7 +182,7 @@ module 333_1035_B(twosided = true, draft = false){
 }
 
 
-module 333_1035(twosided = true, draft = true){
+module part_333_1035(twosided = true, draft = true){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
@@ -256,16 +256,16 @@ module 333_1035(twosided = true, draft = true){
 }
 
 
-333_1035_A();
+part_333_1035_A();
 
 /*translate([0,50,0])
 */
 
-333_1035_B();
+part_333_1035_B();
 
 /*translate([0,-50,0])
 
-333_1035_shape();*/
+part_333_1035_shape();*/
 
 /*probe(volume=true) {
     sphere(20);

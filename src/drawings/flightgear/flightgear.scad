@@ -6,7 +6,7 @@ $fa = 10;
 module overview(draft){
 
 drop();
-//// 666__1032
+//// part_666__1032
 translate([cover_pilon_position - 2*hull_wall_thickness,0,0])
 	rotate([-90,0,0])
     	difference (){
@@ -25,43 +25,43 @@ translate([cover_pilon_position - 2*hull_wall_thickness,0,0])
         }
 
 	rotate([90,0,90])
-		666_1026(draft);
+		part_666_1026(draft);
 
 	translate([main_pilon_position,height_of_vertical_tube - main_tube_outer_diameter*2 + main_tube_outer_diameter/2 + thickness_between_tubes,0])
 		rotate([-90,0,0])
-			666_1026(draft);
+			part_666_1026(draft);
 	
 	echo("Rotor position:", main_pilon_position,height_of_vertical_tube - main_tube_outer_diameter*2 + main_tube_outer_diameter/2 + thickness_between_tubes,0);
 
 
 	translate([length_of_main_tube - 80 + global_clearance,0,0])
 		rotate([0,90,0])
-			666_1028_flightgear();
+			part_666_1028_flightgear();
 
 	translate([length_of_main_tube - 80 + global_clearance,0,0])
 		rotate([0,-90,180])
-			666_1028_flightgear();
+			part_666_1028_flightgear();
 
 	//// podvozek
 	translate([0, - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 - 45])
 		rotate([-90,-90,0])
-			888_1008_C();
+			part_888_1008_C();
 
 	translate([0, - 131 - Help_main_tube_outer - thickness_between_tubes, - length_of_undercarriage_tube/2 + 45])
 		rotate([-90,-90,0])
-			888_1008_D();
+			part_888_1008_D();
 
 
 	//// úchytky na kolečka
 	translate([2*main_tube_outer_diameter + coupling_wall_thickness, - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 + vzdalenost_y + radius_undercarriage])
 		rotate([0,90,0])
-			666_1014();
+			part_666_1014();
 
 	echo("Front gear position:", 2*main_tube_outer_diameter + coupling_wall_thickness + (tube_for_undercarriage_outer_diameter + 2*coupling_wall_thickness_undercarriage)/2, - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 + vzdalenost_y + radius_undercarriage);
 
 	translate([- tube_for_undercarriage_outer_diameter/2 - coupling_wall_thickness_undercarriage + second_undercarriage_hole - vzdalenost_x - radius_undercarriage , - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 + vzdalenost_y + radius_undercarriage])
 		rotate([0,90,0])
-			666_1014();
+			part_666_1014();
 
 	echo("Rear gear position:", - tube_for_undercarriage_outer_diameter/2 - coupling_wall_thickness_undercarriage + second_undercarriage_hole - vzdalenost_x - radius_undercarriage + (tube_for_undercarriage_outer_diameter + 2*coupling_wall_thickness_undercarriage)/2, - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 + vzdalenost_y + radius_undercarriage);
 
@@ -71,11 +71,11 @@ translate([cover_pilon_position - 2*hull_wall_thickness,0,0])
 	union(){
 	translate([2*main_tube_outer_diameter + coupling_wall_thickness, - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 + vzdalenost_y + radius_undercarriage])
 		rotate([0,90,0])
-			666_1014();
+			part_666_1014();
 
 	translate([- tube_for_undercarriage_outer_diameter/2 - coupling_wall_thickness_undercarriage + second_undercarriage_hole - vzdalenost_x - radius_undercarriage , - 131 - Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube/2 + vzdalenost_y + radius_undercarriage])
 		rotate([0,90,0])
-			666_1014();
+			part_666_1014();
 	}
 
 

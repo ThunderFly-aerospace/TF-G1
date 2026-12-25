@@ -26,8 +26,8 @@ Everything is rendered by `processor3D`, a private ThunderFly tool installed fro
 
 ```sh
 # Check that a file evaluates, without touching tracked files. Read the warnings, the exit code is 0 even
-# when a library or module is missing. "Variable names starting with digits" is expected.
-$OPENSCAD_BIN -o /tmp/check.stl src/888_1020.scad 2>&1 | grep -E 'WARN|ERROR'
+# when a library or module is missing.
+$OPENSCAD_BIN -o /tmp/check.stl src/888_1020.scad 2>&1 | grep -E 'WARN|ERROR|DEPRECATED'
 ```
 
 To look at a model from several angles, render all images in one run, so that the geometry is computed only once. Do not repeat `-o x.png --camera ...`. Needs the fork from 2026-12-25 or newer:
@@ -50,7 +50,9 @@ For close-ups put `camera()` markers into a temporary file that includes the mod
 ## Architecture
 
 - **`parameters.scad`** (root) is included by nearly every part and holds shared dimensions. It `use`s `src/lib/vector.scad`.
-- **Parts** are `src/NNN_NNNN.scad`, named by part number. A file usually defines a module of the same name and also calls it at top level, so it renders alone; other files import modules with `use`.
+- **Parts** are `src/NNN_NNNN.scad`, named by part number. A file usually defines a module `part_NNN_NNNN` and also calls it at top level, so it renders alone; other files import modules with `use`.
+- **Identifiers** must not start with a digit, OpenSCAD reports that as deprecated: `part_888_1025()`, `part_888_2017_pipe_bottom`, `bearing_608_thickness`.
+- **Openings in the lower cover** are the paths of the undercarriage parts when the cover is taken off downwards, see `cover_chassis_openings()` in `src/888_1025.scad`. After moving the undercarriage check that the cover still comes off.
 - **`draft`** selects coarse or fine `$fn`. At top level use `draft = $preview;`, so that STL and 3MF exports are always fine. `draft = true;` would produce coarse parts. A `.csg` export counts as a preview. Set `$fn`, `$fa` and `$fs` inside the module: the fork ignores top-level values of a file loaded with `use`, so a print plate would be coarser than the part.
 - **`src/4printing/`** has print plates that orient and split parts for printing. Geometry changes belong in the part, not the plate.
 - **`src/lib/assembly.scad`** is the whole-aircraft assembly. `src/drawings/assembly_*.scad` include it and switch subsystems and materials on with boolean flags.

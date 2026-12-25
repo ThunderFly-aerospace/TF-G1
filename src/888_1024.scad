@@ -4,7 +4,7 @@ draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
-module 888_1024(draft){
+module part_888_1024(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_thickness = 0030;
@@ -196,26 +196,26 @@ module 888_1024(draft){
 
 //pro tisk
 
-module 888_1024_A(draft){
+module part_888_1024_A(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
         intersection(){
-                888_1024(draft);
+                part_888_1024(draft);
             translate([0,- 75,0])
                 cube([180,150,cover_pilon_division[1]]);
         }
 }
 
-module 888_1024_B(draft){
+module part_888_1024_B(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
     translate([0,0,20])
         intersection(){
-                888_1024(draft);
+                part_888_1024(draft);
             translate([0,- 75,cover_pilon_division[1]])
                 cube([180,150,cover_pilon_division[2] - cover_pilon_division[1]]);
         }
 }
 
-888_1024(draft);
+part_888_1024(draft);
 //666_1032_A(draft);
 //666_1032_B(draft);
 

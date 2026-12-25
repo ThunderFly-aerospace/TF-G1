@@ -5,7 +5,7 @@ use <888_1004.scad>
 $fn = 40;
 draft = $preview;
 
-module 888_1032(){
+module part_888_1032(){
     difference(){
         hull(){
             cylinder(d = tube_for_undercarriage_outer_diameter + 2* beam_min_wall, h = tube_for_undercarriage_outer_diameter + 2*beam_min_wall, center = true);
@@ -43,4 +43,4 @@ module 888_1032(){
     }
 }
 
-888_1032();
+part_888_1032();

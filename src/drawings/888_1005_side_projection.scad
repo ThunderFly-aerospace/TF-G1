@@ -11,7 +11,7 @@ translate(center_of_gravity_position)
 	color("green")
 		sphere(10);  
 
-projection(cut = false)  888_1005(draft);
+projection(cut = false)  part_888_1005(draft);
 
 use <../888_1005.scad>
 

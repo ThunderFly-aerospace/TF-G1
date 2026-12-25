@@ -8,7 +8,7 @@ cylinder_height = 45;
 
 wall_thickness = 5;
 
-module 888_3008(draft){    /////// 1. díl (AZ, YAW)
+module part_888_3008(draft){    /////// 1. díl (AZ, YAW)
 
     difference(){
 
@@ -24,6 +24,6 @@ module 888_3008(draft){    /////// 1. díl (AZ, YAW)
 }
 
 difference(){
-888_3008(draft);
+part_888_3008(draft);
 //translate([0,0,-1]) rotate([0,0,45]) cube(200);
 }

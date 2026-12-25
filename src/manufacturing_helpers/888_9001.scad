@@ -2,7 +2,7 @@ include <../../parameters.scad>
 
 $fn = 90;
 
-module 888_9001(){
+module part_888_9001(){
     $fn = 90;
     wall = 4;
     height = 10;
@@ -42,4 +42,4 @@ module 888_9001(){
 
 //translate([0, 12, 0]) cylinder(d = 10, h = 11);
 
-888_9001();
+part_888_9001();

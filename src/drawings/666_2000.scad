@@ -5,7 +5,7 @@ $fa = 10;
 
 
 
-module 666_2000(draft){
+module part_666_2000(draft){
 
 	////
 
@@ -18,7 +18,7 @@ module 666_2000(draft){
 				import ("../../STL/666_1029.stl");
 
 	////
-	666_1027(draft);
+	part_666_1027(draft);
 
 	////
 		//spojka přední část
@@ -84,11 +84,11 @@ module 666_2000(draft){
 	//	translate([main_tube_outer_diameter*2.5 + (coupling_width_666_1004 - main_tube_outer_diameter)/2,-length_of_undercarriage_tube_front - main_tube_outer_diameter/2 + 25.8,0])
 	//	    rotate([-90,0,0])
 	//	        color([0,0.5,0.5])
-	//	            888_2005(draft);
+	//	            part_888_2005(draft);
 	//	translate([main_tube_outer_diameter*2.5 + (coupling_width_666_1004 - main_tube_outer_diameter)/2,-length_of_undercarriage_tube_front - main_tube_outer_diameter/2 + 25.8,0])
 	//	    rotate([90,0,180])
 	//	      	color([0,0.5,0.5])
-	//	            888_2006(draft);
+	//	            part_888_2006(draft);
 
 	////
 
@@ -205,7 +205,7 @@ module 666_2000(draft){
 
 			translate([main_pilon_position + 15,height_of_vertical_tube + height_666_1026 + 34,0])
 				rotate([-90,-90,0])
-					666_2300(draft);
+					part_666_2300(draft);
 
 	//vrtule
 		translate([-100,65,0])
@@ -225,7 +225,7 @@ module 666_2000(draft){
 
 
 rotate ([90,0,0])
-	666_2000(draft);
+	part_666_2000(draft);
 
 
 

@@ -12,7 +12,7 @@ bolt_bearing_length = 15;       // Delka M4 sroubu skrze prirubu
 pipe_recessed = 20;
 kstm_offset = 5;
 
-module 888_2016(){
+module part_888_2016(){
 
 
     difference(){
@@ -85,7 +85,7 @@ module 888_2016(){
 }
 
 
-module 888_2016_drill(){
+module part_888_2016_drill(){
     screw_from_end = 10+0.5;                    // Vzdalenost sroubu od konce trubky
 
     difference(){
@@ -110,7 +110,7 @@ module 888_2016_drill(){
 }
 
 
-module 888_2016_drill_center(){
+module part_888_2016_drill_center(){
 
     difference(){
         translate([-tube_for_undercarriage_outer_diameter/2-5, -tube_for_undercarriage_outer_diameter/2-10, 0])
@@ -135,7 +135,7 @@ module 888_2016_drill_center(){
     }
 }
 
-module 888_2016_pipe(){
+module part_888_2016_pipe(){
     rotate([90, 0, 0])
     difference(){
         cylinder(d = tube_for_undercarriage_outer_diameter, h = chassis_suspension_basewidth, center = true, $fn = $preview? 10:90);
@@ -156,7 +156,7 @@ module 888_2016_pipe(){
 
 
 //translate([0, 0, pipe_recessed])
-888_2016();
+part_888_2016();
 
-//translate([0, 50, 0])    888_2016_drill();
-//translate([0, -50, 0]) 888_2016_drill_center();
+//translate([0, 50, 0])    part_888_2016_drill();
+//translate([0, -50, 0]) part_888_2016_drill_center();

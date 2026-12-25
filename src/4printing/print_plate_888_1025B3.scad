@@ -11,4 +11,4 @@ draft = false;
 
 translate([0,0,top_cover_division[3]])
     rotate([0,90,0])
-        888_1025_part_B(3, draft);
+        part_888_1025_part_B(3, draft);

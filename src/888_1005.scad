@@ -15,7 +15,7 @@ draft = $preview;
 
 
 ////////////////////////////
-module 888_1005(draft){
+module part_888_1005(draft){
 
   translate([-engine_holder_beam_depth, 0, 0])
     union(){
@@ -97,7 +97,7 @@ module 888_1005(draft){
 
 
 
-module 888_1005_cut(){
+module part_888_1005_cut(){
     //translate([- engine_holder_beam_depth + beam_patern*(1), 0, 0])
     //888_1005($preview);
 
@@ -110,7 +110,7 @@ module 888_1005_cut(){
                     translate([0, -95, cuts[i]])
                         rotate([0, 90, 0])
                             translate([- engine_holder_beam_depth + beam_patern*(1), 0, 0])
-                                888_1005($preview);
+                                part_888_1005($preview);
 
                     translate([-40, -40, 0])
                         cube([80, 80, cuts[i]-cuts[i-1]]);
@@ -130,7 +130,7 @@ module 888_1005_cut(){
     }
 }
 
-module 888_1005_rear(){
+module part_888_1005_rear(){
     translate([-engine_holder_beam_depth, 0, 0])
     difference(){
         union(){
@@ -202,7 +202,7 @@ module 888_1005_rear(){
 }
 
 
-module 888_1005_pipe(draft = true){
+module part_888_1005_pipe(draft = true){
 
     echo("Vzdalenost der v limci:", collar_holes_distance);
     echo("Vzdalenost hran v limci:", hull_z_size);
@@ -224,12 +224,12 @@ module 888_1005_pipe(draft = true){
 }
 
 translate([0,0,0])
-    888_1005(draft);
+    part_888_1005(draft);
 mirror([0, 1, 0])
-    888_1005();
+    part_888_1005();
 
-888_1005_rear();
+part_888_1005_rear();
 
 //for (i=[3,4])
 //    translate([beam_patern*(i), 0, -(beam_main_pipe_thickness+beam_vertical_space_between_pipes)])
-//        888_1005_pipe(draft);
+//        part_888_1005_pipe(draft);

@@ -6,14 +6,14 @@ global_clearance = 0.5;
 
 layer_thickness = 0.3;
 
-module 888_2011 (nut = true) {
+module part_888_2011 (nut = true) {
     #difference() {
         union() {
             cylinder(h=wheel_disc_upper_thickness, d=wheel_disc_diameter, $fn=50);
             cylinder(h=wheel_disc_upper_thickness+wheel_inner_thickness/2-0.5, d=wheel_inner_diameter, $fn=50);
         }
 
-        translate([0, 0, 608_bearing_thickness/2 + wheel_disc_upper_thickness+2])
+        translate([0, 0, bearing_608_thickness/2 + wheel_disc_upper_thickness+2])
             cylinder(h=wheel_inner_thickness/2, d=wheel_inner_diameter-M3_nut_diameter-5, $fn=50);
 
         for (i=[0:2]) {
@@ -30,13 +30,13 @@ module 888_2011 (nut = true) {
           }
 
         //dira na vlozku pro M4 sroub
-        translate([0, 0, 608_bearing_thickness + layer_thickness])
-            cylinder (h=wheel_inner_thickness, d=608_bearing_outer_diameter-6, $fn=60);
+        translate([0, 0, bearing_608_thickness + layer_thickness])
+            cylinder (h=wheel_inner_thickness, d=bearing_608_outer_diameter-6, $fn=60);
 
         //dira pro lozisko 608
         translate([0, 0, -1])
-            cylinder(h=608_bearing_thickness+1, d=608_bearing_outer_diameter, $fn=50);
+            cylinder(h=bearing_608_thickness+1, d=bearing_608_outer_diameter, $fn=50);
     }
 }
 
-888_2011(true);
+part_888_2011(true);

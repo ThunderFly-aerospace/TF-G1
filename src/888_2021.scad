@@ -15,7 +15,7 @@ pipe_holder2_pos = pipe_holder1_pos + pipe_holder_distance;
 pipe_holder_space =3;
 
 
-module 888_2021(draft = true){
+module part_888_2021(draft = true){
 
 rotate([0, 90, 0]) translate([-chassis_fork_lenght, 0, -chassis_fork_thickness/2])
     difference() {
@@ -225,7 +225,7 @@ module motor_holder(){
 }
 }
 
-module 888_2021_drill(){
+module part_888_2021_drill(){
     difference(){
         cube([25, 25, pipe_holder_distance+pipe_holder_length], center = true);
 
@@ -241,7 +241,7 @@ module 888_2021_drill(){
     }
 }
 
-888_2021();
+part_888_2021();
 
 //rotate([90, 0, 0]) cylinder(d = 110, h = 30, center = true)
 //translate([49, 0, 50]) rotate([90, 0, 0]) cylinder(d = 30, h = 36, center = true);

@@ -16,35 +16,35 @@ draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
-module 888_1007(){
+module part_888_1007(){
 
     translate([0,main_tube_outer_diameter*2,0])
         rotate([0,-90,90])
-            666_1026_drillhelper();
+            part_666_1026_drillhelper();
          
     translate([0,-2 + length_of_main_tube,0])
         rotate([270,0,0])
-            666_1028_drillhelper();
+            part_666_1028_drillhelper();
 
         rotate([-90,0,0])
             cylinder (h = length_of_main_tube, r = main_tube_outer_diameter/2, $fn = draft ? 100 : 200);
 
     translate([0,main_pilon_position,70 - coupling_wall_thickness + main_tube_outer_diameter/2 - main_tube_outer_diameter])
         rotate([180,0,0])
-            666_1017_drillhelper();
+            part_666_1017_drillhelper();
 
     translate([0, main_pilon_position,main_tube_outer_diameter/2 + thickness_between_tubes])
             cylinder (h = height_of_vertical_tube, r = main_tube_outer_diameter/2, $fn = draft ? 100 : 200);
 
     translate([0,main_pilon_position,+ main_tube_outer_diameter/2 + thickness_between_tubes + height_of_vertical_tube - 2*main_tube_outer_diameter])
         rotate([0,0,90])
-            666_1026_drillhelper();
+            part_666_1026_drillhelper();
 
 //final module
 }
 
 
-module 888_1007_doc(){
+module part_888_1007_doc(){
 
     color("Black")
         union(){
@@ -79,19 +79,19 @@ module 888_1007_doc(){
 
             translate([0,-2 + length_of_main_tube,0])
                 rotate([270,180,0])
-                    666_1028_drillhelper_doc();
+                    part_666_1028_drillhelper_doc();
 
             translate([0,0.75,0])
                 rotate([0,90,90])
-                    666_1026_drillhelper_doc();
+                    part_666_1026_drillhelper_doc();
 
             translate([0,main_pilon_position,height_of_vertical_tube + main_tube_outer_diameter/2 + 1.75])
                 rotate([0,180,90])
-                    666_1026_drillhelper_doc();
+                    part_666_1026_drillhelper_doc();
                     
             translate([main_tube_outer_diameter, main_pilon_position ,main_tube_outer_diameter*2 + 1])
                 rotate([90,90,90])
-                    666_1017_drillhelper_doc();
+                    part_666_1017_drillhelper_doc();
 
         }
 
@@ -100,9 +100,9 @@ module 888_1007_doc(){
 
 
 
-888_1007();
+part_888_1007();
 
-888_1007_doc();
+part_888_1007_doc();
 
 
 use <../lib/stdlib/naca4.scad>

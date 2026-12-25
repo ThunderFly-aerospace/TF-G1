@@ -8,7 +8,7 @@ use <lib/vector.scad>
 draft = $preview;   // sets rendering quality to draft.
 
 
-module 888_2013(rotate = false){
+module part_888_2013(rotate = false){
     tube_wall = 5;
     kstm_ball_thickness = 12;
     kstm_screw_length = 20;
@@ -77,6 +77,6 @@ module 888_2013(rotate = false){
 
 
 //rotate([-chassis_top_bearing_rotation[2], 0, 0])
-    888_2013(false);
+    part_888_2013(false);
 
 //888_2013_drillhelper();

@@ -5,16 +5,16 @@ $fa = 10;
 
 
 
-module 666_2000(draft){
+module part_666_2000(draft){
 
 	////
 	//	translate([-hull_wall_thickness,0,0])
 	//		color([0,0,0.8])
-	//			666_1025(draft);
+	//			part_666_1025(draft);
 
 	//	translate([-hull_wall_thickness/2,0,0])
 	//		color([0,0,0.8])
-	//			666_1029(draft);
+	//			part_666_1029(draft);
 
 	////
 	//666_1027(draft);
@@ -23,22 +23,22 @@ module 666_2000(draft){
 		//spojka přední část
 		/* translate([main_tube_outer_diameter*2,0,0])
 			rotate([0,90,0])
-				888_2003(coupling_wall_thickness, thickness_between_tubes, draft); */
+				part_888_2003(coupling_wall_thickness, thickness_between_tubes, draft); */
 
 	//spojka zadní část
 		/* translate([second_undercarriage_hole - coupling_width_666_1004/2,0,0])
 			rotate([0,90,0])
-					666_1004(coupling_wall_thickness, thickness_between_tubes, draft); */
+					part_666_1004(coupling_wall_thickness, thickness_between_tubes, draft); */
 	////
 	//spojka prostřední část
 		/* translate([main_pilon_position,70 - coupling_wall_thickness - main_tube_outer_diameter/2,0])
 			rotate([0,-90,90])
-					666_1017(draft); */
+					part_666_1017(draft); */
 
 	////
 		/* translate([cover_pilon_position - hull_wall_thickness,0,0])
 			rotate([-90,0,0])
-					666_1032(draft); */
+					part_666_1032(draft); */
 
 
 
@@ -58,75 +58,75 @@ module 666_2000(draft){
 		translate([move_of_accumulator,main_tube_outer_diameter/2,-height_of_accumulator])
 			rotate([-90,0,0])
 				color([0,0.8,0.8])
-					888_1001(draft);
+					part_888_1001(draft);
 
 		translate([move_of_accumulator,main_tube_outer_diameter/2,height_of_accumulator])
 			rotate([-90,0,0])
 				color([0,0.8,0.8])
-					888_1001(draft); */
+					part_888_1001(draft); */
 
 	////
 		/* translate([height_666_1026,0,0])
 			rotate([-90,0,90])
 				color([0.4,0,0.8])
-					888_1026(draft); */
+					part_888_1026(draft); */
 
 
 	////
 		/* translate([main_tube_outer_diameter/2 + main_tube_outer_diameter*2 + (coupling_width_666_1004 - main_tube_outer_diameter)/2,-length_of_undercarriage_tube_front - main_tube_outer_diameter/2,0])
 		    rotate([0,90,-90])
 		        color([0,1,1])
-		            888_2002(draft); */
+		            part_888_2002(draft); */
 	//	translate([main_tube_outer_diameter*2.5 + (coupling_width_666_1004 - main_tube_outer_diameter)/2,-length_of_undercarriage_tube_front - main_tube_outer_diameter/2 + 25.8,0])
 	//	    rotate([-90,0,0])
 	//	        color([0,0.5,0.5])
-	//	            888_2005(draft);
+	//	            part_888_2005(draft);
 	//	translate([main_tube_outer_diameter*2.5 + (coupling_width_666_1004 - main_tube_outer_diameter)/2,-length_of_undercarriage_tube_front - main_tube_outer_diameter/2 + 25.8,0])
 	//	    rotate([90,0,180])
 	//	      	color([0,0.5,0.5])
-	//	            888_2006(draft);
+	//	            part_888_2006(draft);
 
 	////
 	/* %	translate([length_of_main_tube - 80 + global_clearance,0,0])
 	%		rotate([0,90,0])
-	%				666_1028(draft);
+	%				part_666_1028(draft);
 
 	%	translate([length_of_main_tube - 80 + global_clearance,0,0])
 	%		rotate([0,-90,180])
-	%				666_1028(draft); */
+	%				part_666_1028(draft); */
 
 	////
 	/* %	translate([second_undercarriage_hole,- Help_main_tube_outer - thickness_between_tubes, - length_of_undercarriage_tube_rear/2 - global_clearance/2])
 	%			color([0,0,0.8])
-	%				666_1006(draft = draft);
+	%				part_666_1006(draft = draft);
 
 	%	translate([second_undercarriage_hole,- Help_main_tube_outer - thickness_between_tubes, length_of_undercarriage_tube_rear/2 + global_clearance/2])
 	%		rotate([180,0,0])
 	%			color([0,0,0.8])
-	%				666_1006(draft = draft); */
+	%				part_666_1006(draft = draft); */
 
 	////
 	//podvozkové trubky
 		translate([second_undercarriage_hole,- 200 - height_666_1004 + main_tube_outer_diameter/2 - 2,length_of_undercarriage_tube_rear/2 - 120])
 			rotate([-90,-90,0])
 				color([1,0,0])
-					888_1008_E();
+					part_888_1008_E();
 
 
 		translate([second_undercarriage_hole,- 200 - height_666_1004 + main_tube_outer_diameter/2 - 2,-length_of_undercarriage_tube_rear/2 + 120])
 			rotate([-90,-90,0])
 				color([1,0,0])
-					888_1008_F();
+					part_888_1008_F();
 
 	////
 	//úchytky na podvozková kolečka
 	/* %	translate([second_undercarriage_hole + vzdalenost_x,- 200 - height_666_1004 + main_tube_outer_diameter/2 - 2,-length_of_undercarriage_tube_rear/2 - 120 - radius_undercarriage/2 - vzdalenost_x/2])
 	%		rotate([0,90,0])
-	%				666_1014(draft);
+	%				part_666_1014(draft);
 
 	%	translate([second_undercarriage_hole + vzdalenost_x,- 200 - height_666_1004 + main_tube_outer_diameter/2 - 2,length_of_undercarriage_tube_rear/2 + 120 + radius_undercarriage/2 +vzdalenost_x/2])
 	%		rotate([0,90,0])
-	%				666_1014(draft); */
+	%				part_666_1014(draft); */
 
 	//trubky
 
@@ -197,7 +197,7 @@ module 666_2000(draft){
 
 	%		translate([main_pilon_position + 15,height_of_vertical_tube + height_666_1026 + 34,0])
 	%			rotate([-90,-90,0])
-	%				666_2300(draft);
+	%				part_666_2300(draft);
 
 	//vrtule
 	%	translate([0,-100,0])
@@ -211,7 +211,7 @@ module 666_2000(draft){
 
 
 rotate ([90,0,0])
-	666_2000(draft);
+	part_666_2000(draft);
 
 
 

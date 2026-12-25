@@ -20,16 +20,16 @@ module rotor_blade_quad(draft = true, base = true)
         cube([x_size,y_size, plywood_thickness + core_thickness/2]);
 
     translate([- material_width/2 - side_margin/2, 0, plywood_thickness + core_thickness/2])
-        666_1201(draft = draft, holes = true);
+        part_666_1201(draft = draft, holes = true);
 
     translate([material_width/2 + side_margin/2, 0, plywood_thickness + core_thickness/2])
-        666_1201(draft = draft, holes = true);
+        part_666_1201(draft = draft, holes = true);
 
     translate([- material_width - 4*side_margin, 0, plywood_thickness + core_thickness/2])
-        666_1201(draft = draft, holes = true);
+        part_666_1201(draft = draft, holes = true);
 
     translate([material_width + 4*side_margin, 0, plywood_thickness + core_thickness/2])
-        666_1201(draft = draft, holes = true);
+        part_666_1201(draft = draft, holes = true);
 }
 
 /// pro  generování DXF výstupu

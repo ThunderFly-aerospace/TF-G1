@@ -5,9 +5,9 @@ $fs =  draft ? 50 :100;
 
 
 
-module 888_3009(draft){    /////// 1. díl (AZ, YAW)
+module part_888_3009(draft){    /////// 1. díl (AZ, YAW)
 
-    8_shank_diameter = 8.4;		//průměr dříku + tolerance pro díru
+    shank_8_diameter = 8.4;		//průměr dříku + tolerance pro díru
 
 
     difference(){
@@ -46,4 +46,4 @@ module 888_3009(draft){    /////// 1. díl (AZ, YAW)
     }
 }
 
-888_3009(draft);
+part_888_3009(draft);

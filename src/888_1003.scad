@@ -1,4 +1,4 @@
-module 666_1004_mod(){
+module part_666_1004_mod(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 width_mod = main_tube_outer_diameter + 2*(main_tube_outer_diameter/5) + global_clearance;
@@ -36,7 +36,7 @@ $fs = draft ? 5 : 0.5;
 $fa = 10;
 
 
-module 888_1003(){
+module part_888_1003(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 //umístění OpticalFlow senzoru
@@ -105,7 +105,7 @@ union(){
 
 				translate([0,main_tube_outer_diameter/2 + main_tube_outer_diameter/5,(main_tube_outer_diameter + 2*(main_tube_outer_diameter/5))/2])
 					rotate([180,0,0])
-						666_1004_mod();
+						part_666_1004_mod();
 
 				//otvor pro matku pro připevnění senzoru			
 		    	translate([-width_optical_flow_senzor/2 + (width_optical_flow_senzor - M3_optical_flow_senzor_X_alone),+40 - depth_optical_flow_senzor/2,-(height_optical_flow_senzor/2) + M3_optical_flow_senzor_Z_alone])   
@@ -171,12 +171,12 @@ mirror([1,0,0])
 //final module
 }
 
-module 888_1003_print(draft){
+module part_888_1003_print(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 intersection(){
     translate([bottom_cover_division[3] + bottom_cover_division[1]*0.75,-main_tube_outer_diameter,0])
         rotate([0,90,0])
-            888_1003();
+            part_888_1003();
 
 drop ();
 
@@ -185,9 +185,9 @@ drop ();
 
 
 
-666_1029();
+part_666_1029();
 
-888_1003_print(draft);
+part_888_1003_print(draft);
 
 use <666_1029.scad>
 use <888_1000.scad>

@@ -4,7 +4,7 @@ $fs = draft ? 5 : 0.5;
 $fa = 10;
 
 
-module 666_1014(draft){
+module part_666_1014(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     
@@ -79,7 +79,7 @@ mirror([1,0,0])
 }
 
 
-module 666_1014_drillhelper(draft){
+module part_666_1014_drillhelper(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     
@@ -114,11 +114,11 @@ difference(){
 }
 
 
-module 666_1014_A(draft){
+module part_666_1014_A(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     difference(){
-        666_1014(draft);
+        part_666_1014(draft);
 
         translate ([0,- depth_666_1014,- global_clearance/2])
             cube ([width_666_1014,depth_666_1014*2,height_666_1014 + global_clearance]);
@@ -126,12 +126,12 @@ module 666_1014_A(draft){
 }
 
 
-module 666_1014_B(draft){
+module part_666_1014_B(draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
     difference(){
-        666_1014(draft);
+        part_666_1014(draft);
 
         translate ([-width_666_1014, -depth_666_1014, -global_clearance/2])
            cube([width_666_1014, depth_666_1014*2, height_666_1014 + global_clearance]);
@@ -143,6 +143,6 @@ module 666_1014_B(draft){
 		//666_1014(draft);
 
 //translate([0,30,0])
-		666_1014_drillhelper(draft);
+		part_666_1014_drillhelper(draft);
 
 include <../parameters.scad>

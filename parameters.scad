@@ -94,13 +94,13 @@ thickness_between_tubes = main_tube_outer_diameter/10;    // minimum distance be
 coupling_wall_thickness_undercarriage = tube_for_undercarriage_outer_diameter/3;
 thickness_between_tubes_undercarriage = tube_for_undercarriage_outer_diameter/10;
 
-608_bearing_outer_diameter = 22.3;
-608_bearing_inner_diameter = 8-0.3+0.4;
-608_bearing_thickness = 7.1;
+bearing_608_outer_diameter = 22.3;
+bearing_608_inner_diameter = 8-0.3+0.4;
+bearing_608_thickness = 7.1;
 
-696_bearing_outer_diameter = 15.3;
-696_bearing_inner_diameter = 6-0.3+0.4;
-696_bearing_thickness = 5.1;
+bearing_696_outer_diameter = 15.3;
+bearing_696_inner_diameter = 6-0.3+0.4;
+bearing_696_thickness = 5.1;
 
 //parametry mechoveho kola
 wheel_inner_diameter = 36;
@@ -588,9 +588,9 @@ DS313MG_X = 4;
     fork_wheel_width = wheel_inner_thickness + 2*1.5 + 2* wheel_disc_upper_thickness + 0.5;
 
 // Dily spojujici podvozkova ramena
-    2017_bearing_mount_offset = [0, 22, 0];        // Umisteni osy kuloveho loziska v souradnicovem syst. dilu
-    2017_pipe_mount_offset = [6, 0, -37];          // Umisteni tyce podvozku loziska v souradnicovem syst. dilu
-    2017_pipe_bottom = 8;                          // Jak daleko nad zemi konci tyc
+    part_888_2017_bearing_mount_offset = [0, 22, 0];        // Umisteni osy kuloveho loziska v souradnicovem syst. dilu
+    part_888_2017_pipe_mount_offset = [6, 0, -37];          // Umisteni tyce podvozku loziska v souradnicovem syst. dilu
+    part_888_2017_pipe_bottom = 8;                          // Jak daleko nad zemi konci tyc
 
 
 
@@ -602,13 +602,13 @@ chassis_suspension_basewidth = 250;//vzdalenost prichyceni tlumicu na pricne tyc
 chassis_camber = -3;    //Odklon kola
 
 // delka ramene (trubky) podvozku rozlozena do osy X
-chassis_pipe_baselength_r = chassis_baselength_r - 2017_pipe_mount_offset[0];
-chassis_pipe_baselength_f = chassis_baselength_f - 2017_pipe_mount_offset[0];
-chassis_pipe_wheelbase = chassis_wheelbase/2 - 2017_bearing_mount_offset[1];
+chassis_pipe_baselength_r = chassis_baselength_r - part_888_2017_pipe_mount_offset[0];
+chassis_pipe_baselength_f = chassis_baselength_f - part_888_2017_pipe_mount_offset[0];
+chassis_pipe_wheelbase = chassis_wheelbase/2 - part_888_2017_bearing_mount_offset[1];
 
 
 
-//chassis_arm_pipe_length = sqrt(pow(calc_chassis_height, 2) + pow(calc_chassis_baselength/2, 2) + pow(chassis_wheelbase/2, 2)) - 2017_pipe_bottom;
+//chassis_arm_pipe_length = sqrt(pow(calc_chassis_height, 2) + pow(calc_chassis_baselength/2, 2) + pow(chassis_wheelbase/2, 2)) - part_888_2017_pipe_bottom;
 
 
 
@@ -671,22 +671,22 @@ max_angle_of_ratation = 25; //úhel mezi maximálními výchilkami podvozku při
 joint_width = 25;
 
 //888_2024
-888_2024_holder_angle = 40;
-888_2024_holder_length = 100;
-888_2024_joint_height = 5;
+part_888_2024_holder_angle = 40;
+part_888_2024_holder_length = 100;
+part_888_2024_joint_height = 5;
 
 //888_2025
-888_2025_distance_space = 0;
-888_2025_wall_thickness = 2;
-888_2025_height = 10;
-888_2025_sliding_insert_overlap = global_clearance/2;
-888_2025_washer_diameter = 20;
+part_888_2025_distance_space = 0;
+part_888_2025_wall_thickness = 2;
+part_888_2025_height = 10;
+part_888_2025_sliding_insert_overlap = global_clearance/2;
+part_888_2025_washer_diameter = 20;
 
 //888_2022
-888_2022_front_fork_length = 100;
-888_2022_piston_mount_offset = -7;
-888_2022_height = 696_bearing_outer_diameter+material_around_bearing*2;
-screw_spring_distance = 888_2022_height/2+(KBRM03_l2-KBRM03_h1)+2;
+part_888_2022_front_fork_length = 100;
+part_888_2022_piston_mount_offset = -7;
+part_888_2022_height = bearing_696_outer_diameter+material_around_bearing*2;
+screw_spring_distance = part_888_2022_height/2+(KBRM03_l2-KBRM03_h1)+2;
 
 
 //sliding insert plastic
@@ -699,11 +699,11 @@ sliding_insert_metal_width = 7;
 
 
 //magnetic plate
-888_1037_offset = 0;
-888_1037_width = 75;
-888_1037_length = 888_1037_width+888_1037_offset;
-888_1037_height = 20;
-888_1037_mag_holes_width = 42;
-888_1037_mag_screw_depth = 10;
-888_1037_ag_screw_depth = 15;
-888_1037_teeth_width = 35-1;
+part_888_1037_offset = 0;
+part_888_1037_width = 75;
+part_888_1037_length = part_888_1037_width+part_888_1037_offset;
+part_888_1037_height = 20;
+part_888_1037_mag_holes_width = 42;
+part_888_1037_mag_screw_depth = 10;
+part_888_1037_ag_screw_depth = 15;
+part_888_1037_teeth_width = 35-1;

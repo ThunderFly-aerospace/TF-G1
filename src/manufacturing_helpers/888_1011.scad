@@ -4,7 +4,7 @@ $fa = 10;
 
 
 
-module 888_1011(){
+module part_888_1011(){
 
 polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
 
@@ -25,12 +25,12 @@ polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
 
 			translate([110,0,-29 + 2 + 2 + 2 + 2 + 2])
 				rotate([0,-90,0])
-					888_1008_C();
+					part_888_1008_C();
 
 
 			translate([0,230,17])	
 				rotate([90,0,0])
-					888_1008_C();
+					part_888_1008_C();
 
 		}
 
@@ -43,7 +43,7 @@ polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
 			
 				translate([0,230,17])	
 					rotate([90,0,0])
-						888_1008_C();
+						part_888_1008_C();
 
 			}
 
@@ -55,7 +55,7 @@ polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
 			
 				translate([0,190,472])	
 					rotate([-90,0,0])
-						888_1008_C();
+						part_888_1008_C();
 
 			}
 
@@ -65,60 +65,60 @@ polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
 }
 
 
-module 888_1011_A(){
+module part_888_1011_A(){
 	intersection(){
-				888_1011();
+				part_888_1011();
 				cube([150,150,150]);
 	}
 
 }
 
 
-module 888_1011_B(){
+module part_888_1011_B(){
 	intersection(){
-				888_1011();
+				part_888_1011();
 		translate([0,260,0])
 				cube([150,150,150]);
 	}
 }
 
-module 888_1011_C(){
+module part_888_1011_C(){
 	mirror([1,0,0])
-			888_1011_A();
+			part_888_1011_A();
 }
 
-module 888_1011_D(){
+module part_888_1011_D(){
 	mirror([1,0,0])
-			888_1011_B();
+			part_888_1011_B();
 
 }
 
 
 
 
-//pro 888_1008_A
+//pro part_888_1008_A
 translate([20,0,0])
-		888_1011_A();
+		part_888_1011_A();
 
 translate([20,0,0])
-		888_1011_B();
+		part_888_1011_B();
 
-//pro 888_1008_B
+//pro part_888_1008_B
 translate([-20,0,0])
-		888_1011_C();
+		part_888_1011_C();
 
 translate([-20,0,0])
-		888_1011_D();
+		part_888_1011_D();
 
 
 //pro znázornění
 /*
 translate([130,0,-20])
 	rotate([0,-90,0])
-		888_1008_A();
+		part_888_1008_A();
 translate([-130,0,-20])
 	rotate([0,90,0])
-		888_1008_B();
+		part_888_1008_B();
 */
 
 

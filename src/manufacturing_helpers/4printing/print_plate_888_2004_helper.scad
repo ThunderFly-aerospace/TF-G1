@@ -4,4 +4,4 @@ use <../../888_2004.scad>
 
 draft = false;
 
-888_2004_drillhelper();
+part_888_2004_drillhelper();

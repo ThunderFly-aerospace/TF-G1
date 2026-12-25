@@ -3,4 +3,4 @@ include <../../../parameters.scad>
 use <../../888_1026.scad>
 
 
-888_1026_drillhelper();
+part_888_1026_drillhelper();

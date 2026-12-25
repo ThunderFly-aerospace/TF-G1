@@ -2,7 +2,7 @@ draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
-module 888_1013(){
+module part_888_1013(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
@@ -64,7 +64,7 @@ difference(){
 		translate([100,-30,-78.5])
 		//translate([114,-30,-62])
 			rotate([0,-90 + uhel_x,0])
-				888_1008_C();
+				part_888_1008_C();
 
 		//zobáček
 /*		translate([4,14,-5])
@@ -222,7 +222,7 @@ difference(){
 }
 
 //upínka
-module 888_1013_A(){
+module part_888_1013_A(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 	//rotate([0,0,-20])
@@ -236,10 +236,10 @@ module 888_1013_A(){
 }
 
 //přípravky pro zaoblení 2 a 3
-module 888_1013_B(){
+module part_888_1013_B(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	intersection(){
-				888_1013();
+				part_888_1013();
 		translate([2,-20,-100])
 				cube([150,150,150]);
 	}
@@ -248,60 +248,60 @@ module 888_1013_B(){
 /*
 	translate([4,14,-5])
 		rotate([0,0,-20])
-			888_1013_A();
+			part_888_1013_A();
 
 	translate([60,-6,-5])
 		rotate([0,0,-20])
-			888_1013_A();
+			part_888_1013_A();
 
 	translate([133,30,-5])
 		rotate([0,0,90])
-			888_1013_A();
+			part_888_1013_A();
 
 	translate([133,100,-5])
 		rotate([0,0,90])
-			888_1013_A();
+			part_888_1013_A();
 */
 }
 
-module 888_1013_C(){
+module part_888_1013_C(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 	intersection(){
-				888_1013();
+				part_888_1013();
 		translate([0,240,-60])
 				cube([150,150,150]);
 	}
 
 /*	translate([133,255,-5])
 		rotate([0,0,90])
-			888_1013_A();
+			part_888_1013_A();
 
 	translate([100,364,-5])
 		rotate([0,0,90 + uhel_y])
-			888_1013_A();
+			part_888_1013_A();
 
 */
 
 }
 
 
-module 888_1013_D(){
+module part_888_1013_D(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
-			888_1013_B();
+			part_888_1013_B();
 }
 
-module 888_1013_E(){
+module part_888_1013_E(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
-			888_1013_C();
+			part_888_1013_C();
 
 }
 ////////////////////////////////////////////////
 
 //přípravek pro zaoblení 1 a 4
-module 888_1013_F(){
+module part_888_1013_F(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 w = radius_undercarriage - tube_for_undercarriage_outer_diameter/2 + tube_for_undercarriage_outer_diameter/4;
 render()
@@ -352,7 +352,7 @@ render()
 	//žlábek
 	translate([-75.5,430,-6])
 		rotate([0,-90,180])
-			888_1008_C();
+			part_888_1008_C();
 
 	//otvory pro šrouby
 	translate([-10 + M3_nut_height,30,15])
@@ -393,34 +393,34 @@ render()
 }
 
 //přípravky pro zaoblení 1 a 4
-module 888_1013_G(){
+module part_888_1013_G(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	intersection(){
-			888_1013_F();
+			part_888_1013_F();
 	translate([-10,-40,-10])
 		 	cube([150,150,150]);
 	}
 }
 
-module 888_1013_H(){
+module part_888_1013_H(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	intersection(){
-			888_1013_F();
+			part_888_1013_F();
 	translate([-10,300,-10])
 			cube([150,150,150]);
 	}
 }
 
-module 888_1013_I(){
+module part_888_1013_I(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
-			888_1013_G();
+			part_888_1013_G();
 }
 
-module 888_1013_J(){
+module part_888_1013_J(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
-			888_1013_H();
+			part_888_1013_H();
 }
 ///////////////////////////////////////////////////////////////
 
@@ -431,45 +431,45 @@ module 888_1013_J(){
 
 /*translate([100,-30,-83.5])
 	rotate([0,-90 + uhel_x,0])
-		888_1008_C();
+		part_888_1008_C();
 /*
 translate([-70 - 400,430,-6])
 	rotate([0,-90,180])
-		888_1008_C();
+		part_888_1008_C();
 */
 //přípravky zaoblení 2 a 3
 //pravá podvozková noha
-//		888_1013_B();
+//		part_888_1013_B();
 
-//		888_1013_C();
+//		part_888_1013_C();
 
 //levá podvozková noha
 /*translate([-50,0,0])
-		888_1013_D();
+		part_888_1013_D();
 */
 /*translate([-50,0,0])
-		888_1013_E();
+		part_888_1013_E();
 */
 
 //přípravky zaoblení 1 a 4
 translate([-400,0,0])
-	888_1013_G();
+	part_888_1013_G();
 
 /*translate([-400,0,0])
-		888_1013_H();
+		part_888_1013_H();
 */
 translate([-500,0,0])
-		888_1013_I();
+		part_888_1013_I();
 /*
 translate([-500,0,0])
-		888_1013_J();
+		part_888_1013_J();
 
 
 
 /*
 //přípravek zaoblení 1 a 4
 translate([-400,0,0])
-		888_1013_F();
+		part_888_1013_F();
 */
 
 use <../888_1008.scad>

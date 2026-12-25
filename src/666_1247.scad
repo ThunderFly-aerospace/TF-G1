@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-module 666_1247(angle_of_attact){
+module part_666_1247(angle_of_attact){
 	union(){
 		difference(){
 			cube([100,35,12]);
@@ -45,23 +45,23 @@ module 666_1247(angle_of_attact){
 	}
 }
 
-module 666_1247_H(angle_of_attact){
+module part_666_1247_H(angle_of_attact){
     intersection(){
         translate([-1,0,5])
             cube([200, 100, 20]);
-        666_1247(angle_of_attact);
+        part_666_1247(angle_of_attact);
     }
 }
 
-module 666_1247_D(angle_of_attact){
+module part_666_1247_D(angle_of_attact){
     intersection(){
         translate([-1,0,0])
             cube([200, 100, 5]);
-        666_1247(angle_of_attact);
+        part_666_1247(angle_of_attact);
     }
 }
 
 
-666_1247_H(rotor_blade_AOA);
+part_666_1247_H(rotor_blade_AOA);
 
-666_1247_D(rotor_blade_AOA);
+part_666_1247_D(rotor_blade_AOA);

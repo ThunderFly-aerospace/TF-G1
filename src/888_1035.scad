@@ -10,7 +10,7 @@ vesc6_mount_flange_thickness = 6;
 vesc6_mount_holes_distance = 39;
 vesc6_width = 70;
 
-module 888_1035(offset = 0){
+module part_888_1035(offset = 0){
     $fn = 80;
 
     difference(){
@@ -45,4 +45,4 @@ module 888_1035(offset = 0){
     }
 }
 
-888_1035();
+part_888_1035();

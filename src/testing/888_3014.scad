@@ -4,7 +4,7 @@
 include <../../parameters.scad>
 $fn = 100;
 
-module 888_3014(){
+module part_888_3014(){
     height =  15;
     neck = 10;
 
@@ -18,4 +18,4 @@ module 888_3014(){
 }
 
 
-888_3014();
+part_888_3014();

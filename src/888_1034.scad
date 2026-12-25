@@ -5,7 +5,7 @@ use <888_1004.scad>
 $fn = 80;
 draft = $preview;
 
-module 888_1034(){
+module part_888_1034(){
     $fn = 80;
     difference(){
         hull(){
@@ -55,4 +55,4 @@ module 888_1034(){
     }
 }
 
-888_1034();
+part_888_1034();

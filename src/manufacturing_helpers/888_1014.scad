@@ -1,7 +1,7 @@
 draft = $preview;
 
 
-module 888_1014(draft){
+module part_888_1014(draft){
 
 //translate([0,0,coupling_wall_thickness])
 	difference(){
@@ -129,10 +129,10 @@ module 888_1014(draft){
 
 //dělení
 
-module 888_1014_part(part_number, draft){
+module part_888_1014_part(part_number, draft){
 
 	intersection(){
-			888_1014(draft);
+			part_888_1014(draft);
 
 		//horizontální část
 		if(part_number<=6)
@@ -182,28 +182,28 @@ module 888_1014_part(part_number, draft){
 }
 
 rotate([0,90,0])
-888_1014();
+part_888_1014();
 
-666_1027();
+part_666_1027();
 
 /*
-		888_1014_part(0, draft);
+		part_888_1014_part(0, draft);
 translate([0,0,20])
-		888_1014_part(1, draft);
+		part_888_1014_part(1, draft);
 translate([0,0,40])
-		888_1014_part(2, draft);
+		part_888_1014_part(2, draft);
 translate([0,0,60])
-		888_1014_part(3, draft);
+		part_888_1014_part(3, draft);
 translate([0,0,80])
-		888_1014_part(4, draft);
+		part_888_1014_part(4, draft);
 translate([0,0,100])
-		888_1014_part(5, draft);
+		part_888_1014_part(5, draft);
 translate([0,0,120])
-		888_1014_part(6, draft);
+		part_888_1014_part(6, draft);
 translate([0,20,20])
-		888_1014_part(7, draft);
+		part_888_1014_part(7, draft);
 translate([0,40,20])
-		888_1014_part(8, draft);
+		part_888_1014_part(8, draft);
 
 */
 use<../666_1028.scad>

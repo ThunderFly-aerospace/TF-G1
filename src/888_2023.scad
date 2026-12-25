@@ -4,7 +4,7 @@ include <../parameters.scad>
 pipe_holder_distance = 20;
 
 
-module 888_2023(){
+module part_888_2023(){
     difference(){
         translate([-(8), -10, -20])
             cube([25, 20, 50]);
@@ -21,4 +21,4 @@ module 888_2023(){
     }
 }
 
-888_2023();
+part_888_2023();

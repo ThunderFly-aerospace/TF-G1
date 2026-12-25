@@ -1,4 +1,4 @@
-module 666_1211(){
+module part_666_1211(){
 
     union (){
     	difference (){
@@ -66,5 +66,5 @@ module 666_1211(){
 
 }	//module
 
-666_1211();
+part_666_1211();
 

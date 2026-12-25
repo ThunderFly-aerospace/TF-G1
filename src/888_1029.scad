@@ -151,7 +151,7 @@ module pipe_drill(draft){
 }
 
 
-module 888_1029() {
+module part_888_1029() {
     pilon_info();
     //%pipes(pilon_pipe_diameter, 500);
     difference(){
@@ -240,7 +240,7 @@ module 888_1029() {
 }
 
 
-module 888_1029_servoholder(draft){
+module part_888_1029_servoholder(draft){
 
     thickness = 15;
     zpos = rotor_head_servo_shift[2] - thickness - (LM_20MG_length - LM_20MG_axis_offset);
@@ -378,8 +378,8 @@ kardan();
 
 //translate([0, 80, 0]) pipe_drill();
 
-888_1029();
-888_1029_servoholder();
+part_888_1029();
+part_888_1029_servoholder();
 
 //pipes_top_screw();
 //pipes();

@@ -1,15 +1,15 @@
-// Vrtaci pripravky na trubky ramen zadniho podvozku (888_2017_pipe_front a 888_2017_pipe_rear)
+// Vrtaci pripravky na trubky ramen zadniho podvozku (part_888_2017_pipe_front a part_888_2017_pipe_rear)
 //
-// Dolni konec trubky patri do 888_2017 (#276), horni do 888_2013 (#277). Otvory na obou koncich
+// Dolni konec trubky patri do part_888_2017 (#276), horni do part_888_2013 (#277). Otvory na obou koncich
 // jsou rovnobezne: na trubku se nasadi oba pripravky, polozi se na rovnou desku a vrta se shora.
 
 include <../parameters.scad>
 
-// vzdalenosti otvoru od konce trubky, musi odpovidat 888_2017_pipe_front a 888_2017_pipe_rear
-888_2017_drill_bottom_holes = [15, 35];
-888_2017_drill_top_holes = [5, 20];
+// vzdalenosti otvoru od konce trubky, musi odpovidat part_888_2017_pipe_front a part_888_2017_pipe_rear
+part_888_2017_drill_bottom_holes = [15, 35];
+part_888_2017_drill_top_holes = [5, 20];
 
-module 888_2017_drill(holes, label){
+module part_888_2017_drill(holes, label){
     bottom = 2;                     // dno, o ktere se opre konec trubky
     width = tube_for_undercarriage_outer_diameter + 14;     // stejna u obou pripravku, aby lezely ve stejne vysce
     height = bottom + max(holes) + 10;
@@ -36,8 +36,8 @@ module 888_2017_drill(holes, label){
     }
 }
 
-module 888_2017_drill_bottom() 888_2017_drill(888_2017_drill_bottom_holes, "bottom");
-module 888_2017_drill_top() 888_2017_drill(888_2017_drill_top_holes, "top");
+module part_888_2017_drill_bottom() part_888_2017_drill(part_888_2017_drill_bottom_holes, "bottom");
+module part_888_2017_drill_top() part_888_2017_drill(part_888_2017_drill_top_holes, "top");
 
-translate([0, -20, 0]) 888_2017_drill_bottom();
-translate([0, 20, 0]) 888_2017_drill_top();
+translate([0, -20, 0]) part_888_2017_drill_bottom();
+translate([0, 20, 0]) part_888_2017_drill_top();

@@ -5,7 +5,7 @@ use <lib/igus.scad>
 
 $fn = 50;
 
-module 888_2014(){
+module part_888_2014(){
     $fn = 50;
     difference(){
         cylinder(d = M8_plug_diameter, h = 12-global_clearance);
@@ -13,4 +13,4 @@ module 888_2014(){
     }
 }
 
-888_2014();
+part_888_2014();

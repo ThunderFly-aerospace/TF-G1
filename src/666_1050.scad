@@ -2,7 +2,7 @@ use <lib/stdlib/naca4.scad>
 include <../parameters.scad>
 
 
-module 666_1050(draft = true){
+module part_666_1050(draft = true){
 
     plate_depth = 34;
     plate_length = 210;
@@ -64,4 +64,4 @@ module 666_1050(draft = true){
 		}
 	}
 }
-666_1050();
+part_666_1050();

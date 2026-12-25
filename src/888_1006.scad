@@ -29,8 +29,8 @@ module beam_side_holder(l = 20){
     }
 }
 
-module 888_1006(){
+module part_888_1006(){
     beam_side_holder();
 }
 
-888_1006();
+part_888_1006();

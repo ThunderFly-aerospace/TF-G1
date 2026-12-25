@@ -1,4 +1,4 @@
-module 666_1232(){
+module part_666_1232(){
 
 thickness = 20; 
 	difference(){
@@ -17,4 +17,4 @@ thickness = 20;
             cylinder (h = 40, d = 15, $fn = 15);
 	}
 }
-666_1232();
+part_666_1232();

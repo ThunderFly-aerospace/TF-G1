@@ -5,7 +5,7 @@ diameter = 10;
 height = 20;
 wall = 1.5;
 
-module 888_4002_body(){
+module part_888_4002_body(){
 
     difference(){
         union(){
@@ -30,4 +30,4 @@ module 888_4002_body(){
 }
 
 
-888_4002_body();
+part_888_4002_body();

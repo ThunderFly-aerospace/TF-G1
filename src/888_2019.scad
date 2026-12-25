@@ -2,7 +2,7 @@ include <../parameters.scad>
 
 
 
-module 888_2019(support = true, draft = true, rotate = false){
+module part_888_2019(support = true, draft = true, rotate = false){
     piston_out_d = 21.5;
 
     piston_screw_d = 16 + 0.3;
@@ -132,4 +132,4 @@ difference(){
 }
 
 
-888_2019(support = false, draft = $preview, rotate = false);
+part_888_2019(support = false, draft = $preview, rotate = false);

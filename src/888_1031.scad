@@ -6,7 +6,7 @@ use <888_1004.scad>
 use <888_1005.scad>
 draft = $preview;
 
-module 888_1031(draft){
+module part_888_1031(draft){
     difference(){
         hull(){
             //translate([-beam_patern/2, 0, -beam_thickness/4])
@@ -73,7 +73,7 @@ module 888_1031(draft){
     }
 }
 
-module 888_1031_pipe(draft){
+module part_888_1031_pipe(draft){
     translate([0, 0, -beam_main_pipe_thickness - beam_vertical_space_between_pipes])
         rotate([0, 0, 90])
             difference(){
@@ -97,7 +97,7 @@ module 888_1031_pipe(draft){
             }
 }
 
-module 888_1031_drill_a(draft){
+module part_888_1031_drill_a(draft){
 
     cube_side = 25;
     height = 40;
@@ -143,11 +143,11 @@ module 888_1031_drill_a(draft){
     }
 }
 
-module 888_1031_pipe(draft){
+module part_888_1031_pipe(draft){
     translate([0, 0, -beam_main_pipe_thickness - beam_vertical_space_between_pipes])
         rotate([0, 0, 90])
             difference(){
-                888_1005_pipe(draft);
+                part_888_1005_pipe(draft);
             //     rotate([0, 90, 0])
             //         cylinder(d = beam_main_pipe_thickness, h = beam_width + 2*(5+15), center = true, $fn =  draft? 10 : 60);
             //     rotate([0, 90, 0])
@@ -168,7 +168,7 @@ module 888_1031_pipe(draft){
             }
 }
 
-module 888_1031_drill_b(draft){
+module part_888_1031_drill_b(draft){
 
     cube_side = 25;
     height = 40;
@@ -223,7 +223,7 @@ module position_888_1031_pipe_tranverse(i = 0){
 }
 
 
-module 888_1031_info(){
+module part_888_1031_info(){
     echo("==========INFO 888_1031 ==========");
     echo("Dil pro pripevneni prednich tyci pylonu");
 
@@ -232,9 +232,9 @@ module 888_1031_info(){
 }
 
 
-888_1031_info();
-888_1031(draft);
-888_1031_pipe();
+part_888_1031_info();
+part_888_1031(draft);
+part_888_1031_pipe();
 
-//translate([20, -40, 0]) 888_1031_drill_a($preview);
-//translate([20, 0, 0]) 888_1031_drill_b($preview);
+//translate([20, -40, 0]) part_888_1031_drill_a($preview);
+//translate([20, 0, 0]) part_888_1031_drill_b($preview);

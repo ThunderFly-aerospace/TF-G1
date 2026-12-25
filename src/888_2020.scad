@@ -3,7 +3,7 @@
 include <../parameters.scad>
 $fn = $preview? 20:80;
 
-module 888_2020() {
+module part_888_2020() {
 	height = front_undercarriage_bearing_distance;
 
 	difference(){
@@ -16,4 +16,4 @@ module 888_2020() {
 }
 
 
-888_2020();
+part_888_2020();

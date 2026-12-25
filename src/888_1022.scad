@@ -3,7 +3,7 @@ include <../parameters.scad>
 draft=$preview;
 
 //kloub stredná časť
-module 888_1022(draft) {
+module part_888_1022(draft) {
     a=60;
     b=14;
 
@@ -62,4 +62,4 @@ module 888_1022(draft) {
         }
     }
 
-888_1022(draft);
+part_888_1022(draft);

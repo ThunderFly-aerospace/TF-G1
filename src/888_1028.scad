@@ -16,7 +16,7 @@ pipe_holder_space =3;
 
 M3_screw_head_diameter = M3_nut_diameter;
 
-module 888_1028() {
+module part_888_1028() {
     difference() {
         union () {
             translate([pipe_holder1_pos,fork_wheel_width/2+fork_width, 0])
@@ -40,4 +40,4 @@ module 888_1028() {
 }
 
 
-888_1028();
+part_888_1028();

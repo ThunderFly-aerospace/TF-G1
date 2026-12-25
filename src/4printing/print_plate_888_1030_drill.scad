@@ -9,4 +9,4 @@ draft = $preview;
 
 use<../888_1030.scad>
 
-888_1030_drill(draft=draft);
+part_888_1030_drill(draft=draft);

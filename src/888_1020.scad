@@ -35,7 +35,7 @@ module kardan_center_part_model()
 }
 
 
-module 888_1020(draft = true){
+module part_888_1020(draft = true){
 
 
     hall_distance = 35; // distance between axis and magnet
@@ -305,6 +305,6 @@ module position_888_1020(enable = true){
             children();
 }
 
-888_1020(false);
+part_888_1020(false);
 //translate([0,0,40])
    // kardan_center_part_model();

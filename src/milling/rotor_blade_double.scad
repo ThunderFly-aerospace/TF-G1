@@ -17,10 +17,10 @@ module rotor_blade_double(holes = false, draft)
         cube([x_size,y_size, plywood_thickness + core_thickness/2]);
 
     translate([- material_width/2 - side_margin/2, 0, plywood_thickness + core_thickness/2])
-        666_1201(draft = draft, holes = holes);
+        part_666_1201(draft = draft, holes = holes);
 
     translate([material_width/2 + side_margin/2, 0, plywood_thickness + core_thickness/2])
-        666_1201(draft = draft, holes = holes);
+        part_666_1201(draft = draft, holes = holes);
 }
 
 rotor_blade_double(holes = true, draft = false);

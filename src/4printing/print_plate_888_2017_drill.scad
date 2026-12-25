@@ -6,5 +6,5 @@
 
 use <../888_2017_drill.scad>
 
-translate([0, -20, 0]) 888_2017_drill_bottom();
-translate([0, 20, 0]) 888_2017_drill_top();
+translate([0, -20, 0]) part_888_2017_drill_bottom();
+translate([0, 20, 0]) part_888_2017_drill_top();

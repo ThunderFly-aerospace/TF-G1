@@ -5,7 +5,7 @@ $fa = 10;
 
 //sestava listy, závaží, kování
 
-module 666_2300(draft){
+module part_666_2300(draft){
 
 delka_listu = 970;
 sirka_listu = 50;
@@ -110,7 +110,7 @@ translate([0,0,19.5])
 }
 
 //rotate([0,0,-20])
-666_2300(draft);
+part_666_2300(draft);
 
 use <../../lib/stdlib/naca4.scad>
 include <../../../parameters.scad>

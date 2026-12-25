@@ -15,7 +15,7 @@ Rudder_shaft_outside_min_diameter = tail_length * surface_distance(x = Rudder_sh
 
 draft = $preview;
 
-module 666_1028_rudder_shape(draft = true) {
+module part_666_1028_rudder_shape(draft = true) {
   N = 40;
   sweep(gen_dat(M=tail_height / 2, dz=1,N=N), showslices = false);
 
@@ -30,7 +30,7 @@ module 666_1028_rudder_shape(draft = true) {
   function extra_length(i) = gauss(i,50,(tail_bottom_height + Rudder_height / 2) / 2,23);
 }
 
-module 666_1028_rudder_shape_inside(drift = true) {
+module part_666_1028_rudder_shape_inside(drift = true) {
   //TODO: wall thickness repair
   N = 40;
   sweep(gen_dat(M=tail_height / 2 - Rudder_wall_thickness / 2, dz=1,N=N), showslices = false);
@@ -48,12 +48,12 @@ module 666_1028_rudder_shape_inside(drift = true) {
 
 // side_choose -tvar A levá (- 1) nebo pravá (1) strana (ve směru letu)
 
-module 666_1028_body_bottom(side_choose = 1, draft = true) {
+module part_666_1028_body_bottom(side_choose = 1, draft = true) {
     difference(){
 	union(){
 	    //Main Wall-------------------------------------------------
 		intersection(){	    
-			666_1028_rudder_shape();
+			part_666_1028_rudder_shape();
 			translate([tail_length, 0, tail_bottom_height / 2])
 			cube([tail_length * 2, tail_length, tail_bottom_height], center = true);
 		}
@@ -84,7 +84,7 @@ module 666_1028_body_bottom(side_choose = 1, draft = true) {
 
 //Rudder_shaft_outside_shape--------------------------------
 
-module 666_1028_rudder_shaft_shape(draft = true){
+module part_666_1028_rudder_shaft_shape(draft = true){
   N = 40;
   sweep(gen_dat(M=tail_height / 2, dz=1,N=N), showslices = false);
 
@@ -98,7 +98,7 @@ module 666_1028_rudder_shaft_shape(draft = true){
 
 //Rudder_shaft_inside_shape---------------------------------
 
-module 666_1028_rudder_shaft_shape_inside(draft = true){
+module part_666_1028_rudder_shaft_shape_inside(draft = true){
   N = 40;
   sweep(gen_dat(M=tail_height/2-Rudder_wall_thickness/2, dz=1,N=N), showslices = false);
 
@@ -112,7 +112,7 @@ module 666_1028_rudder_shaft_shape_inside(draft = true){
 
 //Rudder_shaft_cutting_shape-------------------------------
 
-module 666_1028_rudder_shaft_shape_cutting(draft = true) {
+module part_666_1028_rudder_shaft_shape_cutting(draft = true) {
   N = 40;
   sweep(gen_dat(M=tail_height / 2, dz=1,N=N), showslices = false);
 
@@ -125,14 +125,14 @@ module 666_1028_rudder_shaft_shape_cutting(draft = true) {
 }
 
 
-module 666_1028_body_middle(side_choose = 1, draft = true) {
+module part_666_1028_body_middle(side_choose = 1, draft = true) {
 	union(){
 		difference(){
 				//Main shape-------------------------------------------------
 
 				intersection(){
 					translate([0 ,0 ,-tail_bottom_height])
-					666_1028_rudder_shape();
+					part_666_1028_rudder_shape();
 					translate([tail_length, 0, Rudder_height / 2])
 					cube([tail_length * 2, tail_length, Rudder_height], center = true);
 				}
@@ -148,7 +148,7 @@ module 666_1028_body_middle(side_choose = 1, draft = true) {
 			//Rudder shaft hole-----------------------------------------
 
 			translate([Rudder_shaft_x_position, 0, -tail_bottom_height])
-			666_1028_rudder_shaft_shape_cutting();
+			part_666_1028_rudder_shaft_shape_cutting();
 
 
 			//Removing material for mount and servo---------------------
@@ -284,12 +284,12 @@ module 666_1028_body_middle(side_choose = 1, draft = true) {
 	}
 }
 
-module 666_1028_body_top(side_choose = 1, draft = true) {
+module part_666_1028_body_top(side_choose = 1, draft = true) {
     difference(){
             //Main Wall-------------------------------------------------
 		intersection(){
 			translate([0, 0, tail_top_height - tail_height])	    
-			666_1028_rudder_shape();
+			part_666_1028_rudder_shape();
 			translate([tail_length, 0, tail_top_height / 2])
 			cube([tail_length * 2, tail_length, tail_top_height], center = true);
 		}
@@ -358,13 +358,13 @@ module 666_1028_body_top(side_choose = 1, draft = true) {
     }
 }
 
-module 666_1028_tube_mount(draft = true) {
+module part_666_1028_tube_mount(draft = true) {
     difference() {
        union() {
             intersection() {
                 //main body
                 translate([- tail_tube_mount_length / 2, 0, - tail_pipe_z_position])
-				666_1028_rudder_shape();
+				part_666_1028_rudder_shape();
                 cube([tail_tube_mount_length - global_clearance, Rudder_depth * 2, tail_tube_mount_height], center = true);
             }
             //tube wall
@@ -410,7 +410,7 @@ module 666_1028_tube_mount(draft = true) {
     }
 }
 
-module 666_1028_rudder(side_choose = 1, draft = true) {
+module part_666_1028_rudder(side_choose = 1, draft = true) {
 	difference(){
 		//Main rudder material-----------------------------
 
@@ -420,7 +420,7 @@ module 666_1028_rudder(side_choose = 1, draft = true) {
 
 			intersection(){
 				translate([0 ,0 ,-tail_bottom_height-global_clearance])
-				666_1028_rudder_shape();
+				part_666_1028_rudder_shape();
 				translate([Rudder_shaft_x_position, -tail_length/2, 0])
 				cube([tail_length*2, tail_length, Rudder_height-global_clearance*2]);
 			}			
@@ -430,7 +430,7 @@ module 666_1028_rudder(side_choose = 1, draft = true) {
 
 			intersection(){
 				translate([Rudder_shaft_x_position ,0 ,-tail_bottom_height-global_clearance])
-				666_1028_rudder_shaft_shape();
+				part_666_1028_rudder_shaft_shape();
 				translate([0, -tail_length/2, 0])
 				cube([tail_length*2, tail_length, Rudder_height-global_clearance*2]);
 			}			
@@ -508,7 +508,7 @@ module 666_1028_rudder(side_choose = 1, draft = true) {
 
 //Shape for top passive rudder------------------------------
 
-module 666_1028_passive_rudder_shape(draft = true){
+module part_666_1028_passive_rudder_shape(draft = true){
   N = 40;
   sweep(gen_dat(M=tail_top_passive_rudder_height / 2, dz=1,N=N), showslices = false);
 
@@ -523,7 +523,7 @@ module 666_1028_passive_rudder_shape(draft = true){
   function extra_length(i) = gauss(i,300,tail_top_passive_rudder_height / 2 + 20,15);
 }
 
-module 666_1028_passive_rudder_shape_inside(){
+module part_666_1028_passive_rudder_shape_inside(){
 	//TODO: wall thickness repair
 	N = 40;
 	sweep(gen_dat(M=tail_top_passive_rudder_height / 2 - Rudder_wall_thickness / 2, dz=1,N=N), showslices = false);
@@ -543,16 +543,16 @@ module 666_1028_passive_rudder_shape_inside(){
 
 //Top passive rudder----------------------------------------
 
-module 666_1028_top_passive_rudder(side_choose = 1, draft = true) {
+module part_666_1028_top_passive_rudder(side_choose = 1, draft = true) {
     difference() {
 	    //Main Wall-------------------------------------------------
 		translate([3, 0, 0])
-		666_1028_passive_rudder_shape();    
+		part_666_1028_passive_rudder_shape();    
 
 
 	    intersection() {
 		translate([3, 0, 0])
-		666_1028_passive_rudder_shape_inside();
+		part_666_1028_passive_rudder_shape_inside();
 
 		difference(){
 			union(){
@@ -617,7 +617,7 @@ module 666_1028_top_passive_rudder(side_choose = 1, draft = true) {
 }
 
 // tyc ke smerovce
-module 666_1028_pipe(){
+module part_666_1028_pipe(){
     translate([0, 0, tail_pipe_z_position])
         rotate([0, -90, 0])
             translate([0, 0, -tail_tube_mount_length])
@@ -628,44 +628,44 @@ module 666_1028_pipe(){
 
 }
 
-module 666_1028_modifiers(side_choose = 1) {
+module part_666_1028_modifiers(side_choose = 1) {
 	
 	//Rudder modifiers------------------------------------
-	666_1028_modifiers_rudder();
+	part_666_1028_modifiers_rudder();
 
 
 	//Top part modifiers----------------------------------
-	666_1028_modifiers_top();
+	part_666_1028_modifiers_top();
 
 
 	//Middle part modifiers-----------------------------
-	666_1028_modifiers_middle();
+	part_666_1028_modifiers_middle();
 
 
 	//Bottom part modifiers-----------------------------
-	666_1028_modifiers_bottom();
+	part_666_1028_modifiers_bottom();
 
 
 	//Passive rudder modifiers--------------------------
 	translate([0, side_choose * (- 1.6), tail_height - 13])
 	rotate([- side_choose * (- tail_angle / 2), 0, 0])
-	666_1028_modifiers_passive_rudder();
+	part_666_1028_modifiers_passive_rudder();
 	
 	
 	/*
 	//Tube mount modifiers------------------------------
-	666_1028_modifiers_tube_mount();
+	part_666_1028_modifiers_tube_mount();
 	*/
 }
 
 
 
-module 666_1028_modifiers_rudder() {
+module part_666_1028_modifiers_rudder() {
 	//Front shaft shape-------------------------------
 
 	intersection(){
 		translate([Rudder_shaft_x_position ,0 , -tail_bottom_height-global_clearance])
-		666_1028_rudder_shaft_shape();
+		part_666_1028_rudder_shaft_shape();
 		translate([0, -tail_length/2, 0])
 		cube([tail_length*2, tail_length, Rudder_height-global_clearance*2]);
 	}			
@@ -683,7 +683,7 @@ module 666_1028_modifiers_rudder() {
 
 
 
-module 666_1028_modifiers_top() {
+module part_666_1028_modifiers_top() {
 	//Modifier for rudder shaft-----------------------
 
 	translate([Rudder_shaft_x_position, 0, (tail_height - tail_bottom_height - Rudder_height)/2])
@@ -708,7 +708,7 @@ module 666_1028_modifiers_top() {
 
 
 
-module 666_1028_modifiers_middle() {
+module part_666_1028_modifiers_middle() {
 	translate([(tail_tube_mount_length) / 2, 0, tail_pipe_z_position-tail_bottom_height])
 	union() {
 		//Modifier for servo hole-----------------------
@@ -725,10 +725,10 @@ module 666_1028_modifiers_middle() {
 
 
 
-module 666_1028_modifiers_bottom() {
+module part_666_1028_modifiers_bottom() {
 	//Main Wall-------------------------------------
 	intersection(){	    
-		666_1028_rudder_shape();
+		part_666_1028_rudder_shape();
 		translate([tail_length, 0, tail_bottom_height / 2])
 		cube([tail_length * 2, tail_length, tail_bottom_height], center = true);
 	}
@@ -749,7 +749,7 @@ module 666_1028_modifiers_bottom() {
 
 
 
-module 666_1028_modifiers_passive_rudder() {
+module part_666_1028_modifiers_passive_rudder() {
 
 	//Modifier for passive rudder screws------------
 	translate([tail_top_passive_rudder_screw_x_position_1, 0, Rudder_depth/2 - 2])
@@ -761,51 +761,51 @@ module 666_1028_modifiers_passive_rudder() {
 
 
 
-module 666_1028_modifiers_tube_mount() {
+module part_666_1028_modifiers_tube_mount() {
 	cube([tail_tube_mount_length - global_clearance, Rudder_depth * 2, tail_tube_mount_height], center = true);
 }
 
 
 
-module 666_1028(side_choose = 1, rudder = true, rudder_angle = 15, pipe = false, draft = true, modifiers = false){
-    666_1028_body_bottom(side_choose);
+module part_666_1028(side_choose = 1, rudder = true, rudder_angle = 15, pipe = false, draft = true, modifiers = false){
+    part_666_1028_body_bottom(side_choose);
 
 	translate([0, 0, tail_bottom_height])
-	666_1028_body_middle(side_choose);
+	part_666_1028_body_middle(side_choose);
 
     if(rudder)
         translate([Rudder_shaft_x_position, 0, tail_bottom_height + global_clearance])
         //rotate([0, 0, rudder_angle])
         translate([-Rudder_shaft_x_position, 0, 0])
-        666_1028_rudder(side_choose);
+        part_666_1028_rudder(side_choose);
 
 	translate([tail_tube_mount_length / 2 - global_clearance / 2, 0, tail_pipe_z_position])
-	666_1028_tube_mount(side_choose);
+	part_666_1028_tube_mount(side_choose);
 
 	translate([0, 0, tail_bottom_height + Rudder_height])
-	666_1028_body_top(side_choose);
+	part_666_1028_body_top(side_choose);
     
 	translate([0, side_choose * (- 1.6), tail_height - 13])
 	rotate([- side_choose * (- tail_angle / 2), 0, 0])
-	666_1028_top_passive_rudder(side_choose);
+	part_666_1028_top_passive_rudder(side_choose);
 
 	if(pipe)
-		666_1028_pipe(side_choose);
+		part_666_1028_pipe(side_choose);
 
 	if(modifiers)
-		666_1028_modifiers(side_choose);
+		part_666_1028_modifiers(side_choose);
 }
 
 /*
 difference(){
-666_1028(side_choose = - 1, draft = true, modifiers = true);
+part_666_1028(side_choose = - 1, draft = true, modifiers = true);
 translate([250,-250,249])
 cube([500,500,500],true);
 }
 */
 
 
-666_1028(side_choose = - 1, draft = true, modifiers = false);
+part_666_1028(side_choose = - 1, draft = true, modifiers = false);
 
 
 echo("vzdálenost tyci:", tail_pipe_distance);

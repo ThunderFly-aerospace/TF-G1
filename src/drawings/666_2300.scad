@@ -5,7 +5,7 @@ $fa = 10;
 
 //sestava listy, závaží, kování
 
-module 666_2300(draft){
+module part_666_2300(draft){
 
 delka_listu = 970;
 sirka_listu = 50;
@@ -135,22 +135,22 @@ union(){
 
 
         rotate([0, 0, 90])
-            translate(888_1101_translation() + [rotor_head_bearing_x_shift,0, rotor_head_height])
-                rotate(888_1101_rotation())
-                    translate(888_1101_prerotpulley_translation())
+            translate(part_888_1101_translation() + [rotor_head_bearing_x_shift,0, rotor_head_height])
+                rotate(part_888_1101_rotation())
+                    translate(part_888_1101_prerotpulley_translation())
     		            import ("../../STL/prerotator_pulley_motor.stl");
 
         rotate([0, 0, 90])
-            translate(888_1101_translation() + [rotor_head_bearing_x_shift,0, rotor_head_height])
-                rotate(888_1101_rotation())
-                    translate(888_1101_rotorpulley_translation())
+            translate(part_888_1101_translation() + [rotor_head_bearing_x_shift,0, rotor_head_height])
+                rotate(part_888_1101_rotation())
+                    translate(part_888_1101_rotorpulley_translation())
     		            import ("../../STL/rotor_pulley.stl");
 
     }
 }
 
 //rotate([0,0,-20])
-666_2300(draft);
+part_666_2300(draft);
 
 use <../lib/stdlib/naca4.scad>
 use <888_1101.scad>

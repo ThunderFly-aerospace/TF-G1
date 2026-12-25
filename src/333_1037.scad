@@ -17,7 +17,7 @@ $vpt = [0, 0, 0];
 $vpd = 1960;
 */
 
-module 333_1037(twosided = true, draft = false){
+module part_333_1037(twosided = true, draft = false){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
@@ -101,7 +101,7 @@ module 333_1037(twosided = true, draft = false){
 
 }
 
-module 333_1037_doc(length = 970, material_width = 70, twosided = true, draft = false){
+module part_333_1037_doc(length = 970, material_width = 70, twosided = true, draft = false){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
     translate([0, 0, DOC_HEIGHT])
@@ -132,7 +132,7 @@ module 333_1037_doc(length = 970, material_width = 70, twosided = true, draft = 
 
 }
 
-333_1037(twosided = true, draft = draft);
+part_333_1037(twosided = true, draft = draft);
 //333_1037_doc(length=970);
 
 

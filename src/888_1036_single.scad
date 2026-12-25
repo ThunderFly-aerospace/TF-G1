@@ -10,7 +10,7 @@ strap_width = 22;
 strap_thickness = 3;
 
 
-module 888_1036_single(){
+module part_888_1036_single(){
     $fn = 80;
 
 
@@ -56,4 +56,4 @@ module 888_1036_single(){
 
 
 
-888_1036_single();
+part_888_1036_single();

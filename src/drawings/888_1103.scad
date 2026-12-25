@@ -13,33 +13,33 @@ difference(){
     union(){
 
 translate([-engine_holder_beam_depth, 0, 0])
-    888_1004();
+    part_888_1004();
 
-888_1005();
+part_888_1005();
 
 // rotorova hlava
 //translate([main_pilon_position, 0, height_of_vertical_tube])
 //rotate(180)
-//    888_1029();
+//    part_888_1029();
 
 // stredni patka pro pripevneni pylonu
 //translate([-engine_holder_beam_depth+beam_patern*9.25, 0, beam_thickness/2])
 //    rotate(180)
-//        888_1030();
+//        part_888_1030();
 
 // bocni patky pro pripevneni pylonu
 //translate([-engine_holder_beam_depth+beam_patern*5.5, 0, 0])
 //    rotate(180)
-//        888_1031();
+//        part_888_1031();
 //translate([-engine_holder_beam_depth+beam_patern*5.5, 0, 0])
 ///    mirror([0, 1, 0])
 //    rotate(180)
-//        888_1031();
+//        part_888_1031();
 
 // motor
 //color([0.8, 0.8, 0.8, 0.2])
-//translate([0, 0, 0]) rotate([0,-90,0]) 888_1026();
-//translate([0, 0, -beam_thickness_below]) rotate([0, 0,0]) 888_2009();
+//translate([0, 0, 0]) rotate([0,-90,0]) part_888_1026();
+//translate([0, 0, -beam_thickness_below]) rotate([0, 0,0]) part_888_2009();
 
 
 //%translate([main_pilon_position, 0, 0])

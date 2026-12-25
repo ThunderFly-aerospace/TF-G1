@@ -2,7 +2,7 @@ include <../parameters.scad>
 
 draft = $preview;
 
-module 888_1023(height = 3, draft = true){
+module part_888_1023(height = 3, draft = true){
 
     inner_diameter = M8_screw_diameter;
     outer_diameter = bearing_efsm_12_d + 3;
@@ -24,4 +24,4 @@ module 888_1023(height = 3, draft = true){
     }
 }
 
-888_1023(3, draft);
+part_888_1023(3, draft);

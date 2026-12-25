@@ -2,7 +2,7 @@ use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>
 
 
-module 666_3067(){
+module part_666_3067(){
 
 height = 36;
 
@@ -17,4 +17,4 @@ height = 36;
 }
 
 
-666_3067();
+part_666_3067();

@@ -18,13 +18,13 @@ use <../lib/igus.scad>
 use <../lib/motor.scad>
 
 
-function 888_1101_translation() = [rotor_head_width/2 - 17.5, 0, -height_666_1026];
-function 888_1101_joint_translation() = [-rotor_head_bearing_x_shift, 0, rotor_head_height-height_666_1026];
-function 888_1101_prerotpulley_translation() = [rotor_head_prerotator_distance , 0,  rotor_head_limiter_below + rotor_head_plate_bearing_center_distance];
-function 888_1101_rotorpulley_translation() = [0 , 0,  rotor_head_limiter_below + rotor_head_plate_bearing_center_distance];
-function 888_1101_rotation() = [rotor_head_roll, rotor_head_pitch+rotor_head_rank_angle, 0];
+function part_888_1101_translation() = [rotor_head_width/2 - 17.5, 0, -height_666_1026];
+function part_888_1101_joint_translation() = [-rotor_head_bearing_x_shift, 0, rotor_head_height-height_666_1026];
+function part_888_1101_prerotpulley_translation() = [rotor_head_prerotator_distance , 0,  rotor_head_limiter_below + rotor_head_plate_bearing_center_distance];
+function part_888_1101_rotorpulley_translation() = [0 , 0,  rotor_head_limiter_below + rotor_head_plate_bearing_center_distance];
+function part_888_1101_rotation() = [rotor_head_roll, rotor_head_pitch+rotor_head_rank_angle, 0];
 
-module 888_1101(){
+module part_888_1101(){
     //888_1029();
     //888_1029_servoholder();
     difference(){union(){
@@ -32,7 +32,7 @@ module 888_1101(){
             rotate([rotx, rotor_head_rank_angle, 180])
                 translate([rotor_head_bearing_x_shift, 0, 6])
                     rotate([180, 0, 0])
-                        888_1022();
+                        part_888_1022();
 
         import("../STL/888_1029.stl", convexity=4);
 
@@ -62,5 +62,5 @@ module 888_1101(){
     }
 }
 
-translate(888_1101_translation())
-    888_1101();
+translate(part_888_1101_translation())
+    part_888_1101();

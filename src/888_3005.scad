@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-module 888_3016(draft = true){
+module part_888_3016(draft = true){
 
     inner_diameter = M6_screw_diameter - 0.25;
     outer_diameter = bearing_efsm_10_d + 3;
@@ -15,4 +15,4 @@ module 888_3016(draft = true){
         cylinder(h = 2 * bearng_ball_height , d = inner_diameter, $fn = 50);
     }
 }
-888_3016();
+part_888_3016();

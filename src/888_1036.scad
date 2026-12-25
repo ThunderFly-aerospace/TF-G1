@@ -10,7 +10,7 @@ strap_width = 22;
 strap_thickness = 3;
 
 
-module 888_1036(){
+module part_888_1036(){
     $fn = 80;
 
     difference(){
@@ -71,4 +71,4 @@ module 888_1036(){
 
 
 
-888_1036();
+part_888_1036();

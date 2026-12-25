@@ -17,7 +17,7 @@ rotor_bearing_spacer_rim_diameter = 12;
 rotor_bearing_space_axis_diameter = M8_screw_diameter; //TODO: Není tento parametr nějak moc velký???
 
 
-module 888_1021(){
+module part_888_1021(){
     difference(){
         union(){
             cylinder(d = rotor_bearing_spacer_diameter, rotor_bearing_spacer_height - rotor_bearing_spacer_rim_height );
@@ -30,4 +30,4 @@ module 888_1021(){
 
 
 
-888_1021();
+part_888_1021();

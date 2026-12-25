@@ -2,7 +2,7 @@
 
 wall_thickness=10; 
 
-module 888_1009_cradle_half(x_size = 100, y_size = 20, z_size = 20, thickness = 10){        //kolébka
+module part_888_1009_cradle_half(x_size = 100, y_size = 20, z_size = 20, thickness = 10){        //kolébka
     //základní deska
     translate([0,-y_size/2,0])
         cube([x_size/2 - wall_thickness*1.5,y_size,thickness]);
@@ -36,11 +36,11 @@ module 888_1009_cradle_half(x_size = 100, y_size = 20, z_size = 20, thickness = 
 }
 
 
-module 888_1009_cradle(x_size = 180, y_size = 80, z_size = 20, thickness = 10){     //kolébka
+module part_888_1009_cradle(x_size = 180, y_size = 80, z_size = 20, thickness = 10){     //kolébka
 
-    888_1009_cradle_half();
+    part_888_1009_cradle_half();
     mirror([1,0,0])
-        888_1009_cradle_half();
+        part_888_1009_cradle_half();
 
     thickness = 12; 
     translate([0,0,thickness/2])
@@ -73,10 +73,10 @@ module 888_1009_cradle(x_size = 180, y_size = 80, z_size = 20, thickness = 10){ 
             }
 }
 
-        888_1009_cradle();
+        part_888_1009_cradle();
 /*
 translate([10,45,100])
-        888_1009_shape();
+        part_888_1009_shape();
 */
 
 

@@ -10,7 +10,7 @@ screw_distance = 42.5;
 stops_overhang = 3;
 layer_height = 0.2;
 
-module 888_2026() {
+module part_888_2026() {
     difference() {
         union() {
             translate([0, 0, -5])
@@ -76,4 +76,4 @@ module 888_2026() {
     }
 }
 
-888_2026();
+part_888_2026();

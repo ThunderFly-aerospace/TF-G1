@@ -9,13 +9,13 @@ module left_rudder(draft){
 		rotate([0,90,0])
 			translate([150 - Rudder_depth + gap_width*1.5 + 0.14,Rudder_length - gap_width - (150 - Rudder_length)/2 - gap_width/2,-gap_width*0.3])
 	    		rotate([90,-87 ,0])
-	        		666_1028_rudder_flightgear(draft);
+	        		part_666_1028_rudder_flightgear(draft);
 /*
 	translate([length_of_main_tube - 80 + global_clearance,0,0])
 		rotate([0,-90,180])
 			translate([150 - Rudder_depth + gap_width*1.5 + 0.14,Rudder_length - gap_width - (150 - Rudder_length)/2 - gap_width/2,-gap_width*0.3])
 	    		rotate([90,-87 ,0])
-	        		666_1028_rudder_flightgear(draft);*/
+	        		part_666_1028_rudder_flightgear(draft);*/
 }
 
 
