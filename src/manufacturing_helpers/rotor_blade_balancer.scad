@@ -114,4 +114,4 @@ thickness = 12;
 }
 //crandle();
 
-include <../parameters.scad>
+include <../../parameters.scad>

@@ -1,4 +1,4 @@
-include <../../parameters.scad>
+include <../../../parameters.scad>
 use <../888_1013.scad>
 
 draft = false;

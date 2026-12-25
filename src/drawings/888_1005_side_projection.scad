@@ -13,5 +13,5 @@ translate(center_of_gravity_position)
 
 projection(cut = false)  888_1005(draft);
 
-use <./888_1005.scad>
+use <../888_1005.scad>
 

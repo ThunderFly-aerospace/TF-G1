@@ -214,6 +214,6 @@ use<../666_1026.scad>
 use<../888_1012.scad>
 
 
-use <./../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>
 

@@ -152,6 +152,6 @@ union(){
 //rotate([0,0,-20])
 666_2300(draft);
 
-use <./../lib/naca4.scad>
-use <./../888_1101.scad>
+use <../lib/stdlib/naca4.scad>
+use <888_1101.scad>
 include <../../parameters.scad>

@@ -38,5 +38,5 @@ translate([0,0,19.5])
 //rotate([0,0,-20])
 rotor_blades(draft);
 
-use <../../lib/naca4.scad>
+use <../../lib/stdlib/naca4.scad>
 include <../../../parameters.scad>

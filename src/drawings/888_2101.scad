@@ -1,6 +1,6 @@
 draft = true;
 
-use <./lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>
 
 use <../888_2002.scad>

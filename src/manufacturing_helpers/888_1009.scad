@@ -303,5 +303,5 @@ translate([0,0,44.5])
 
 
 include <../../parameters.scad>
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 

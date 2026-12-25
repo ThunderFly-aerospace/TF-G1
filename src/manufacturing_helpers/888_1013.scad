@@ -464,5 +464,5 @@ translate([-400,0,0])
 use <../888_1008.scad>
 use <../lib/curvedPipe.scad>
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad> 

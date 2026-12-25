@@ -1,4 +1,4 @@
-use <./lib/naca4.scad>
+use <lib/stdlib/naca4.scad>
 include <../parameters.scad>
 draft = true;
 $fs =  draft ? 50 :100;

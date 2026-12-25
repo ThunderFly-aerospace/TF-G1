@@ -105,7 +105,7 @@ module 888_1007_doc(){
 888_1007_doc();
 
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>
 
 use<../666_1026.scad>
