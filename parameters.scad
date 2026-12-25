@@ -260,8 +260,14 @@ rotor_height = height_of_vertical_tube + main_tube_outer_diameter/2 + 2*global_c
 center_of_gravity_position = [main_pilon_position - tan(gliding_aggle)*rotor_height, 0, 0];
 
 
-//Cover pilon division - na výšku (v ose Z)
-cover_pilon_division = [0,170,height_of_vertical_tube + main_tube_outer_diameter + coupling_wall_thickness];
+// Kryt pylonu 888_1024. Dole obepina limec horniho krytu (profil cover_pilon_naca), nad nim se zuzuje podle trubek.
+cover_pilon_length = 170;           // delka profilu u limce
+cover_pilon_collar_z = 150;         // horni hrana limce, od ni nahoru se kryt zuzuje
+cover_pilon_top_z = 275;            // horni hrana krytu, tesne pod drzakem serv rotorove hlavy
+cover_pilon_top_x = 19;             // o kolik je nahore nabezna hrana vic vzadu, odtokova hrana je temer svisla
+cover_pilon_top_length = 150;
+cover_pilon_top_naca = 0050;
+cover_pilon_clamp_z = [185, 243];   // vysky objimek na prednich trubkach
 
 //pozice šroubů
 	//horní kryt
@@ -334,11 +340,6 @@ maximum_printable_size = 150;
 // Predni PODVOZEK
 
 front_undercarriage_bearing_distance = 10;
-
-
-////Pitotova trubice
-Pitot_tube_diameter = 4.02 + 1;
-Distance_hole_from_tube = 11.92;  //vzdálenost otvoru pro připevnění od samotné trubičky
 
 
 ////směrové kormidlo

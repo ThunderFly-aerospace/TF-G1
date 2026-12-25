@@ -9,5 +9,6 @@ use <../888_1024.scad>
 
 draft = false;
 
-rotate([0,180,0])
-    part_888_1024_A(draft);
+// predni dil krytu pylonu, tiskne se vzhuru nohama
+rotate([0, 180, 0])
+    part_888_1024_front(draft);

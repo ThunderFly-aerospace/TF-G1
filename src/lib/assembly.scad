@@ -39,6 +39,7 @@ use <../888_1004.scad>
 use <../888_1005.scad>
 use <../888_2009.scad>
 use <../888_1020.scad>
+use <../888_1024.scad>
 use <../888_1025.scad>
 use <../888_1026.scad>
 use <../888_1029.scad>
@@ -92,6 +93,12 @@ module assembly(){
 // Top cover
         if(stl){rotate([180, 0, 0]) %import("../../STL/888_1025.stl", convexity=4);}
          else{rotate([180, 0, 0]) position_888_1025(){part_888_1025(top = false); part_888_1025(top = true);}}
+
+// Kryt pylonu
+        translate([cover_pilon_position - engine_holder_beam_depth, 0, 0]){
+            if(stl){%import("../../STL/888_1024.stl", convexity=4);}
+            else{part_888_1024();}
+        }
       }
 
 // Nosnik
