@@ -1,10 +1,16 @@
-STL_DIR=STL
-AMF_DIR=AMF
-IMG_DIR=images
-SRC_DIR=src
-DEP_DIR=dep
-GCD_DIR=gcode
-INI_DIR=slicing
-GIT_ROOT=.
+# make            STL and previews of all parts
+# make drawings   STL and previews of the assemblies
+# make plates     3MF and gcode for printing into build/
+# One part: make -C src 888_1020
 
-include utils/Makefile
+.PHONY: parts drawings plates
+
+parts:
+	$(MAKE) -C src
+	$(MAKE) -C src/blades
+
+drawings:
+	$(MAKE) -C src/drawings
+
+plates:
+	$(MAKE) -C src/4printing

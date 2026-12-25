@@ -7,7 +7,7 @@ include <../lib/dimlines.scad>
 DIM_LINE_WIDTH = .025 * DOC_SCALING_FACTOR;
 DIM_SPACE = .1 * DOC_SCALING_FACTOR;
 
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -41,7 +41,7 @@ painting_helper(draft = draft, holes = true);
 
 
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 use <../lib/bevel.scad>
 use <../lib/dimlines.scad>
 include <../../parameters.scad>

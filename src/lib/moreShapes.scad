@@ -201,7 +201,7 @@ module rounded_cylinder(r, h, r2, roundBothEnds=false)
         }
 }
 
-module sector(r, a, h, , center = true) {
+module sector(r, a, h, center = true) {
     linear_extrude(height = h, center = center)
         intersection() {
             circle(r = r, center = true);

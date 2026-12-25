@@ -1,5 +1,5 @@
 			       //improving rendering speed.
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -21,7 +21,7 @@ translate([0,0,19.5])
 						
 						translate([-sirka_listu/2, delka_listu/2,6])
 							rotate([0,rotor_blade_AOA,0])
-								import ("../../../STL/rotor_blade.stl", , convexity=3);
+								import ("../../../STL/rotor_blade.stl", convexity=3);
 
 			rotate([0,0,180])
 				translate([-24.4,40.7,19.0])
@@ -38,5 +38,5 @@ translate([0,0,19.5])
 //rotate([0,0,-20])
 rotor_blades(draft);
 
-use <../../lib/naca4.scad>
+use <../../lib/stdlib/naca4.scad>
 include <../../../parameters.scad>

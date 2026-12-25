@@ -3,9 +3,10 @@ include <../parameters.scad>
 use <888_1004.scad>
 
 $fn = 80;
-draft = true;
+draft = $preview;
 
 module 888_1034(){
+    $fn = 80;
     difference(){
         hull(){
             //cylinder(d = tube_for_undercarriage_outer_diameter + 2* beam_min_wall, h = tube_for_undercarriage_outer_diameter + 2*beam_min_wall, center = true);

@@ -3,6 +3,7 @@ include <../../parameters.scad>
 $fn = 90;
 
 module 888_9001(){
+    $fn = 90;
     wall = 4;
     height = 10;
 

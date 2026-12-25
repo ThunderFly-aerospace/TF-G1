@@ -8,7 +8,7 @@ $vpt = [310, 38, 0];
 $vpd = 1135;
 
 
-draft = true;
+draft = $preview;
 
 
 /*666_1029_B(draft);

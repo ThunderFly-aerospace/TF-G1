@@ -5,7 +5,7 @@ use <lib/igus.scad>
 use <lib/vector.scad>
 
 //improving rendering speed.
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 
 
 module 888_2013(rotate = false){

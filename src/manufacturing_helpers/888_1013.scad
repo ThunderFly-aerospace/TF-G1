@@ -1,8 +1,9 @@
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
 module 888_1013(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 polomer = radius_undercarriage - tube_for_undercarriage_outer_diameter/2;
 
@@ -222,6 +223,7 @@ difference(){
 
 //upínka
 module 888_1013_A(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 	//rotate([0,0,-20])
 		union(){
@@ -235,6 +237,7 @@ module 888_1013_A(){
 
 //přípravky pro zaoblení 2 a 3
 module 888_1013_B(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	intersection(){
 				888_1013();
 		translate([2,-20,-100])
@@ -262,6 +265,7 @@ module 888_1013_B(){
 }
 
 module 888_1013_C(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 	intersection(){
 				888_1013();
@@ -283,11 +287,13 @@ module 888_1013_C(){
 
 
 module 888_1013_D(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
 			888_1013_B();
 }
 
 module 888_1013_E(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
 			888_1013_C();
 
@@ -296,6 +302,7 @@ module 888_1013_E(){
 
 //přípravek pro zaoblení 1 a 4
 module 888_1013_F(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 w = radius_undercarriage - tube_for_undercarriage_outer_diameter/2 + tube_for_undercarriage_outer_diameter/4;
 render()
 	difference(){
@@ -387,6 +394,7 @@ render()
 
 //přípravky pro zaoblení 1 a 4
 module 888_1013_G(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	intersection(){
 			888_1013_F();
 	translate([-10,-40,-10])
@@ -395,6 +403,7 @@ module 888_1013_G(){
 }
 
 module 888_1013_H(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	intersection(){
 			888_1013_F();
 	translate([-10,300,-10])
@@ -403,11 +412,13 @@ module 888_1013_H(){
 }
 
 module 888_1013_I(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
 			888_1013_G();
 }
 
 module 888_1013_J(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 	mirror([1,0,0])
 			888_1013_H();
 }
@@ -464,5 +475,5 @@ translate([-400,0,0])
 use <../888_1008.scad>
 use <../lib/curvedPipe.scad>
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad> 

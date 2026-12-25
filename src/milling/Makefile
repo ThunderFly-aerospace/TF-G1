@@ -1,36 +1,19 @@
-STL_DIR=../../STL
-IMG_DIR=../../images
-DXF_DIR=./DXF
-SRC_DIR=./
-PLATE_DIMMENSIONS=120
-SIMARRANGE=/usr/local/bin/simarrange
-STLSORT=stlsort
-OPENSCAD_APP=openscad-nightly
+GIT_ROOT = ../..
+STL_DIR = STL
+IMG_DIR = images
+PROCESSOR3D_PARAM = --no_gcode --no_3mf --no_json
+# 2D outlines, see the dxf target
+SKIP = 666_1038 666_1050_projection 666_1206_projection rotor_blade_quad
 
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
-TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(STL_DIR)/%.stl, $(SOURCES))
-IMAGES=$(patsubst $(SRC_DIR)/%.scad, $(IMG_DIR)/%.png, $(SOURCES))
+include ../../utils/Makefile
 
-all: default images
+# DXF for the milling machine: make dxf
+# 666_1038 is drawn by hand, DXF/666_1038.dxf is its source
+DXF_FILES = $(patsubst %, DXF/%.dxf, $(filter-out 666_1038, $(SKIP)))
+OPENSCAD_BIN ?= openscad
 
-calibration:
-	openscad -m make -o calibration.stl calibration.scad
+.PHONY: dxf
+dxf: $(DXF_FILES)
 
-default: $(TARGETS)
-
-$(STL_DIR)/%.stl: $(SRC_DIR)/%.scad
-	$(OPENSCAD_APP) -m make -o $@ $<
-	$(STLSORT) $@ || :
-	
-images: $(IMAGES)
-
-$(IMG_DIR)/%.png: $(SRC_DIR)/%.scad
-	$(OPENSCAD_APP) -m make --render -o $@ $<
-
-arrange: default
-	 $(SIMARRANGE) -x $(PLATE_DIMMENSIONS) -y $(PLATE_DIMMENSIONS) $(ARRANGE_TARGETS)
-	 
-clean:
-	rm -f calibration.stl
-	rm -f $(STL_DIR)/*.stl
-	rm -f $(IMG_DIR)/*.png
+DXF/%.dxf: %.scad
+	$(OPENSCAD_BIN) -o $@ $<

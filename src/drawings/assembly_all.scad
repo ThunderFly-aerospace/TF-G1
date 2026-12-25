@@ -1,7 +1,7 @@
+//@set_views(top, front, right)
+
 include <../lib/assembly.scad>
 
-$vpr = [55.00, 0.00, 25.00];
-$vpd = 3962.06;
 
 
 rotor = true;
@@ -20,6 +20,7 @@ rotor_head_prerotator = true;
 motor = true;
 tail = true;
 battery = true;
+pipe_clamps = true;
 propeller = true;
 
 

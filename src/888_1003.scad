@@ -1,4 +1,5 @@
 module 666_1004_mod(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 width_mod = main_tube_outer_diameter + 2*(main_tube_outer_diameter/5) + global_clearance;
 depth_mod = main_tube_outer_diameter*2 + 2*(main_tube_outer_diameter/5) + main_tube_outer_diameter/ + global_clearance;
@@ -30,12 +31,13 @@ height_mod = width_mod;
 }
    
 
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
 
 module 888_1003(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 //umístění OpticalFlow senzoru
 union(){
@@ -170,6 +172,7 @@ mirror([1,0,0])
 }
 
 module 888_1003_print(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 intersection(){
     translate([bottom_cover_division[3] + bottom_cover_division[1]*0.75,-main_tube_outer_diameter,0])
         rotate([0,90,0])
@@ -188,6 +191,6 @@ drop ();
 
 use <666_1029.scad>
 use <888_1000.scad>
-use <./lib/naca4.scad>
+use <lib/stdlib/naca4.scad>
 include <../parameters.scad>
 

@@ -7,7 +7,7 @@ include <./lib/dimlines.scad>
 DIM_LINE_WIDTH = .025 * DOC_SCALING_FACTOR;
 DIM_SPACE = .1 * DOC_SCALING_FACTOR;
 
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -18,6 +18,7 @@ $vpd = 1960;
 */
 
 module 666_1201(draft = false, holes = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -120,6 +121,7 @@ module 666_1201(draft = false, holes = true){
 }
 
 module 666_1201_doc(length = 970, material_width = 50, twosided = true, draft = false){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     translate([0, 0, DOC_HEIGHT])
     color("Black")
@@ -148,6 +150,7 @@ module 666_1201_doc(length = 970, material_width = 50, twosided = true, draft = 
 }
 
 module position_666_1201(flapping = 0, rotate = 0){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
   rotate([0, 0, -rotor_delta + rotate])
     rotate([flapping, 0, 0])
       rotate([0, 0, rotor_delta])

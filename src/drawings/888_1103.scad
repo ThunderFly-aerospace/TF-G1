@@ -1,13 +1,13 @@
 
-draft = true;
-include <../parameters.scad>
-use <888_1004.scad>
-use <888_1005.scad>
-use <888_2009.scad>
-use <888_1026.scad>
-use <888_1029.scad>
-use <888_1030.scad>
-use <888_1031.scad>
+draft = $preview;
+include <../../parameters.scad>
+use <../888_1004.scad>
+use <../888_1005.scad>
+use <../888_2009.scad>
+use <../888_1026.scad>
+use <../888_1029.scad>
+use <../888_1030.scad>
+use <../888_1031.scad>
 
 difference(){
     union(){

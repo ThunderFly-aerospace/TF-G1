@@ -1,5 +1,5 @@
 			       //improving rendering speed.
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -152,6 +152,6 @@ union(){
 //rotate([0,0,-20])
 666_2300(draft);
 
-use <./../lib/naca4.scad>
-use <./../888_1101.scad>
+use <../lib/stdlib/naca4.scad>
+use <888_1101.scad>
 include <../../parameters.scad>

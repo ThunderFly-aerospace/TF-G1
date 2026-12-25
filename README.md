@@ -49,11 +49,13 @@ In case you want to contribute to the open-source project we have a [contributio
 
 Most of the components are coded in OpenSCAD. To render all components run the following commands in Linux CLI:
 
+    git submodule update --init src/lib/stdlib slicing/3Dprinter_configs
+
     sudo pip install stlsort
 
-    sudo apt install python3-numpy-stl
-
     make
+
+The files are rendered by processor3D and [our OpenSCAD fork](https://github.com/ThunderFly-aerospace/openscad). The path to OpenSCAD can be set in the `OPENSCAD_BIN` environment variable. A single part is rendered by `make -C src 888_1020`.
 
 The design files and related documents are covered by [GNU GENERAL PUBLIC LICENSE Version 3](https://www.gnu.org/licenses/gpl-3.0.en.html)
 

@@ -11,6 +11,7 @@ strap_thickness = 3;
 
 
 module 888_1036_single(){
+    $fn = 80;
 
 
     difference(){

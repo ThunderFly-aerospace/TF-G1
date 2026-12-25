@@ -1,5 +1,5 @@
 include <../../parameters.scad>
-draft = true;
+draft = $preview;
 
 module tube_cutter(draft = true){
 

@@ -26,16 +26,19 @@ fn_bevel=16 ;
 $fn=32;
 
 module part_base(){
+    $fn=32;
 	cube([60,30,20]);
 }
 
 module part1(){
+    $fn=32;
 	translate([25,15,20])
 		rotate([0,0,0])
 			cylinder(40,10,5,true,$fn=3);
 }
 
 module part2(){
+    $fn=32;
 	translate([25,15,20])
 		difference(){
 		rotate([90,0,0])
@@ -45,6 +48,7 @@ module part2(){
 }
 
 module part3(){
+    $fn=32;
 	translate([25,15,20])
 		rotate([0,135,0])
 			translate([-10,0,0])
@@ -53,6 +57,7 @@ module part3(){
 
 
 module part4(){
+    $fn=32;
 	translate([25,15,0])
 			translate([-10,0,0])
 			cube([10,10,100]);
@@ -62,12 +67,14 @@ module part4(){
 }
 
 module slice(h){
+    $fn=32;
 	projection(cut=true)
 		translate([0,0,-h])
 			children(0);
 }
 
 module edge(){
+    $fn=32;
 	difference(){
 		minkowski(){
 			children(0);
@@ -78,6 +85,7 @@ module edge(){
 }
 
 module bev(i){
+    $fn=32;
 	minkowski(){
 		children(0);
 		circle(r_bev(i));
@@ -85,10 +93,12 @@ module bev(i){
 }
 
 module extrude(){
+    $fn=32;
 	linear_extrude(height=e)children(0);
 }
 
 module bevel(h,h_bevel,r_bevel,fn_bevel){
+    $fn=32;
 	translate([0,0,h])
 		for(i=[0:1/fn_bevel:1-1/fn_bevel]){
 			hull(){

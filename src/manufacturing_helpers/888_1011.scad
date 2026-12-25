@@ -1,4 +1,4 @@
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -125,5 +125,5 @@ translate([-130,0,-20])
 use <../888_1008.scad>
 use <../lib/curvedPipe.scad>
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>

@@ -11,6 +11,7 @@ vesc6_mount_holes_distance = 39;
 vesc6_width = 70;
 
 module 888_1035(offset = 0){
+    $fn = 80;
 
     difference(){
         union(){

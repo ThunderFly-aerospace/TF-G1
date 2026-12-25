@@ -9,6 +9,7 @@ cover = true;
 pilon_mount = true;
 rotor_head = true;
 motor = true;
+battery = true;
 tail = true;
 
 

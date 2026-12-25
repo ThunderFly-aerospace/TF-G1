@@ -1,6 +1,6 @@
 /dep
 /tmp
-*/tmp
+tmp/
 *.FCStd1
 
 src/4printing/tmp/
@@ -14,3 +14,9 @@ src/drawings/tmp/
 src/testing/tmp/
 
 *.tmp
+
+# Printable files, see utils/Makefile
+/build/
+
+# Links to the profiles of the selected printer
+/slicing/*.ini

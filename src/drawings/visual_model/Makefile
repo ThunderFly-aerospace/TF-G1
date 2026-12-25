@@ -1,34 +1,6 @@
-STL_DIR=../../../STL/visual_models
-SRC_DIR=./
-PLATE_DIMMENSIONS=120
-SIMARRANGE=/usr/local/bin/simarrange
-STLSORT=stlsort
-OPENSCAD_APP=openscad
+GIT_ROOT = ../../..
+STL_DIR = STL/visual_models
+IMG_DIR = images/visual_models
+PROCESSOR3D_PARAM = --no_gcode --no_3mf --no_json --no_png
 
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
-TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(STL_DIR)/%.stl, $(SOURCES))
-
-
-all: default
-
-calibration:
-	openscad -m make -o calibration.stl calibration.scad
-
-default: $(TARGETS)
-
-$(STL_DIR)/%.stl: $(SRC_DIR)/%.scad
-	$(OPENSCAD_APP) -m make -o $@ $<
-	$(STLSORT) $@ || :
-	
-images: $(IMAGES)
-
-$(IMG_DIR)/%.png: $(SRC_DIR)/%.scad
-	$(OPENSCAD_APP) -m make --render -o $@ $<
-
-arrange: default
-	 $(SIMARRANGE) -x $(PLATE_DIMMENSIONS) -y $(PLATE_DIMMENSIONS) $(ARRANGE_TARGETS)
-	 
-clean:
-	rm -f calibration.stl
-	rm -f $(STL_DIR)/*.stl
-	rm -f $(IMG_DIR)/*.png
+include ../../../utils/Makefile

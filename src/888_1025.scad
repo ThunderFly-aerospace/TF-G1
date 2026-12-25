@@ -5,12 +5,13 @@ $vpt = [ 307.28, 104.40, -30.79 ];
 $vpd = 1433.98;
 */
 //improving rendering speed.
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
 
 module cover_screw(position_number, top = true, draft = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     //funkce
 
     height = top? main_tube_outer_diameter/4: -main_tube_outer_diameter/4;
@@ -48,6 +49,7 @@ module cover_screw(position_number, top = true, draft = true){
 
 /////////////////////////////////////
 module 888_1025(draft = true, top = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
@@ -207,18 +209,18 @@ module 888_1025(draft = true, top = true){
                     translate([7,-5,0])
                         rotate([0,0,(15 + surface_angle(x = top_cover_division[3]/hull_drop_length, naca = hull_airfoil_thickness, open = false))])
                             rotate([90,0,-90])
-                                bolt(size = 3, length = 12, pocket = true, pocket_size = 35);
+                                bolt(size = 3, length = 12, pocket = true, head_pocket_size = 35, nut_pocket_size = 35);
 
             rotate([-45,0,0])
                 translate([hull_drop_length * (top_cover_division[3]/hull_drop_length), hull_drop_length * surface_distance(x = top_cover_division[3]/hull_drop_length, naca = hull_airfoil_thickness, open = false),0])
                     translate([7,-5,0])
                         rotate([0,0,(15 + surface_angle(x = top_cover_division[3]/hull_drop_length, naca = hull_airfoil_thickness, open = false))])
                             rotate([90,0,-90])
-                                bolt(size = 3, length = 12, pocket = true, pocket_size = 35);
+                                bolt(size = 3, length = 12, pocket = true, head_pocket_size = 35, nut_pocket_size = 35);
 
             //šrouby lemu
             if (top == true){
-                for (position_number = [1:5])
+                for (position_number = [1:6])   // 6 je zadni limec 888_1005_rear
                 {
                     cover_screw(position_number, top = true, draft = draft);
                     mirror([0,0,1])
@@ -226,7 +228,7 @@ module 888_1025(draft = true, top = true){
                 }
             }
             else{
-                for (position_number = [1:5])
+                for (position_number = [1:6])   // 6 je zadni limec 888_1005_rear
                 {
                     cover_screw(position_number, top = false, draft = draft);
                     mirror([0,0,1])
@@ -243,6 +245,7 @@ module 888_1025(draft = true, top = true){
 
 
 module 888_1025_part_A(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -367,6 +370,7 @@ module 888_1025_part_A(part_number, draft){
 
 
 module 888_1025_part_B(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
@@ -489,6 +493,7 @@ module 888_1025_part_B(part_number, draft){
 }
 
 module 888_1025_part_C(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
@@ -631,6 +636,7 @@ module 888_1025_part_C(part_number, draft){
 }
 
 module 888_1025_part_D(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
@@ -777,7 +783,8 @@ module 888_1025_part_D(part_number, draft){
 
 
 module position_888_1025(){
-    translate([-engine_holder_beam_depth - hull_wall_thickness, 0, 0]) // musí to být posunuto asi o těch 6mm a nevím proč.
+    $fs = $preview ? 5 : 0.5; $fa = 10;
+    translate([-engine_holder_beam_depth, 0, 0]) // stejne jako limec 888_1005, aby sedely otvory pro srouby #260
         rotate([-90,0,0])
             children();
 }

@@ -9,6 +9,8 @@ pilon_mount = true;
 rotor_head = true;
 motor = true;
 tail = true;
+battery = true;
+pipe_clamps = true;
 
 
 print = true;

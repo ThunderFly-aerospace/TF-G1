@@ -12,7 +12,7 @@ DIM_SPACE = .1 * DOC_SCALING_FACTOR;
 $vpt = [67, 182, 195];
 $vpd = 1800;
 */
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -105,7 +105,7 @@ module 888_1007_doc(){
 888_1007_doc();
 
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>
 
 use<../666_1026.scad>

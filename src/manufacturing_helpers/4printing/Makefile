@@ -1,35 +1,8 @@
-STL_DIR=../../../STL/manufacturing_helpers
-IMG_DIR=../../../images
-SRC_DIR=./
-PLATE_DIMMENSIONS=120
-SIMARRANGE=/usr/local/bin/simarrange
-STLSORT=stlsort
-OPENSCAD_APP=openscad
+GIT_ROOT = ../../..
+STL_DIR = STL/manufacturing_helpers
+IMG_DIR = images
+PROCESSOR3D_PARAM = --no_gcode --no_3mf --no_json
+# Obsolete, they use parts that were removed
+SKIP = print_plate_1004_helper print_plate_1006_helper print_plate_1013D_right print_plate_1013E_right print_plate_1013G_right print_plate_1013I_left print_plate_1014C print_plate_1014D print_plate_1014main_tube print_plate_1017_helper print_plate_1028_helper print_plate_888_2004_helper print_plate_888_2005_helper
 
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
-TARGETS=$(patsubst $(SRC_DIR)/%.scad, $(STL_DIR)/%.stl, $(SOURCES))
-IMAGES=$(patsubst $(SRC_DIR)/%.scad, $(IMG_DIR)/%.png, $(SOURCES))
-
-all: default images
-
-calibration:
-	openscad -m make -o calibration.stl calibration.scad
-
-default: $(TARGETS)
-
-$(STL_DIR)/%.stl: $(SRC_DIR)/%.scad
-	$(OPENSCAD_APP) -m make -o $@ $<
-	$(STLSORT) $@ || :
-	
-images: $(IMAGES)
-
-$(IMG_DIR)/%.png: $(SRC_DIR)/%.scad
-	$(OPENSCAD_APP) -m make --render -o $@ $<
-
-arrange: default
-	 $(SIMARRANGE) -x $(PLATE_DIMMENSIONS) -y $(PLATE_DIMMENSIONS) $(ARRANGE_TARGETS)
-	 
-clean:
-	rm -f calibration.stl
-	rm -f $(STL_DIR)/*.stl
-	rm -f $(IMG_DIR)/*.png
+include ../../../utils/Makefile

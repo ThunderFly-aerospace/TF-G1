@@ -17,6 +17,7 @@ $vpd = 1960;
 
 
 module 333_1035_shape(twosided = true, draft = false){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -83,6 +84,7 @@ module 333_1035_shape(twosided = true, draft = false){
 
 
 module 333_1035_A(twosided = true, draft = false){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -135,6 +137,7 @@ module 333_1035_A(twosided = true, draft = false){
 
 
 module 333_1035_B(twosided = true, draft = false){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0014;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -180,6 +183,7 @@ module 333_1035_B(twosided = true, draft = false){
 
 
 module 333_1035(twosided = true, draft = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_NACA = 0016;    // typ použitého profilu
     airfoil_depth = 50; // hloubka profilu
@@ -273,7 +277,7 @@ module 333_1035(twosided = true, draft = true){
 
 
 
-use <../lib/naca4.scad>
+use <../lib/stdlib/naca4.scad>
 use <../lib/bevel.scad>
 use <../lib/dimlines.scad>
 include <../../parameters.scad>
