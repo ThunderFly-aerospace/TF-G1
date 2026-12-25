@@ -19,7 +19,6 @@ tube_for_undercarriage_inner_diameter = carbon_pipe_10_inner_diameter;
 
 //Tube for pilon - rendered hole [mm]
 pilon_pipe_diameter = carbon_pipe_10_outer_diameter;
-pilon_pipe_diameter_inner = carbon_pipe_10_inner_diameter;
 
 
 // Parametry hlavniho nosniku
@@ -51,7 +50,6 @@ beam_side_edge_width = 175;
 // Parametry pro limec
 
 collar_holes_distance = 200; // Vzdalenost der pro sesroubovani pricnych tyci. Vzdalenost na trubce
-beam_side_pipe_distance = collar_holes_distance; // TODO: odstranit tento parametr
 
 
 // Nastavení parametrů rotoru
@@ -76,7 +74,6 @@ rotor_head_bearing_x_shift = -0; // posun kuloveho loziska dopredu dozadu.
 */
 
 rotor_head_plate_bearing_center_distance = 14;     // vzdalenost horni spodni steny placky od stredu loziska
-rotor_head_limiter_above = 12; // jak moc vysoko ma byt divnotvar nad stredem loziska
 rotor_head_limiter_below = 3; // jak moc nizko ma byt divnostvar pod stredem loziska
 
 // nastavení parametrů motoru
@@ -112,10 +109,8 @@ wheel_outer_diameter = 108;
 
 wheel_disc_diameter = 51;
 wheel_disc_upper_thickness = 5;
-wheel_disc_upper_difference = 7;
 
 // screw length step - minimum difference in length between two types of screws
-basic_screw_length = 5;
 
 //Square nut for M6 [mm]
 M6_square_nut_length = 10;
@@ -207,11 +202,7 @@ hull_z_size = 230;
 hull_x_size = hull_drop_length;
 hull_corner_radius = 4;
 hull_airfoil_thickness= 0035;  // thickness of drop generating airfoil in percent of length.
-hull_scale_x = 1;
-hull_scale_y = 1.5;
-hull_scale_z = 1.5;
 
-hull_strenghtening_pipe_distance = 45;
 
 
 
@@ -317,17 +308,12 @@ move_of_accumulator = beam_patern*3.5;   // stred akumulátoru, uprostred mezi d
 width_optical_flow_senzor = 45.5;
 depth_optical_flow_senzor = 6;
 height_optical_flow_senzor = 35;
-sink_of_optical_flow_senzor = depth_optical_flow_senzor - 5;
 M3_optical_flow_senzor_Z = 30.4;
 M3_optical_flow_senzor_X = 24;
 M3_optical_flow_senzor_Z_alone = 9.1;
 M3_optical_flow_senzor_X_alone = 16.7;
 
 //GPS anténa
-GPS_outer_length = 48.01;   //Vnější rozměr
-GPS_inner_length = 37.48;   //Vnitřní rozměr
-GPS_diameter = (GPS_outer_length - GPS_inner_length)/2;    //Průměr otvoru
-GPS_middle_length = GPS_diameter + GPS_inner_length;      //Střední rozměr
 
 
 ////podzvozek
@@ -360,7 +346,6 @@ Rudder_infill_wall_thickness = 0.64;                // tloustka vnitrnich sten s
 Rudder_gap_width = 2*hull_wall_thickness;           // šířka mezery mezi směrovkou a ocasní plochou
 Rudder_shaft_diameter = 2.3;                        // otočné uchycení směrovky - průměr 2 mm
 Rudder_arm_x_offset = 5.5;                          // odsazeni paky servo od osy smerovky
-Rudder_shaft_end_cut = 5;                           // hloubka vykousnuti konce osy
 
 tail_depth = 50;                                    // hloubka pro vnitrni casti smerovky
 tail_airfoils_angle = 90;
@@ -370,10 +355,7 @@ tail_bottom_height = 10;                            // vyska spodniho dilu smero
 tail_top_height = tail_height - tail_bottom_height - Rudder_height;
 						    // vyska horniho dilu smerovky (ne vyska plchoy kridla)
 tail_pipe_z_position = tail_height/2;               // od spodniho okraje smerovky
-tail_airfoils_length = 1/(cos(tail_airfoils_angle/2)/tail_height);
 tail_pipe_distance = sin(tail_airfoils_angle/2)*(tail_height - tail_pipe_z_position)*2-12.5;
-tail_pipe_convergence = 0;
-tail_airfoils_convergence = 3;
 tail_front_mount_edge_cut_x_position = 5;           // pozice seriznuti predni hrany (osa X)
 tail_y_pos = 850-100;                                   // jak je smerovka daleko od prvni prince trubky
 
@@ -383,8 +365,6 @@ tail_shape_A_cutter_y_offset = 10.4;                 // vyoseni rezace tvaru A (
 tail_shape_A_cutter_z_offset = - 9;                   // vyoseni rezace tvaru A (osa Z)
 tail_angle = 60;                                    // tvar A vzájemný náklon
 
-tail_support_x_position_1 = 20;                     // pozice prvni karbonove tyce
-tail_support_x_position_2 = 80;                     // pozice druhe karbonove tyce
 tail_A_shape_screw_y_pisition = tail_height - tail_bottom_height - Rudder_height - 20; // pozice der na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_x_position_1 = 35;               // pozice prvni diry na sroub (uchyceni dvou smerovek)
 tail_A_shape_screw_x_position_2 = 95;               // pozice druhe diry na sroub (uchyceni dvou smerovek)
@@ -437,7 +417,6 @@ tail_top_passive_rudder_height = 50;                // vyska pasivni vrchniho di
     width_666_1014_drillhelper = 2*tube_for_undercarriage_outer_diameter + 2*coupling_wall_thickness_undercarriage;
 
 // šrouby pro připevnění podložky k hlavní trubce
-base_mounting_screw_length = 50;
 
 
 // kulove lozisko
@@ -525,11 +504,9 @@ rotor_head_bearing_width=bearing_efsm_12_width;//širka podstavy x
 rotor_head_bearing_h=bearing_efsm_12_h;//delka podstavy y
 rotor_head_bearing_db=bearing_efsm_12_db;//sirka vnitrniho vyviseni
 rotor_head_bearing_m=bearing_efsm_12_m;//vzdalenost stredu sroubku
-rotor_head_bearing_d=bearing_efsm_12_d;//tloušťka osičky
 rotor_head_bearing_a1=bearing_efsm_12_a1;//vyška priruby pro sroubky
 rotor_head_bearing_ag=bearing_efsm_12_ag;
 rotor_head_bearing_a_center_of_rotation=8; //vyska stredu otaceni
-rotor_head_bearing_screw_head_height=3.5;
 
 //rotor_head computed parameters
 //rotor_head_wall_height=2*((rotor_head_bearing_a1+rotor_head_bearing_screw_head_height-rotor_head_bearing_a_center_of_rotation+rotor_head_bearing_width/2*tan(rotor_head_roll_stop))*cos(rotor_head_roll_stop));//height of side wall of center part
@@ -548,72 +525,31 @@ rotor_head_kardan_inner_y=2*(rotor_head_bearing_h/2*1/cos(rotor_head_pitch_stop)
 //
 
 
-g2_0_part_space = 2; // mezera mezi zadni a predni casti
-
-g2_5_height = 608_bearing_outer_diameter*1.5;
-g2_5_width = 70+5.5+11;
-g2_5_threads = 2; // kolik ma byt sroubu skrz nosnou tyc
-
-g2_5_m3_length = base_mounting_screw_length; // sroub, ktery se pouziva na sesroubovani s nosnou tyci
-g2_5_servo_shift = 30;
-g2_5_servo_wall = 5;
-
-g2_5_m8_length = 60; // sroub, ktery se pouziva jako osa pro podlozku
-g2_5_front_l = main_tube_outer_diameter + 608_bearing_outer_diameter*2;// jak moc ma byt magnet v predu
-
-g2_5_zapusteni_serva = 30;
-g2_5_length = g2_5_zapusteni_serva + 2*main_tube_outer_diameter + 30;
-g2_5_length_offset = -10;
-
-g2_5_bearing_space = 2; // mezera pro podlozku mezi loziskem a stenou..
 
 
-g2_0_vertical_bolts = 2;
-g2_0_space_btw_wheel_holder = 25.8;
 
-g2_6_plate_thickness = 8;
-g2_6_servo_distance = 54; // jak je daleko servo pred tyci kola
-g2_6_servo_shift = 0; // jak je osa serva mimo stredu
-g2_6_servo_bolt_l = 8; // delka sroubu od konce serva po zacatek matky
-g2_6_min_wall_around = 8; // minimalni material okolo serva
+
+
+
+
+
 
 
 
 
 // pro dily ze skupiny 3 (888_30**)
 g3_0_cone1 = 70;
-g3_0_cone2 = 50;
-g3_0_cone_height = 25;
-g3_0_cone_top_height = 11;
-g3_0_height = g3_0_cone_height + 40;
-g3_0_bearing_bolt_len = 50;
 g3_0_srcew_dist = 55;
 
 
 // Nastavní volností skupiny dílů 888_30**
 // Nastavení rozsahů je v deg
-g3_0_pitch_limit = [-20:3:20];
-g3_0_roll_limit = [-15:3:15];
-g3_0_yaw_limit = [-10:3:10];
 
 
 //pro zakladnu na strechu auta
-g3_1_yaw_width = 75;
-g3_1_service_holl_height = 8.4 + 2;
-g3_1_service_holl_width = 16 + 1.5;
 
 //pro druhy dil
-g3_7_length = maximum_printable_size;
-g3_7_width = bearing_efsm_17_width + 2*1+ 2*3;
-g3_7_height = M8_screw_diameter*3;
 
-g3_8_magnet_wall_thickness = 7;  // tloustka steny u magnetu
-g3_8_bearing_wall_thickness = bearing_efsm_12_ag-bearing_efsm_12_a1;
-g3_8_magnet_diameter = 63;
-g3_8_cylinder_d = 55; // prumer valce
-g3_8_cylinder_h = 30 + g3_8_magnet_wall_thickness;
-g3_8_m5_lenght = 40; // delka sroubu pro pridelani kuloveho loziska
-g3_8_pocket_wall = g3_8_cylinder_h-(g3_8_m5_lenght-bearing_efsm_12_a1-M5_nut_height-5);
 
 // podlozka na strechu auta
 g3_9_height = 145;
@@ -625,9 +561,6 @@ servo_20kg_height = 42;  //výška otvoru pro servo
 
 
 //male servo
-servo_height = 23.2;
-servo_width = 12.2;
-servo_deepth = 30;
 
 //parametry pro serva
 //značení parametrů: https://www.servocity.com/media/wysiwyg/products/servos/hitec-servos/standard_servos/31422S/Standard_Servo_Schematic_2_1_.jpg
@@ -649,7 +582,6 @@ DS313MG_X = 4;
 
 /// Parametry podvozku
     fork_wheel_width = wheel_inner_thickness + 2*1.5 + 2* wheel_disc_upper_thickness + 0.5;
-    2013_pipe_offset = [0, 0, 25];
 
 // Dily spojujici podvozkova ramena
     2017_bearing_mount_offset = [0, 22, 0];        // Umisteni osy kuloveho loziska v souradnicovem syst. dilu
@@ -657,7 +589,6 @@ DS313MG_X = 4;
     2017_pipe_bottom = 8;                          // Jak daleko nad zemi konci tyc
 
 
-    2018_thickness_above_pipe = 2;
 
 chassis_wheelbase = 600;        // rozvor kolecek
 chassis_height = 200;           // vyska podvozku
@@ -672,52 +603,33 @@ chassis_pipe_baselength_f = chassis_baselength_f - 2017_pipe_mount_offset[0];
 chassis_pipe_wheelbase = chassis_wheelbase/2 - 2017_bearing_mount_offset[1];
 
 
-calc_chassis_height = chassis_height - 2017_pipe_mount_offset[2] - 2013_pipe_offset[2];
 
 //chassis_arm_pipe_length = sqrt(pow(calc_chassis_height, 2) + pow(calc_chassis_baselength/2, 2) + pow(chassis_wheelbase/2, 2)) - 2017_pipe_bottom;
-chassis_arm_pipe_length = 400;
 
 
-chassis_arm_f = [chassis_pipe_baselength_f, chassis_pipe_wheelbase, chassis_height];
-chassis_arm_r = [chassis_pipe_baselength_r, chassis_pipe_wheelbase, chassis_height];
-
-chassis_arm_length_f = mod(chassis_arm_f);
-chassis_arm_length_r = mod(chassis_arm_r);
-
-chassis_pipe_angle_x = atan((chassis_pipe_wheelbase)/(chassis_height));
-chassis_pipe_angle_y = 0;
-chassis_pipe_angle_r_z = atan((chassis_pipe_baselength_r)/(chassis_pipe_wheelbase));
-chassis_pipe_angle_f_z = atan((chassis_pipe_baselength_f)/(chassis_pipe_wheelbase));
 
 
-chassis_suspension_angle_x = atan((chassis_wheelbase/2 - chassis_suspension_basewidth/2)/chassis_height);
-chassis_suspension_angle_y = 0;
-chassis_suspension_angle_z = 0;
+
+
 
 
 // parametry dilu 888_2013 - drzak podvozku za podelnou tyc virniku
 // hodnoty jsou oproti stredu podvozku
 chassis_bearing_distance = 60;   // vzdalenost kulovych lozisek na podlozek
-chassis_top_bearing_position_f = [chassis_pipe_baselength_r/2, chassis_bearing_distance/2, 0];
-chassis_top_bearing_position_r = [chassis_pipe_baselength_f/2, chassis_bearing_distance/2, 0];
 //chassis_top_bearing_position_x = chassis_top_bearing_position[0];
 chassis_top_bearing_position_y = chassis_bearing_distance/2;
 chassis_top_bearing_position_z = 30;
-chassis_top_bearing_rotation_f = [chassis_pipe_angle_x, 0, chassis_pipe_angle_f_z];
-chassis_top_bearing_rotation_r = [chassis_pipe_angle_x, 0, chassis_pipe_angle_r_z];
 
 
 // VIDLICE ZADNIHO KOLECKA
 chassis_fork_screw_length = 55;
 chassis_fork_thickness = 20;
 chassis_fork_width = 10;
-chassis_fork_hole_diameter = 10;
 chassis_fork_lenght = 90/2;
 chassis_fork_length_overlap = 18;       // prodlouzeni smerem dolu
 
 //chassis_arm_mount_plate = [40, 25];
 
-888_2013_width = 70;
 
 
 //RT/57208/M/25 - https://www.tme.eu/cz/details/rt_57208_m_25/pracovni-valce/norgren-herion/
@@ -765,7 +677,6 @@ joint_width = 25;
 888_2025_height = 10;
 888_2025_sliding_insert_overlap = global_clearance/2;
 888_2025_washer_diameter = 20;
-888_2025_washer_thickness = 1;
 
 //888_2022
 888_2022_front_fork_length = 100;
