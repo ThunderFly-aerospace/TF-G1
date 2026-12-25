@@ -45,6 +45,8 @@ For close-ups put `camera()` markers into a temporary file that includes the mod
 - The printed blades (`src/blades/`) have no profile for PrusaSlicer yet, so `make` creates only STL and PNG. Their tuned Slic3r profiles are in `slicing/blades/`.
 - The gcode and AMF of the previous pipeline were deleted; commit `703be74` is the last one that has them in `gcode/` and `AMF/`. New gcode has not been verified by printing or flight, so do not present newly sliced files as ready for flight.
 - `STL/` and `images/` are committed. Assemblies import `STL/`, so re-render a part before checking it in an assembly. `make drawings` creates only images; the files in `STL/drawings/` are from 2019.
+- Print plates 1028 reinforce the surroundings of screws by a slicer modifier: a module named in `//@set_modificator()`, not called in the file. Calling it would print it as solid material.
+- Known harmless warnings: `unexpected argument "draft"` or `"left"` in some print plates and `rotate(a=nan)` in `lib/vector.scad`.
 - There is no test suite; `src/testing/` holds physical test pieces.
 
 ## Architecture
@@ -53,6 +55,9 @@ For close-ups put `camera()` markers into a temporary file that includes the mod
 - **Parts** are `src/NNN_NNNN.scad`, named by part number. A file usually defines a module `part_NNN_NNNN` and also calls it at top level, so it renders alone; other files import modules with `use`.
 - **Identifiers** must not start with a digit, OpenSCAD reports that as deprecated: `part_888_1025()`, `part_888_2017_pipe_bottom`, `bearing_608_thickness`.
 - **Openings in the lower cover** are the paths of the undercarriage parts when the cover is taken off downwards, see `cover_chassis_openings()` in `src/888_1025.scad`. After moving the undercarriage check that the cover still comes off.
+- **Hull shape** comes from `drop_inset()` in `src/888_1000.scad`. Make cavities, hems and clearances by its inset, which stays in the coordinates of the hull. Do not use `resize()`, the wall would not be uniform.
+- **Pylon cover** `888_1024` and the collar of the upper cover `888_1025` share one shape, `pylon_cover_section()` in `src/888_1024.scad`, whose width follows the pylon pipes. It has a front and a rear part to be mounted on a finished pylon. The airspeed sensor TFPITOT01 is not in the cover, it is glued to the front of the rotor head part `888_1029`.
+- **Tail** is driven by `tail_airfoils_angle`: bevels, seat of the fin, screw holes and pipe distance. The pipe distance also places the battery holders. The top edge of the fin follows the rotor, and `src/666_1028.scad` asserts that the rotor does not touch the tail at `rotor_head_max_tilt` (25 degrees in total, rotor flapping 50 mm at the blade tip).
 - **`draft`** selects coarse or fine `$fn`. At top level use `draft = $preview;`, so that STL and 3MF exports are always fine. `draft = true;` would produce coarse parts. A `.csg` export counts as a preview. Set `$fn`, `$fa` and `$fs` inside the module: the fork ignores top-level values of a file loaded with `use`, so a print plate would be coarser than the part.
 - **`src/4printing/`** has print plates that orient and split parts for printing. Geometry changes belong in the part, not the plate.
 - **`src/lib/assembly.scad`** is the whole-aircraft assembly. `src/drawings/assembly_*.scad` include it and switch subsystems and materials on with boolean flags.
