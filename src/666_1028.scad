@@ -30,22 +30,6 @@ module part_666_1028_rudder_shape(draft = true) {
   function extra_length(i) = gauss(i,50,(tail_bottom_height + Rudder_height / 2) / 2,23);
 }
 
-module part_666_1028_rudder_shape_inside(drift = true) {
-  //TODO: wall thickness repair
-  N = 40;
-  sweep(gen_dat(M=tail_height / 2 - Rudder_wall_thickness / 2, dz=1,N=N), showslices = false);
-
-  // specific generator function
-  function gen_dat(M=10,dz=0.1,N=10) = [for (i=[0:dz:M])
-    let( L = extra_length(i))
-    let( af = vec3D(
-        airfoil_data([0,0,0.05+thickness(i)], L=tail_length+extra_length(i)-Rudder_wall_thickness*2, N = N)))
-    T_(Rudder_wall_thickness, 0, (i)*2 + Rudder_wall_thickness, af)];  // translate airfoil
-
-  function thickness(i) = gauss(i,0.05,(tail_bottom_height + Rudder_height / 2 - Rudder_wall_thickness / 2) / 2,15);
-  function extra_length(i) = gauss(i,50,(tail_bottom_height + Rudder_height / 2 - Rudder_wall_thickness / 2) / 2,23);
-}
-
 // side_choose -tvar A levá (- 1) nebo pravá (1) strana (ve směru letu)
 
 module part_666_1028_body_bottom(side_choose = 1, draft = true) {
@@ -97,18 +81,6 @@ module part_666_1028_rudder_shaft_shape(draft = true){
 }
 
 //Rudder_shaft_inside_shape---------------------------------
-
-module part_666_1028_rudder_shaft_shape_inside(draft = true){
-  N = 40;
-  sweep(gen_dat(M=tail_height/2-Rudder_wall_thickness/2, dz=1,N=N), showslices = false);
-
-  // specific generator function
-  function gen_dat(M=10,dz=0.1,N=10) = [for (i=[0:dz:M])
-    let( af = vec3D(circle_data(r=Rudder_shaft_outside_min_diameter/2+thickness(i)-Rudder_wall_thickness, N=50)))
-    T_(0, 0, (i)*2+Rudder_wall_thickness, af)];
-
-  function thickness(i) = gauss(i,(Rudder_shaft_outside_max_diameter-Rudder_shaft_outside_min_diameter),(tail_bottom_height+Rudder_height/2)/2,15);
-}
 
 //Rudder_shaft_cutting_shape-------------------------------
 
@@ -510,64 +482,23 @@ function passive_rudder_back(z) = passive_rudder_length - z/passive_rudder_slope
 function passive_rudder_thickness(z) =
     let(t = min(1, z/30)) 0.05*(1 + (1/cos(tail_angle/2) - 1)*(1 - t*t*(3 - 2*t)));
 
-module part_666_1028_passive_rudder_shape(wall = 0){
+module part_666_1028_passive_rudder_shape(){
     N = 40;
     steps = 60;
-    top = passive_rudder_tip_z - wall;
     sweep([for (i = [0:steps])
-        let(z = wall + (top - wall)*i/steps)
-        let(front = passive_rudder_front(z) + wall, back = passive_rudder_back(z) - wall)
+        let(z = passive_rudder_tip_z*i/steps)
+        let(front = passive_rudder_front(z), back = passive_rudder_back(z))
         T_(front, 0, z, vec3D(airfoil_data([0, 0, passive_rudder_thickness(z)], L = back - front, N = N)))],
         showslices = false);
 }
-
-module part_666_1028_passive_rudder_shape_inside() part_666_1028_passive_rudder_shape(wall = Rudder_wall_thickness);
-
 
 //Top passive rudder----------------------------------------
 
 module part_666_1028_top_passive_rudder(side_choose = 1, draft = true) {
     difference() {
 	    //Main Wall-------------------------------------------------
-		part_666_1028_passive_rudder_shape();    
+		part_666_1028_passive_rudder_shape();
 
-
-	    intersection() {
-		part_666_1028_passive_rudder_shape_inside();
-
-		difference(){
-			union(){
-
-				//Holes for top passive rudder holding screws--------------------------
-				//TODO: check if they are dynamic
-
-				translate([tail_top_passive_rudder_screw_x_position_1, 0, 0])
-					union(){
-					cylinder(d = M3_screw_diameter + Rudder_wall_thickness * 2, h = Rudder_depth * 2 + Rudder_wall_thickness * 2, $fn = draft ? 10 : 50, center = true);
-					translate([0, 0, 10])
-						union() {
-						cylinder(d = M3_nut_diameter + global_clearance * 2 + Rudder_wall_thickness, h = M3_nut_height + global_clearance * 2 + Rudder_wall_thickness * 2, $fn = 6, center = true);
-						translate([0, - Rudder_depth / 2, 0])
-							cube([M3_nut_diameter + global_clearance * 2 + Rudder_wall_thickness * 2, Rudder_depth, M3_nut_height + global_clearance * 2 + Rudder_wall_thickness * 2], center = true);
-						}
-			    }
-
-			translate([tail_top_passive_rudder_screw_x_position_2, 0, 0])
-			    union(){
-				cylinder(d = M3_screw_diameter + Rudder_wall_thickness * 2, h = Rudder_depth * 2 + Rudder_wall_thickness * 2, $fn = draft ? 10 : 50, center = true);
-				translate([0, 0, 10])
-				    union() {
-					cylinder(d = M3_nut_diameter + global_clearance * 2 + Rudder_wall_thickness, h = M3_nut_height + global_clearance * 2 + Rudder_wall_thickness * 2, $fn = 6, center = true);
-					translate([0, - Rudder_depth / 2, 0])
-					    cube([M3_nut_diameter + global_clearance * 2 + Rudder_wall_thickness * 2, Rudder_depth, M3_nut_height + global_clearance * 2 + Rudder_wall_thickness * 2], center = true);
-				    }
-			    }
-			 //----------------------------------------------------------
-
-			}
-		}
-	    }
-                
         //Holes for top passive rudder holding screws--------------------------
         //TODO: check if they are dynamic
 

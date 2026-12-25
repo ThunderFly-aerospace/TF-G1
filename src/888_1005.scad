@@ -24,9 +24,8 @@ module part_888_1005(draft){
         difference(){
             union(){
                 intersection (){
-                    translate([hull_wall_thickness + global_clearance, 0, 0])
-                        rotate([90, 0, 0])
-                            hollowing_skeleton(hull_wall_thickness + global_clearance, draft);
+                    rotate([90, 0, 0])
+                        hollowing_skeleton(hull_wall_thickness + global_clearance, draft);
 
                     translate([main_tube_outer_diameter, - (hull_z_size - 2*hull_wall_thickness - 2*global_clearance)/2, -beam_thickness_below]) // podložka je vepředu seříznuta posunutím v ose X, aby vznikla toleranční mezera za přední částí krytu.
                         cube([hull_drop_length - main_tube_outer_diameter, hull_z_size - 2*hull_wall_thickness - 2*global_clearance, ring_thickness]);
@@ -80,9 +79,8 @@ module part_888_1005(draft){
                     }
 
                     //odebrání dna
-                    translate([ribbon_width,0,0])
-                        rotate([90, 0, 0])
-                            hollowing_skeleton(ribbon_width, draft);
+                    rotate([90, 0, 0])
+                        hollowing_skeleton(ribbon_width + global_clearance, draft);   // drazka je o vuli hlubsi nez lem krytu
                 }
 
             //odstranění dna z vnější strany krytu
@@ -171,7 +169,6 @@ module part_888_1005_rear(){
             //translate([12,0,0])
             translate([engine_holder_beam_depth, 0, 0])
                 rotate([90, 0, 0])
-                    translate([10, 0, 0])
                     hollowing_skeleton(10, draft);
             translate([0, -250, beam_thickness_above])
                 cube([1000, 500, 20]);
@@ -189,9 +186,8 @@ module part_888_1005_rear(){
                 }
 
                 //odebrání dna
-                translate([ribbon_width+1.5, 0, 0])
-                    rotate([90, 0, 0])
-                        hollowing_skeleton(ribbon_width+1.5, draft);
+                rotate([90, 0, 0])
+                    hollowing_skeleton(ribbon_width+1.5, draft);
             }
 
         //odstranění dna z vnější strany krytu

@@ -9,97 +9,32 @@ draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
+// Kapka zmensena o inset, tloustka steny je vsude stejna. #287
+// Profil se odsazuje ve 2D pred rotaci. Zmenseni pomoci resize() davalo stenu s promennou tloustkou.
+// Vysledek lezi ve stejnych souradnicich jako cela kapka, nic se uz neposouva.
+module drop_inset(inset, draft)
+    intersection(){
+        rotate([0, 90, 0])
+            rotate_extrude($fn = draft ? 50 : 200)
+                rotate([0, 0, 90])
+                    difference(){
+                        offset(delta = -inset)
+                            polygon(points = airfoil_data(naca = hull_airfoil_thickness, L = hull_drop_length, N = draft ? 50 : 200));
+                        translate([-1, 0]) square(hull_drop_length + 2);
+                    }
+
+        // boky jsou seriznute na sirku krytu
+        translate([-1, -hull_y_size, -hull_z_size/2 + inset])
+            cube([hull_x_size + 2, 2*hull_y_size, hull_z_size - 2*inset]);
+    }
+
 //vnitřní kapka
 module hollowing_skeleton(shell_thickness = hull_wall_thickness, draft = true)
-{
-    $fs = $preview ? 5 : 0.5; $fa = 10;
-
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
-    intersection(){
-
-    resize([hull_drop_length - shell_thickness - trailing_wall* shell_thickness, (hull_drop_length*hull_airfoil_thickness/100) - 2*shell_thickness, (hull_drop_length*hull_airfoil_thickness/100) - 2*shell_thickness ], auto=true)
-            rotate ([0,90,0])
-            rotate_extrude($fn = draft ? 50 : 200)
-                rotate([0,0,90])
-                    difference()
-                    {
-                      polygon(points = airfoil_data(naca=hull_airfoil_thickness, L = hull_drop_length, N=draft ? 50 : 200));
-                      square(hull_drop_length);
-                    }
-
-    translate([0,0,hull_corner_radius])
-        minkowski(){
-            translate ([0,- hull_y_size , - hull_z_size/2 + shell_thickness])
-                cube ([hull_x_size,2*hull_y_size - shell_thickness, hull_z_size - 2*shell_thickness - 2*hull_corner_radius]);
-                rotate ([0,90,0])
-                    cylinder (h = 1, r = hull_corner_radius, $fn = draft ? 50 : 100);
-          }
-
-    }
-}
-
-module hollowing_skeleton_hem(ribbon_width, draft)
-{
-    $fs = $preview ? 5 : 0.5; $fa = 10;
-
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
-    intersection () {
-    resize([hull_drop_length - ribbon_width - trailing_wall* ribbon_width, (hull_drop_length*hull_airfoil_thickness/100) - 2*ribbon_width, (hull_drop_length*hull_airfoil_thickness/100) - 2*ribbon_width], auto=true)
-            rotate ([0,90,0])
-            rotate_extrude($fn = draft ? 50 : 200)
-                rotate([0,0,90])
-                    difference()
-                    {
-                      polygon(points = airfoil_data(naca=hull_airfoil_thickness, L = hull_drop_length, N=draft ? 50 : 200));
-                      square(hull_drop_length);
-                    }
-
-      translate([0,0,hull_corner_radius])
-        minkowski(){
-            translate ([0,- hull_y_size, - hull_z_size/2 + ribbon_width])
-                cube ([hull_x_size, 2*hull_y_size - ribbon_width, hull_z_size - 2*ribbon_width - 2*hull_corner_radius]);
-                rotate ([0,90,0])
-                    cylinder (h = 1, r = hull_corner_radius, $fn = draft ? 50 : 100);
-          }
-
-    }
-}
-
-
-
+    drop_inset(shell_thickness, draft);
 
 //celá kapka
 module drop(draft = true)
-{
-    $fs = $preview ? 5 : 0.5; $fa = 10;
-
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
-	intersection () {
-    	rotate ([0,90,0])
-        	rotate_extrude($fn = draft ? 50 : 200)
-                    rotate([0,0,90])
-                        difference()
-                        {
-	                        polygon(points = airfoil_data(naca=hull_airfoil_thickness, L =hull_drop_length , N=draft ? 50 : 200));
-    	                    square(hull_drop_length);
-        	            }
-
-        translate([0,0,hull_corner_radius])
-          	minkowski(){
-             	translate ([0,-hull_y_size,-hull_z_size/2])
-             			cube ([hull_x_size, 2*hull_y_size,hull_z_size-2*hull_corner_radius]);
-             	  	rotate ([0,90,0])
-                 		cylinder (h = 1, r = hull_corner_radius, $fn = draft ? 50 : 100);
-		    }
-
-	}
-}
+    drop_inset(0, draft);
 
 
 //základní kapka
@@ -108,8 +43,7 @@ module drop_skin(draft = true){
 
 	difference(){
 		drop(draft);
-		translate([hull_wall_thickness,0,0])
-			hollowing_skeleton(hull_wall_thickness, draft);
+		hollowing_skeleton(hull_wall_thickness, draft);
 	}
 
 }
@@ -117,20 +51,7 @@ module drop_skin(draft = true){
 
 
 
-drop_skin();
-
-
-
-
-
-
-
-
-
-
-
-
-
+drop_skin(draft);
 
 use <./lib/stdlib/naca4.scad>
 include <../parameters.scad>

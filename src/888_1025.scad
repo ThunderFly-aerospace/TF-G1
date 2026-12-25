@@ -136,9 +136,6 @@ module part_888_1025(draft = true, top = true){
     $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
 
     union(){
         difference(){
@@ -165,8 +162,7 @@ module part_888_1025(draft = true, top = true){
                         }
                     }
                     difference(){
-                        translate([hull_wall_thickness,0,0])
-                            hollowing_skeleton(hull_wall_thickness, draft);
+                        hollowing_skeleton(hull_wall_thickness, draft);
 
                         // materiál pro šrouby mezi díly 2 a 3
                         rotate([45,0,0])
@@ -266,8 +262,7 @@ module part_888_1025(draft = true, top = true){
                                rotate ([0,90,0])
                                   cylinder(d = width_of_engine_holder, h = width_of_engine_holder);
 
-                           translate([ribbon_width + hull_wall_thickness, 0, 0])
-                                hollowing_skeleton(ribbon_width, draft);
+                           hollowing_skeleton(ribbon_width, draft);
 
                            if (top == false)
                                from_assembly_position() cover_collar_space();
@@ -280,8 +275,7 @@ module part_888_1025(draft = true, top = true){
                     intersection(){
                         difference(){
                             drop(draft);
-                            translate([ribbon_width + hull_wall_thickness, 0, 0])
-                                hollowing_skeleton(ribbon_width, draft);
+                            hollowing_skeleton(ribbon_width, draft);
                         }
                         translate([0, -hull_y_size, -hull_z_size/2])
                             cube([hull_drop_length, hull_y_size - beam_thickness_below - global_clearance, hull_z_size]);
@@ -347,9 +341,6 @@ module part_888_1025(draft = true, top = true){
 
 module part_888_1025_part_A(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
-
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
     division_position = top_cover_division[part_number];
     previous_division = top_cover_division[part_number - 1];
@@ -472,9 +463,6 @@ module part_888_1025_part_A(part_number, draft){
 
 module part_888_1025_part_B(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
     division_position = top_cover_division[part_number];
     previous_division = top_cover_division[part_number - 1];
 
@@ -611,9 +599,6 @@ module bottom_cover_locks(x, side, length, width, draft)
 
 module part_888_1025_part_C(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
     division_position = bottom_cover_division[part_number];
     previous_division = bottom_cover_division[part_number - 1];
 
@@ -720,9 +705,6 @@ module part_888_1025_part_C(part_number, draft){
 
 module part_888_1025_part_D(part_number, draft){
     $fs = $preview ? 5 : 0.5; $fa = 10;
-    beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
-    trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
-
     division_position = bottom_cover_division[part_number];
     previous_division = bottom_cover_division[part_number - 1];
 
