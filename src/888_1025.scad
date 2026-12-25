@@ -220,7 +220,7 @@ module 888_1025(draft = true, top = true){
 
             //šrouby lemu
             if (top == true){
-                for (position_number = [1:5])
+                for (position_number = [1:6])   // 6 je zadni limec 888_1005_rear
                 {
                     cover_screw(position_number, top = true, draft = draft);
                     mirror([0,0,1])
@@ -228,7 +228,7 @@ module 888_1025(draft = true, top = true){
                 }
             }
             else{
-                for (position_number = [1:5])
+                for (position_number = [1:6])   // 6 je zadni limec 888_1005_rear
                 {
                     cover_screw(position_number, top = false, draft = draft);
                     mirror([0,0,1])
@@ -784,7 +784,7 @@ module 888_1025_part_D(part_number, draft){
 
 module position_888_1025(){
     $fs = $preview ? 5 : 0.5; $fa = 10;
-    translate([-engine_holder_beam_depth - hull_wall_thickness, 0, 0]) // musí to být posunuto asi o těch 6mm a nevím proč.
+    translate([-engine_holder_beam_depth, 0, 0]) // stejne jako limec 888_1005, aby sedely otvory pro srouby #260
         rotate([-90,0,0])
             children();
 }
