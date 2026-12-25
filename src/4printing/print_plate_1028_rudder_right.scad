@@ -3,6 +3,8 @@
 //@set_slicing_parameter(fill_density, 10%)
 //@set_slicing_parameter(top_solid_layers, 6)
 //@set_slicing_parameter(bottom_solid_layers, 6)
+//@set_modificator(reinforcement)
+//@set_slicing_parameter(fill_density, 40%, reinforcement)
 
 include <../../parameters.scad>
 use <../666_1028.scad>
@@ -12,7 +14,7 @@ draft = false;
 rotate([180,0,0])
     part_666_1028_rudder(side_choose = -1, draft = draft);
 
-//modifiers
-
-rotate([180,0,0])
-    part_666_1028_modifiers_rudder();
+// vic vyplne kolem sroubu a uchytu, netiskne se jako samostatny dil
+module reinforcement()
+    rotate([180,0,0])
+        part_666_1028_modifiers_rudder();

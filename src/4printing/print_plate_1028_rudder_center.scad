@@ -3,15 +3,20 @@
 //@set_slicing_parameter(fill_density, 10%)
 //@set_slicing_parameter(top_solid_layers, 6)
 //@set_slicing_parameter(bottom_solid_layers, 6)
+//@set_modificator(reinforcement)
+//@set_slicing_parameter(fill_density, 40%, reinforcement)
 
 include <../../parameters.scad>
 use <../666_1028.scad>
 
 draft = false;
 
-part_666_1028_top_passive_rudder(draft);
+// delsi nez podlozka MINI, proto uhlopricne
+rotate([0,0,45])
+    part_666_1028_top_passive_rudder(draft = draft);
 
 
-//modifiers
-
-part_666_1028_modifiers_passive_rudder();
+// vic vyplne kolem sroubu a uchytu, netiskne se jako samostatny dil
+module reinforcement()
+    rotate([0,0,45])
+        part_666_1028_modifiers_passive_rudder();
