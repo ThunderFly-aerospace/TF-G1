@@ -11,6 +11,7 @@ $fa = 10;
 
 
 module cover_screw(position_number, top = true, draft = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     //funkce
 
     height = top? main_tube_outer_diameter/4: -main_tube_outer_diameter/4;
@@ -48,6 +49,7 @@ module cover_screw(position_number, top = true, draft = true){
 
 /////////////////////////////////////
 module 888_1025(draft = true, top = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
@@ -243,6 +245,7 @@ module 888_1025(draft = true, top = true){
 
 
 module 888_1025_part_A(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -367,6 +370,7 @@ module 888_1025_part_A(part_number, draft){
 
 
 module 888_1025_part_B(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
@@ -489,6 +493,7 @@ module 888_1025_part_B(part_number, draft){
 }
 
 module 888_1025_part_C(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
@@ -631,6 +636,7 @@ module 888_1025_part_C(part_number, draft){
 }
 
 module 888_1025_part_D(part_number, draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
 
@@ -777,6 +783,7 @@ module 888_1025_part_D(part_number, draft){
 
 
 module position_888_1025(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     translate([-engine_holder_beam_depth - hull_wall_thickness, 0, 0]) // musí to být posunuto asi o těch 6mm a nevím proč.
         rotate([-90,0,0])
             children();

@@ -5,6 +5,7 @@ $fa = 10;
 
 
 module 666_1014(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     
 difference(){
@@ -79,6 +80,7 @@ mirror([1,0,0])
 
 
 module 666_1014_drillhelper(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     
 difference(){
@@ -113,6 +115,7 @@ difference(){
 
 
 module 666_1014_A(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     difference(){
         666_1014(draft);
@@ -124,6 +127,7 @@ module 666_1014_A(draft){
 
 
 module 666_1014_B(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
     difference(){

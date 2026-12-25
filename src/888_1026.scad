@@ -16,6 +16,7 @@ $fa = 10;
 
 module 888_1026(draft)
 {
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     width = beam_thickness;
     depth = beam_width-22;   // šířka plechu držáku motoru
@@ -277,6 +278,7 @@ BSM_116HV_axis_height = 5;
 
 
 module 888_1026_drillhelper(height = 60, height_of_cap_cylinder = 2){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
 
@@ -338,6 +340,7 @@ module 888_1026_drillhelper(height = 60, height_of_cap_cylinder = 2){
 }
 
 module 888_1026_drillhelper_doc(){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 
     color("Black")

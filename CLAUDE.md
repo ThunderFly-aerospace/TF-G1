@@ -41,7 +41,7 @@ $OPENSCAD_BIN -o /tmp/check.stl src/888_1020.scad 2>&1 | grep -E 'WARN|ERROR'
 
 - **`parameters.scad`** (root) is included by nearly every part and holds shared dimensions. It `use`s `src/lib/vector.scad`.
 - **Parts** are `src/NNN_NNNN.scad`, named by part number. A file usually defines a module of the same name and also calls it at top level, so it renders alone; other files import modules with `use`.
-- **`draft`** selects coarse or fine `$fn`. At top level use `draft = $preview;`, so that STL and 3MF exports are always fine. `draft = true;` would produce coarse parts. A `.csg` export counts as a preview.
+- **`draft`** selects coarse or fine `$fn`. At top level use `draft = $preview;`, so that STL and 3MF exports are always fine. `draft = true;` would produce coarse parts. A `.csg` export counts as a preview. Set `$fn`, `$fa` and `$fs` inside the module: the fork ignores top-level values of a file loaded with `use`, so a print plate would be coarser than the part.
 - **`src/4printing/`** has print plates that orient and split parts for printing. Geometry changes belong in the part, not the plate.
 - **`src/lib/assembly.scad`** is the whole-aircraft assembly. `src/drawings/assembly_*.scad` include it and switch subsystems and materials on with boolean flags.
 - **`src/blades/`** has the printed rotor blade, built on `src/lib/blade.scad`.

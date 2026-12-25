@@ -5,6 +5,7 @@ $fs = draft ? 5 : 0.5;
 $fa = 10;
 
 module 888_1024(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     airfoil_thickness = 0030;
     depth = main_tube_outer_diameter*2;
@@ -196,6 +197,7 @@ module 888_1024(draft){
 //pro tisk
 
 module 888_1024_A(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
         intersection(){
                 888_1024(draft);
             translate([0,- 75,0])
@@ -204,6 +206,7 @@ module 888_1024_A(draft){
 }
 
 module 888_1024_B(draft){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
     translate([0,0,20])
         intersection(){
                 888_1024(draft);

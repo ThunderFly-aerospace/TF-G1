@@ -12,6 +12,7 @@ $fa = 10;
 //vnitřní kapka
 module hollowing_skeleton(shell_thickness = hull_wall_thickness, draft = true)
 {
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -41,6 +42,7 @@ module hollowing_skeleton(shell_thickness = hull_wall_thickness, draft = true)
 
 module hollowing_skeleton_hem(ribbon_width, draft)
 {
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -73,6 +75,7 @@ module hollowing_skeleton_hem(ribbon_width, draft)
 //celá kapka
 module drop(draft = true)
 {
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
     beta = 90 - trailing_edge_angle(naca = hull_airfoil_thickness); // calculate the angle of trailing edge
     trailing_wall= 1/(cos(beta)); //calculate lenght of wall cut relative to wall thickness
@@ -101,6 +104,7 @@ module drop(draft = true)
 
 //základní kapka
 module drop_skin(draft = true){
+    $fs = $preview ? 5 : 0.5; $fa = 10;
 
 	difference(){
 		drop(draft);
