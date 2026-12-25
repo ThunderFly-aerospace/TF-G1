@@ -1,32 +1,25 @@
-# Model TF-G1 pro web
+# Vytvoření souboru sestavy TF-G1
 
-Stránka https://www.thunderfly.cz/tf-g1.html ukazuje podobu TF-G1 z roku 2019. Od současné konstrukce v `src/lib/assembly.scad` se výrazně liší a je to tak záměrně, aby model odpovídal ostatní grafice na webu.
+Skript `export_assembly.py` vytvoří z `STL/visual_models/TF-G1.blend` jeden soubor s celou sestavou, a to ve formátech GLB (barevný) a STL.
 
-## Zdroj
+Sestava v `.blend` odpovídá konstrukci z června 2019, včetně kol, vrtule, listů rotoru a směrovek. Současnou konstrukci popisuje `src/lib/assembly.scad`.
 
-Jediný kompletní model této podoby je `STL/visual_models/TF-G1.blend` (červen 2019). Obsahuje i kola, vrtuli, listy rotoru a směrovky.
+## Použití
 
-`STL/drawings/666_2000.stl` úplný není v žádné větvi ani v historii. Verzi ve větvi `master` chybí kola, listy rotoru a směrovky.
-
-## Vygenerování
-
-Je potřeba Blender (vyzkoušeno s 4.2 LTS). Spouští se z kořene repozitáře:
+Je potřeba Blender (vyzkoušeno s 4.2 LTS). Spouští se z kořene repozitáře, poslední parametr je výstupní složka:
 
 ```sh
-blender -b STL/visual_models/TF-G1.blend --disable-autoexec -P src/drawings/visual_model/export_web.py -- build/web
+blender -b STL/visual_models/TF-G1.blend --disable-autoexec -P src/drawings/visual_model/export_assembly.py -- build/visual_model
 ```
 
-| Soubor | Použití |
+| Soubor | Obsah |
 |---|---|
-| `build/web/TF-G1_web.glb` (asi 5 MB) | Otáčecí model na webu, náhrada za `models/tf-g1.glb`. V metrech, obarvený podle obrázků na webu. |
-| `build/web/TF-G1_web.stl` (asi 10 MB) | Model ke stažení, v milimetrech. |
+| `TF-G1.glb` (asi 5 MB) | Barevná sestava v metrech, vystředěná, osa Y míří nahoru |
+| `TF-G1.stl` (asi 10 MB) | Sestava v milimetrech, osa Z míří nahoru |
 
-Vygenerované soubory do gitu nepatří, složka `build/` je ignorovaná.
+Vygenerované soubory do gitu nepatří, složka `build/` je ignorovaná. Soubor `.blend` skript nemění.
 
-## Co skript dělá
+## Úpravy
 
-- Zjednoduší kola, vrtuli, listy a tělo. Počty trojúhelníků jsou v `TARGET_FACES`; menší hodnoty zmenší soubory.
-- Obarví plochy podle polohy, protože kryty, pylon a ocas jsou v `.blend` jediný objekt. Barvy jsou v `COLORS`, pravidla ve funkci `color()`.
-- Spojí vše do jednoho objektu a pro GLB ho vystředí. Orientace je stejná jako u dosavadního modelu na webu.
-
-Nápis THUNDERFLY v modelu není a motorek prerotátoru je jen hladký válec. S listy je model širší, takže přiblížení může být potřeba upravit parametrem `camera-orbit` prvku `model-viewer`.
+- **Velikost souborů:** skript zjednodušuje kola, vrtuli, listy a tělo na počty trojúhelníků v `TARGET_FACES`.
+- **Barvy:** jsou v `COLORS`. Kryty, pylon a ocas tvoří v `.blend` jediný objekt, proto se barví podle polohy plochy ve funkci `color()`.

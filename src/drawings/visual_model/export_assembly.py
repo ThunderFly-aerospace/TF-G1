@@ -1,5 +1,5 @@
-# Exports the model of TF-G1 presented on https://www.thunderfly.cz/tf-g1.html:
-#   blender -b STL/visual_models/TF-G1.blend --disable-autoexec -P src/drawings/visual_model/export_web.py -- build/web
+# Exports the coloured assembly of TF-G1 from STL/visual_models/TF-G1.blend to GLB and STL:
+#   blender -b STL/visual_models/TF-G1.blend --disable-autoexec -P src/drawings/visual_model/export_assembly.py -- build/visual_model
 # See README.md in this directory. The .blend file is only read. Its unit is 1 cm, the nose points to -X.
 import os
 import sys
@@ -28,7 +28,7 @@ def linear(c):
 
 materials = {}
 for name, (rgb, metallic, roughness) in COLORS.items():
-    m = bpy.data.materials.new('web_' + name)
+    m = bpy.data.materials.new('TF-G1_' + name)
     m.use_nodes = True
     bsdf = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     bsdf.inputs['Base Color'].default_value = [linear(c) for c in rgb] + [1]
@@ -100,11 +100,11 @@ bpy.ops.object.join()
 model = bpy.context.view_layer.objects.active
 model.name = 'TF-G1'
 bpy.ops.object.shade_smooth_by_angle(angle=0.6)
-bpy.ops.wm.stl_export(filepath=os.path.join(out, 'TF-G1_web.stl'), global_scale=10, export_selected_objects=True)
+bpy.ops.wm.stl_export(filepath=os.path.join(out, 'TF-G1.stl'), global_scale=10, export_selected_objects=True)
 
 vs = [v.co for v in model.data.vertices]
 center = Vector([(min(v[i] for v in vs) + max(v[i] for v in vs)) / 2 for i in range(3)])
 model.data.transform(Matrix.Scale(0.01, 4) @ Matrix.Translation(-center))
-bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'TF-G1_web.glb'), export_format='GLB', use_selection=True,
+bpy.ops.export_scene.gltf(filepath=os.path.join(out, 'TF-G1.glb'), export_format='GLB', use_selection=True,
                           export_yup=True, export_texcoords=False)
 print('faces', len(model.data.polygons), 'size mm', [round(d * 1000) for d in model.dimensions])
