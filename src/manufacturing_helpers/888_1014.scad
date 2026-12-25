@@ -1,4 +1,4 @@
-draft = true;
+draft = $preview;
 
 
 module 888_1014(draft){

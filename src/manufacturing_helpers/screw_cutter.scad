@@ -1,5 +1,5 @@
 
-draft = true;
+draft = $preview;
 
 module screw_cutter(draft){
 

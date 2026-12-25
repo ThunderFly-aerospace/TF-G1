@@ -10,7 +10,7 @@ kstm_holes = 35;
 kstm_center_height = 10;
 kstm_screw = 4;
 
-draft = true;
+draft = $preview;
 
 module holes(){
     rotate([180, 0, 0]){

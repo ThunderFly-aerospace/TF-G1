@@ -1,6 +1,6 @@
 use <lib/stdlib/naca4.scad>
 include <../parameters.scad>
-draft = true;
+draft = $preview;
 $fs =  draft ? 50 :100;
 
 

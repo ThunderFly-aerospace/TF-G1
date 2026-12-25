@@ -1,10 +1,6 @@
-STL_DIR=../../STL
-AMF_DIR=../../AMF
-IMG_DIR=../../images
-SRC_DIR=.
-DEP_DIR=../../dep
-GCD_DIR=../../gcode
-INI_DIR=../../slicing/blades
-GIT_ROOT=../..
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
+GIT_ROOT = ../..
+STL_DIR = STL/blades
+IMG_DIR = images/blades
+PROCESSOR3D_PARAM = --no_gcode --no_3mf --no_json
+
 include ../../utils/Makefile

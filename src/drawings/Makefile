@@ -1,10 +1,8 @@
-STL_DIR=../../STL
-AMF_DIR=../../AMF
-IMG_DIR=../../images
-SRC_DIR=.
-DEP_DIR=../../dep
-GCD_DIR=../../gcode
-INI_DIR=../../slicing
-GIT_ROOT=../..
-SOURCES=$(wildcard $(SRC_DIR)/*.scad)
+GIT_ROOT = ../..
+STL_DIR = STL/drawings
+IMG_DIR = images/drawings
+PROCESSOR3D_PARAM = --no_gcode --no_3mf --no_json
+# Obsolete, they use parts that were removed
+SKIP = 666_2000 666_2300 888_1007 888_1101 888_2101 888_2102 hull_overview Payload_box
+
 include ../../utils/Makefile

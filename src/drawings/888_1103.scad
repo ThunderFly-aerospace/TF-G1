@@ -1,5 +1,5 @@
 
-draft = true;
+draft = $preview;
 include <../../parameters.scad>
 use <../888_1004.scad>
 use <../888_1005.scad>

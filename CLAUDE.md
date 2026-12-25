@@ -11,32 +11,40 @@ Mechanical design of the ThunderFly TF-G1 UAV autogyro: parametric OpenSCAD part
 ## Build
 
 ```sh
-git submodule update --init src/lib/stdlib   # required, many parts depend on it
-make default                                 # AMF (and STL) for src/*.scad, slow
-make images                                  # PNG previews, rendered from the AMF files
-make gcode                                   # slices AMF with the bundled Slic3r AppImage (Git LFS)
-make AMF/888_1020.amf                        # a single part
+git submodule update --init src/lib/stdlib slicing/3Dprinter_configs
 
-# Fast check that a file evaluates, without rendering or touching tracked files
-openscad -o /tmp/check.csg src/888_1020.scad
+make -C src 888_1020                          # one part: STL/888_1020.stl, images/888_1020.png
+make                                          # all parts and blades
+make drawings                                 # assemblies
+make plates PRINTER=mini                      # 3MF and gcode of print plates into build/mini/ (ignored by git)
+make -C src/milling dxf                       # outlines for milling
 ```
 
-The pipeline is `.scad` → AMF → PNG and gcode; STL is converted from AMF by the external `amf-to-stl` command. There is no test suite or linter; `src/testing/` holds physical test pieces.
+Everything is rendered by `processor3D`, a private ThunderFly tool installed from its `master` branch. `utils/Makefile` runs it on every `.scad` of one directory; the directory's Makefile only sets output folders, options and `SKIP`. A failed part fails `make`; use `make -k -j4` to build the rest. Unchanged parts are skipped by the dependency files in `dep/`.
 
-- The rules are in `utils/Makefile`, included by the Makefiles in the root, `src/`, `src/4printing`, `src/blades`, `src/drawings` and `src/testing`. `src/milling`, `src/manufacturing_helpers`, its `4printing` and `src/drawings/visual_model` still have older standalone Makefiles that write STL directly.
-- A failed render does not fail `make`: it only prints "Chyba v renderovani". Read the output.
-- Make tracks only the target's own `.scad`. After changing `parameters.scad` or a file used by another part, force dependents with `make -B <target>`.
-- `AMF/`, `STL/`, `images/` and `gcode/` are committed outputs (about 2 GB). `make clean` deletes tracked STL and PNG files.
-- Slicing profiles are `slicing/*.ini`; the `cfg` file in a slicing directory maps part names to a profile. For flight safety the project distributes its own gcode, so do not treat it as disposable.
+`OPENSCAD_BIN` and `SLIC3R_BIN` select OpenSCAD and PrusaSlicer. OpenSCAD should be the ThunderFly fork (`ThunderFly-aerospace/openscad`), whose `scripts/openscad-headless.sh` works without a desktop. Do not judge results by the distribution's 2021.01 version.
+
+```sh
+# Check that a file evaluates, without touching tracked files. Read the warnings, the exit code is 0 even
+# when a library or module is missing. "Variable names starting with digits" is expected.
+$OPENSCAD_BIN -o /tmp/check.stl src/888_1020.scad 2>&1 | grep -E 'WARN|ERROR'
+```
+
+- `//@` comments in `src/4printing/` are processor3D directives (slicing profile and parameters), not ordinary comments. They keep the perimeters, infill and solid layers of the original Slic3r profiles; the rest comes from the printer's `default.ini`.
+- `slicing/*.ini` are links created by `make plates`. Edit profiles in the submodule.
+- The printed blades (`src/blades/`) have no profile for PrusaSlicer yet, so `make` creates only STL and PNG. Their tuned Slic3r profiles are in `slicing/blades/`.
+- `gcode/` and `AMF/` are outputs of the previous pipeline and nothing writes there any more. The project distributes its own gcode for flight safety, so do not present newly sliced files as ready for flight.
+- `STL/` and `images/` are committed. Assemblies import `STL/`, so re-render a part before checking it in an assembly.
+- There is no test suite; `src/testing/` holds physical test pieces.
 
 ## Architecture
 
 - **`parameters.scad`** (root) is included by nearly every part and holds shared dimensions. It `use`s `src/lib/vector.scad`.
 - **Parts** are `src/NNN_NNNN.scad`, named by part number. A file usually defines a module of the same name and also calls it at top level, so it renders alone; other files import modules with `use`.
-- **`draft`** selects coarse or fine `$fn`. Builds through `utils/Makefile` pass `-D "draft = false"`.
+- **`draft`** selects coarse or fine `$fn`. At top level use `draft = $preview;`, so that STL and 3MF exports are always fine. `draft = true;` would produce coarse parts. A `.csg` export counts as a preview.
 - **`src/4printing/`** has print plates that orient and split parts for printing. Geometry changes belong in the part, not the plate.
 - **`src/lib/assembly.scad`** is the whole-aircraft assembly. `src/drawings/assembly_*.scad` include it and switch subsystems and materials on with boolean flags.
 - **`src/blades/`** has the printed rotor blade, built on `src/lib/blade.scad`.
-- **`src/lib/stdlib`** is the `Openscad_stdlib` submodule, shared with other ThunderFly projects. `naca4.scad` lives there (`lib/stdlib/naca4.scad`), not in `src/lib/`. The pinned commit is from 2019; updating it can change geometry.
+- **`src/lib/stdlib`** is the `Openscad_stdlib` submodule, shared with other ThunderFly projects. `naca4.scad` lives there (`lib/stdlib/naca4.scad`), not in `src/lib/`. After updating the submodule compare the geometry of the parts that use it.
 
-Legacy assemblies `src/drawings/{666_2000,888_1007,888_2101,888_2102,hull_overview,Payload_box}.scad`, `visual_model/`, `flightgear/` and some manufacturing helpers reference parts that were deleted. OpenSCAD only warns and omits missing modules, so check warnings, not the exit code.
+Obsolete files that use removed parts are kept but left out of the build by `SKIP` in the Makefiles. `src/drawings/flightgear/` and `visual_model/` are partly affected too.

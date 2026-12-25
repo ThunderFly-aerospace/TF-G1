@@ -1,4 +1,4 @@
-draft = true;
+draft = $preview;
 
 use <../lib/stdlib/naca4.scad>
 include <../../parameters.scad>

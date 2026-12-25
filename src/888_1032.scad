@@ -3,7 +3,7 @@ include <../parameters.scad>
 use <888_1004.scad>
 
 $fn = 40;
-draft = true;
+draft = $preview;
 
 module 888_1032(){
     difference(){

@@ -44,7 +44,7 @@ module 888_1030(){
                         }
 
 // diry pro pripevneni k podlozce
-        cylinder(h = thickness *3, d = M3_screw_diameter, , $fn = draft? 10 : 50);
+        cylinder(h = thickness *3, d = M3_screw_diameter, $fn = draft? 10 : 50);
 
         translate([beam_patern, 0, 0])
             cylinder(h = thickness*3, d = M3_screw_diameter, $fn = draft? 10 : 50);

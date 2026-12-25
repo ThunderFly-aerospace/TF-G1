@@ -172,7 +172,7 @@ module 888_1020(draft = true){
                 for (i=[[0,1],[0,-1],[1,0], [-1,0]]) {
                     translate([i[0]*motor_mounting_diameter/2, i[1]*motor_mounting_diameter/2, 0]){
                         translate([0,0,M3_screw_head_height+global_clearance+0.03])
-                            cylinder(d = motor_screw_diameter, h = 50, , $fn = draft ? 10 : 50);
+                            cylinder(d = motor_screw_diameter, h = 50, $fn = draft ? 10 : 50);
                         cylinder(d = M3_nut_diameter, h = M3_screw_head_height+ global_clearance, $fn = draft ? 10 : 50);
                     }
                 }

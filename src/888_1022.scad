@@ -1,6 +1,6 @@
 include <../parameters.scad>
 
-draft=true;
+draft=$preview;
 
 //kloub stredná časť
 module 888_1022(draft) {

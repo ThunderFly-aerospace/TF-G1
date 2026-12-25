@@ -1,7 +1,7 @@
 use <lib/stdlib/naca4.scad>
 include <../parameters.scad>
 use <./lib/curvedPipe.scad>
-draft = true;
+draft = $preview;
 $fs =  draft ? 50 :100;
 
 module 888_3006(draft){

@@ -1,4 +1,4 @@
-draft = true;
+draft = $preview;
 include <../../parameters.scad>
 include <../lib/servo.scad>
 use <../lib/igus.scad>

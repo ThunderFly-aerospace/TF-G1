@@ -5,7 +5,7 @@ $vpt = [ 307.28, 104.40, -30.79 ];
 $vpd = 1433.98;
 */
 //improving rendering speed.
-draft = true;   // sets rendering quality to draft.
+draft = $preview;   // sets rendering quality to draft.
 $fs = draft ? 5 : 0.5;
 $fa = 10;
 
@@ -207,14 +207,14 @@ module 888_1025(draft = true, top = true){
                     translate([7,-5,0])
                         rotate([0,0,(15 + surface_angle(x = top_cover_division[3]/hull_drop_length, naca = hull_airfoil_thickness, open = false))])
                             rotate([90,0,-90])
-                                bolt(size = 3, length = 12, pocket = true, pocket_size = 35);
+                                bolt(size = 3, length = 12, pocket = true, head_pocket_size = 35, nut_pocket_size = 35);
 
             rotate([-45,0,0])
                 translate([hull_drop_length * (top_cover_division[3]/hull_drop_length), hull_drop_length * surface_distance(x = top_cover_division[3]/hull_drop_length, naca = hull_airfoil_thickness, open = false),0])
                     translate([7,-5,0])
                         rotate([0,0,(15 + surface_angle(x = top_cover_division[3]/hull_drop_length, naca = hull_airfoil_thickness, open = false))])
                             rotate([90,0,-90])
-                                bolt(size = 3, length = 12, pocket = true, pocket_size = 35);
+                                bolt(size = 3, length = 12, pocket = true, head_pocket_size = 35, nut_pocket_size = 35);
 
             //šrouby lemu
             if (top == true){
