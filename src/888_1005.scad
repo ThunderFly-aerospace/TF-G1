@@ -204,14 +204,16 @@ module part_888_1005_rear(){
 
 module part_888_1005_pipe(draft = true){
 
+    pipe_length = hull_z_size - 2*(hull_wall_thickness + global_clearance);     // zarovnano s limcem, nesmi zasahovat do krytu
+
     echo("Vzdalenost der v limci:", collar_holes_distance);
-    echo("Vzdalenost hran v limci:", hull_z_size);
+    echo("Delka trubky:", pipe_length);
 
     difference(){
         rotate([90, 0, 0])
-            cylinder(d = beam_main_pipe_diameter, h = hull_z_size, center = true, $fn = draft? 20:50);
+            cylinder(d = beam_main_pipe_diameter, h = pipe_length, center = true, $fn = draft? 20:50);
         rotate([90, 0, 0])
-            cylinder(d = beam_main_pipe_diameter-3, h = hull_z_size+1, center = true, $fn = draft? 20:50);
+            cylinder(d = beam_main_pipe_diameter-3, h = pipe_length+1, center = true, $fn = draft? 20:50);
 
         translate([0, 0, 0])
             cylinder(d = M3_screw_diameter, h=50, center = true, $fn = draft? 12:30);

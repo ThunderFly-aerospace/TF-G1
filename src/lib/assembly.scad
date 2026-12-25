@@ -156,12 +156,16 @@ module assembly(){
 
     }
 
+accumulator_corner_radius = 8;
 // akumulatory, prichycene paskem zespodu k plochym castem drzaku 888_1036
     if(battery && other)
         for(i = [-1, 1])
             translate([move_of_accumulator, i*tail_pipe_distance/2, -beam_main_pipe_thickness-beam_vertical_space_between_pipes - 2*tube_for_undercarriage_outer_diameter - beam_min_wall/2 - 4.5 - height_of_accumulator/2])
                 color([0.2, 0.2, 0.2])
-                    cube([depth_of_accumulator, width_of_accumulator, height_of_accumulator], center = true);
+                    minkowski(){     // akumulatory maji zaoblene hrany, polomer je priblizny
+                        cube([depth_of_accumulator, width_of_accumulator, height_of_accumulator] - [1, 1, 1]*2*accumulator_corner_radius, center = true);
+                        sphere(r = accumulator_corner_radius, $fn = 24);
+                    }
 
 // Spojky trubek
     if(pipe_clamps && print){
