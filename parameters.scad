@@ -246,8 +246,12 @@ width_of_engine_holder = 83;
 top_cover_division = [0, 50, 150, 290, 435, 580, hull_x_size];
 top_cover_strip_zposition = 0;
 //Bottom Cover Division - dělení dolního krytu pro tisk
-bottom_cover_division = [0,145,290,365, 470, hull_x_size];
+bottom_cover_division = [0,145,290,365, 470, 600, hull_x_size];
 bottom_cover_strip_zposition = -15;
+
+// vule otvoru v dolnim krytu, kryt se snima smerem dolu bez rozebirani podvozku
+cover_chassis_clearance = 4;    // kolem pohyblivych casti (ramena podvozku, rizeni)
+cover_pipe_clearance = 1.5;     // kolem pevnych trubek
 // zkrácená část pro payload pro testovací tisk
 //bottom_cover_division = [0,200,250,365, 470, hull_x_size];
 

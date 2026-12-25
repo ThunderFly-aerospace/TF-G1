@@ -91,7 +91,7 @@ module assembly(){
 
 // Top cover
         if(stl){rotate([180, 0, 0]) %import("../../STL/888_1025.stl", convexity=4);}
-         else{position_888_1025() 888_1025();}
+         else{rotate([180, 0, 0]) position_888_1025(){888_1025(top = false); 888_1025(top = true);}}
       }
 
 // Nosnik
@@ -415,7 +415,7 @@ if(zadni_podvozek)
 
     if(print)
         translate([-chassis_baselength_f, chassis_top_bearing_position_y, -chassis_top_bearing_position_z])
-            orientate([-chassis_pipe_baselength_r, -chassis_pipe_wheelbase, chassis_height])
+            orientate([-chassis_pipe_baselength_f, -chassis_pipe_wheelbase, chassis_height])
                 rotate([0, 90, 90])
                     if(stl){import("../../STL/888_2013.stl");}
                     else{888_2013();}
