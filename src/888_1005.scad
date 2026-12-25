@@ -217,9 +217,9 @@ module part_888_1005_pipe(draft = true){
 
         translate([0, 0, 0])
             cylinder(d = M3_screw_diameter, h=50, center = true, $fn = draft? 12:30);
-        translate([0, collar_holes_distance/2+8, 0])
+        translate([0, collar_holes_distance/2, 0])
             cylinder(d = M3_screw_diameter, h=50, center = true, $fn = draft? 12:30);
-        translate([0,-collar_holes_distance/2-8, 0])
+        translate([0,-collar_holes_distance/2, 0])
             cylinder(d = M3_screw_diameter, h=50, center = true, $fn = draft? 12:30);
     }
 
