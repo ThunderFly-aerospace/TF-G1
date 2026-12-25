@@ -1,4 +1,5 @@
 //========== Tahlo predniho kolecka ==========//
+// Starsi verze rizeni, nahrazena pakou primo na 888_2024 a luzkem serva v 888_2009
 include <../parameters.scad>
 
 module 888_2028() {

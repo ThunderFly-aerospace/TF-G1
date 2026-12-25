@@ -59,6 +59,7 @@ use <../888_2012.scad>
 use <../888_2021.scad>
 //use <../888_2103.scad>
 use <../drawings/888_2105.scad>
+use <servo.scad>
 use <../main_motor.scad>
 use <../lib/motor.scad>
 use <../lib/igus.scad>
@@ -85,6 +86,7 @@ module piston(shift = 32){
 
 module assembly(){
 
+      // S krytem nelze kombinovat drzak VESC 888_1035 a magnetickou desku 888_1037/888_1038, proto v sestave nejsou
       if(cover && print){
 
 // Top cover
@@ -375,6 +377,37 @@ if(predni_podvozek && print)
   translate([-column_offset, 0, -beam_thickness_below - column_height])
       rotate([0, 0, -90])
           888_2105();
+
+// Rizeni predniho kola: servo LW-20MG v luzku 888_2009, paka 25 mm (#262) a tahlo k pace na 888_2024
+steering_servo_distance = 50;     // osa serva od osy zataceni, viz 888_2009
+steering_servo_horn = 25;
+steering_lever = 31;              // otvor pro tahlo, viz 888_2024
+
+if(predni_podvozek && other)
+  translate([-column_offset, 0, -beam_thickness_below - column_height]){
+      servo_z = 8 - 17;           // usi serva doseda zespodu na desku 888_2009
+      translate([steering_servo_distance, 0, servo_z])
+          rotate([90, 0, -90])
+              LW_20MG();
+
+      color("DimGray")
+          translate([steering_servo_distance, 0, servo_z + 3.5])  // hridel konci 4,5 mm nad pocatkem modelu serva
+              hull(){
+                  cylinder(d = 10, h = 3, $fn = 30);
+                  translate([0, -steering_servo_horn, 0]) cylinder(d = 6, h = 3, $fn = 30);
+              }
+
+      // tahlo s kulovymi cepy, vyska cepu je priblizna
+      color("Silver")
+          hull(){
+              translate([steering_servo_distance, -steering_servo_horn, servo_z + 9]) sphere(d = 3, $fn = 20);
+              translate([0, -steering_lever, -888_2024_joint_height + 3]) sphere(d = 3, $fn = 20);
+          }
+      color("Silver"){
+          translate([steering_servo_distance, -steering_servo_horn, servo_z + 1.5]) cylinder(d = 3, h = 9, $fn = 20);
+          translate([0, -steering_lever, -888_2024_joint_height - 10]) cylinder(d = 3, h = 15, $fn = 20);
+      }
+  }
 
 if(zadni_podvozek)
     translate([beam_patern*9.5, 0, -beam_thickness_below]){
