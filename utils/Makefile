@@ -38,7 +38,7 @@ default: $(TARGETS)
 $(AMF_DIR)/%.amf: $(SRC_DIR)/%.scad
 	@# Update dependencies and make no-draft version of model.
 	@echo $(GRN) "Render" $< "with" $(OPENSCAD_APP) "to:" $@ $(DEF) $(YEL)
-#	@mkdir $(DEP_DIR) > /dev/null && echo " " || echo " "
+	@mkdir -p $(DEP_DIR)
 #	$(OPENSCAD_APP) -D "draft = false" -D "week = `date +%V`" -m make -o $@ -d $(patsubst $(AMF_DIR)/%.amf, $(DEP_DIR)/%.deps, $@) $< && echo $(DEF) || echo $(RED) "Chyba v renderovani" % $(YEL)
 	@time $(OPENSCAD_APP) -D "draft = false" -D "week = `date +%V`" -m make -o $@ -d $(patsubst $(AMF_DIR)/%.amf, $(DEP_DIR)/%.deps, $@) $< && echo $(DEF) || echo $(RED) "Chyba v renderovani" % $(YEL)
 	@echo $(DEF)$@ -d $(patsubst $(AMF_DIR)/%.amf, $(STL_DIR)/%.stl, $@)
@@ -58,7 +58,7 @@ images: $(IMAGES)
 $(IMG_DIR)/%.png : $(AMF_DIR)/%.amf
 	@echo $(GRN) "Image rendering" $< $(DEF)
 	@# Create temporary file for fast image rendering.
-	@#mkdir tmp > /dev/null || echo " "
+	@mkdir -p tmp
 	@#mkdir tmp/$(AMF_DIR) > /dev/null || echo " "
 	@$(eval FILE=$(basename $(notdir $<)))
 	@#echo "import('../$<'');" > tmp/$<

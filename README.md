@@ -49,6 +49,8 @@ In case you want to contribute to the open-source project we have a [contributio
 
 Most of the components are coded in OpenSCAD. To render all components run the following commands in Linux CLI:
 
+    git submodule update --init src/lib/stdlib
+
     sudo pip install stlsort
 
     sudo apt install python3-numpy-stl
